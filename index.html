@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineering Interview Prep — Home</title>
+<style>
+:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--violet:#6d28d9;--shadow:0 10px 30px rgba(18,31,54,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+.shell{max-width:920px;margin:0 auto;padding:40px 20px 80px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px)}
+.subtitle{color:var(--muted);margin:0 0 26px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px;color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
+a.card:hover{transform:translateY(-3px);border-color:#b9c6d8}
+a.card h2{margin:0 0 6px;font-size:19px}
+a.card p{margin:0;color:var(--muted);font-size:13.5px}
+a.card .tag{display:inline-block;margin-bottom:10px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.t-dsa{background:#e8f0ff;color:var(--blue)}
+.t-hld{background:#f1e9ff;color:var(--violet)}
+.t-lld{background:#fff3e2;color:var(--orange)}
+.t-cs{background:#e8f7ef;color:var(--green)}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px;margin-top:26px}
+.plan h2{margin:0 0 10px;font-size:19px}
+.plan ol{margin:0;padding-left:22px;color:#33415c;font-size:14.5px}
+.plan li{margin:7px 0}
+footer{margin-top:34px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<main class="shell">
+  <h1>Software Engineering Interview Prep</h1>
+  <p class="subtitle">Five self-contained study guides. Each question has hints, an approach explanation, and solutions (straightforward + optimized) collapsed inline. Progress is saved in your browser per page.</p>
+  <div class="grid">
+    <a class="card" href="DSA/program.html">
+      <span class="tag t-dsa">Coding rounds</span>
+      <h2>DSA</h2>
+      <p>Core interview problems by pattern, solved in C#. Brute force + optimized with comments. Includes the full ranked question tracker.</p>
+    </a>
+    <a class="card" href="DSA/algorithms.html">
+      <span class="tag t-dsa">Coding rounds</span>
+      <h2>DSA Algorithms (Visual)</h2>
+      <p>The 28 common algorithms and patterns, animated step by step with highlighted pseudocode and try-your-own-input. Learn a pattern here, then practice it in DSA.</p>
+    </a>
+    <a class="card" href="HLD/hld.html">
+      <span class="tag t-hld">Design round</span>
+      <h2>HLD / System Design</h2>
+      <p>The 45-minute framework, core building blocks (caching, sharding, queues…), and 14 classic designs with baseline + scaled answers.</p>
+    </a>
+    <a class="card" href="LLD/lld.html">
+      <span class="tag t-lld">Machine coding</span>
+      <h2>LLD / OO Design</h2>
+      <p>SOLID and design patterns in C#, plus 13 machine-coding problems (Parking Lot, expense sharing, Ticket Booking…) with working and refined solutions.</p>
+    </a>
+    <a class="card" href="C%23/csharp.html">
+      <span class="tag t-cs">Tech screen</span>
+      <h2>C# &amp; .NET Web API</h2>
+      <p>OOP pillars, language/runtime internals (async, GC, generics), and ASP.NET Core Web API — DI, middleware, EF Core, JWT, caching.</p>
+    </a>
+  </div>
+  <div class="plan">
+    <h2>Suggested 4-week plan</h2>
+    <ol>
+      <li><strong>Week 1:</strong> DSA must-do items + C# OOP section. One LLD problem every other day.</li>
+      <li><strong>Week 2:</strong> Finish DSA mediums; C# language/runtime section; HLD building blocks.</li>
+      <li><strong>Week 3:</strong> DSA hards + redo failures; Web API section; 5 HLD designs spoken aloud, 40 min each.</li>
+      <li><strong>Week 4:</strong> Remaining HLD designs and LLD problems; mock interviews; redo every "Must-do" from memory.</li>
+    </ol>
+  </div>
+  <footer>Works fully offline. Tick "Done" inside each guide to track progress (stored in localStorage per page).</footer>
+</main>
+</body>
+</html>

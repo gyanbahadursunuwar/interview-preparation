@@ -1,0 +1,55 @@
+name: Check and deploy interview kit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Check pages and security regressions
+        run: |
+          node scripts/site.mjs
+          node --test tests/security.test.mjs
+          bash -n scripts/release.sh
+      - name: Build public files only
+        run: node scripts/site.mjs --build
+      - name: Check release failure and rollback behavior
+        run: bash tests/release.test.sh
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: [self-hosted, Linux, interview-deploy]
+    timeout-minutes: 10
+    environment: production
+    concurrency:
+      group: interview-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Publish version and verify HTTPS
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/site.mjs --build
+          bash scripts/release.sh publish "$GITHUB_SHA" _site

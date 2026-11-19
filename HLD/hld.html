@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T1l5Lzj52YOb+0zD1yZR0ccVIh8Z2ja0yNIt8hCsC6A='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HLD / System Design — Software Engineering Prep</title>
+<style>
+:root{
+  --bg:#f7f9fc; --panel:#ffffff; --ink:#172033; --muted:#617086; --line:#dbe3ef;
+  --blue:#2563eb; --green:#12805c; --orange:#b95d05; --red:#b42318; --violet:#6d28d9;
+  --soft-blue:#e8f0ff; --soft-green:#e8f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
+  --code-bg:#0f172a; --code-ink:#e2e8f0; --shadow:0 10px 30px rgba(18,31,54,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+.shell{max-width:1020px;margin:0 auto;padding:24px 20px 80px}
+header.top{padding:18px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.subtitle{margin:0;color:var(--muted);max-width:820px;font-size:15px}
+.howto{background:var(--soft-blue);border:1px solid #cddcff;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:13.5px;color:#1e3a8a}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.toolbar input[type=search]{flex:1;min-width:180px;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.toolbar button{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-weight:650;font-size:13px}
+.toolbar button:hover{border-color:var(--blue);color:var(--blue)}
+.progress{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+nav.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 18px}
+nav.chips a{font-size:12.5px;font-weight:650;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted)}
+nav.chips a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+section.topic{margin:26px 0}
+section.topic>h2{font-size:21px;margin:0 0 4px;padding-top:8px}
+section.topic>p.tldr{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.card>summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:13px 16px;cursor:pointer;font-weight:750;font-size:15.5px;list-style:none}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary::before{content:"▸";color:var(--muted);font-size:13px;transition:transform .15s}
+.card[open]>summary::before{transform:rotate(90deg)}
+.card>summary:hover{background:#fafcff}
+.card .inner{padding:2px 16px 16px;border-top:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap}
+.badge.easy{color:var(--green);background:var(--soft-green);border-color:#c5ead8}
+.badge.medium{color:var(--orange);background:var(--soft-orange);border-color:#ffdca8}
+.badge.hard{color:var(--red);background:var(--soft-red);border-color:#ffd1c9}
+.badge.must{color:var(--red);background:var(--soft-red);border-color:#ffd1c9}
+.badge.pattern{color:var(--violet);background:var(--soft-violet);border-color:#e2d4ff}
+.done-box{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600}
+.done-box input{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+.statement{margin:12px 0 6px;font-size:14.5px}
+.statement .io{background:#f4f7fb;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:13.5px}
+details.fold{border:1px solid var(--line);border-radius:7px;margin:9px 0;background:#fff}
+details.fold>summary{padding:9px 13px;cursor:pointer;font-weight:700;font-size:13.5px;list-style:none;display:flex;gap:8px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"+";font-weight:800;color:var(--muted);width:12px}
+details.fold[open]>summary::before{content:"–"}
+details.fold>.fold-body{padding:2px 14px 12px;font-size:14px}
+details.fold.hint>summary{color:var(--orange)}
+details.fold.explain>summary{color:var(--blue)}
+details.fold.sol>summary{color:var(--green)}
+details.fold.sol2>summary{color:var(--violet)}
+pre{background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.55;margin:10px 0}
+code{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+p code,li code,td code{background:#eef2f8;color:#0f2f66;padding:1px 6px;border-radius:5px;font-size:12.8px}
+.complexity{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.complexity span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eef2f8;color:#33415c;border:1px solid var(--line)}
+table.mini{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+table.mini th{background:#f1f5fb;font-size:12px;text-transform:uppercase;color:#41516a}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.callout{border-left:4px solid var(--blue);background:var(--soft-blue);padding:9px 13px;border-radius:0 7px 7px 0;margin:10px 0;font-size:13.5px}
+.callout.warn{border-color:var(--orange);background:var(--soft-orange)}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:640px){.shell{padding:16px 12px 60px}.card>summary{font-size:14.5px}}
+@media print{.toolbar,nav.chips{display:none}.card,details.fold{border:1px solid #bbb}details[open] summary~*{display:block}}
+</style>
+</head>
+<body data-progress-key="interview-hld-v1">
+<main class="shell">
+<header class="top">
+  <h1>HLD / System Design — Software Engineering Prep</h1>
+  <p class="subtitle">One 45-minute framework, the fourteen building blocks every design is made of, and fourteen classic design questions — each with a simple baseline answer and a scaled SDE-2 answer. C#/.NET flavored; Azure services named where they fit naturally.</p>
+  <div class="howto"><strong>How to use:</strong> Attempt each card yourself first — talk out loud, sketch on paper. Open the folds in order only when you need them: hints → estimates → baseline → scaled design. Tick <em>Done</em> to track progress (saved in your browser).</div>
+</header>
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Filter cards… e.g. cache, shard, chat, queue">
+  <button id="expandAll" type="button">Expand all</button>
+  <button id="collapseAll" type="button">Collapse all</button>
+  <span class="progress" id="progress">0 done</span>
+</div>
+
+<nav class="chips" id="chips">
+  <a href="#sec-framework">1 · Interview framework</a>
+  <a href="#sec-blocks">2 · Core building blocks</a>
+  <a href="#sec-designs">3 · Design questions</a>
+</nav>
+
+<section class="topic" id="sec-framework">
+  <h2>1. How to run the interview</h2>
+  <p class="tldr">You are graded on process as much as on the final diagram. Learn one framework, reuse it on every question.</p>
+  <details class="card" data-id="hld-framework">
+    <summary>
+      The 45-minute framework
+      <span class="badge easy">Easy</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Process</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">System design rounds grade how you work, not just the boxes you draw. Turn every question into the same seven steps.</p>
+      <div class="statement io"><strong>The steps:</strong> requirements (functional + non-functional) → scale estimates → API design → data model → high-level diagram → deep dive on 1–2 bottlenecks → trade-offs.</div>
+
+      <details class="fold hint"><summary>Common mistakes that sink the round</summary><div class="fold-body">
+        <ul>
+          <li>Drawing boxes before agreeing on requirements.</li>
+          <li>Never asking about scale.</li>
+          <li>Going silent. Narrate.</li>
+          <li>Naming a tool with no why. "Cache reads because we are 100:1 read-heavy", not "add Redis".</li>
+          <li>Ignoring nudges. "What if this node dies?" is the roadmap.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>The framework, step by step</summary><div class="fold-body">
+        <p>Same seven steps every time; half the clock goes to the diagram and deep dive.</p>
+        <table class="mini">
+          <tr><th>Step</th><th>~Time</th><th>Goal</th></tr>
+          <tr><td>1–2. <strong>Functional vs non-functional requirements</strong></td><td>7 min</td><td>3–5 core features and what is out of scope; then scale, latency target, availability vs consistency.</td></tr>
+          <tr><td>3. <strong>Scale estimation</strong></td><td>3 min</td><td>Read/write QPS, storage, bandwidth. Round hard.</td></tr>
+          <tr><td>4. <strong>API design</strong></td><td>4 min</td><td>3–6 endpoints for the core features.</td></tr>
+          <tr><td>5. <strong>Data model</strong></td><td>4 min</td><td>Main tables, keys, indexes. State SQL vs NoSQL.</td></tr>
+          <tr><td>6. <strong>High-level diagram</strong></td><td>10 min</td><td>Client → load balancer → services → cache / DB / queue. Walk one request end to end.</td></tr>
+          <tr><td>7. <strong>Deep dive</strong></td><td>12 min</td><td>1–2 <strong>bottlenecks</strong>. Let the interviewer help pick.</td></tr>
+          <tr><td>Wrap-up</td><td>3 min</td><td><strong>Trade-offs</strong> made, failure modes, next improvement.</td></tr>
+        </table>
+        <p><strong>Interview default:</strong> start with the simplest design that works (one service, one SQL database, one cache), then scale what the estimates say breaks first. End each step with "does this match what you had in mind?"</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Scripts and checkpoints that work</summary><div class="fold-body">
+        <ul>
+          <li><strong>Opening:</strong> "I'll design posting, following and reading the feed. Admin and analytics are out of scope. OK?"</li>
+          <li><strong>Estimates:</strong> "100M DAU, 10 reads each → 10<sup>9</sup> reads/day ≈ 10K/s average, peak 30K."</li>
+          <li><strong>Before the diagram:</strong> "I'll start simple, then scale what breaks."</li>
+          <li><strong>Into the deep dive:</strong> "The database is the first bottleneck. Sharding or the cache (Azure Managed Redis)?"</li>
+          <li><strong>Wrap-up:</strong> "I chose availability over strong consistency; a feed read may be a few seconds stale."</li>
+        </ul>
+        <div class="callout"><strong>Golden rule:</strong> baseline first, then scale. A simple design you can defend beats a microservice zoo you cannot.</div>
+      </div></details>
+
+      <details class="fold sol2"><summary>What SDE-2 is graded on</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Signal</th><th>What "good" looks like</th></tr>
+          <tr><td>Problem shaping</td><td>You scope a vague ask unprompted.</td></tr>
+          <tr><td>Justified choices</td><td>Every component has a why and a cost.</td></tr>
+          <tr><td>Depth on demand</td><td>You can zoom into any box: data layout, failures, limits.</td></tr>
+          <tr><td>Proactive trade-offs</td><td>You name what you gave up before being asked.</td></tr>
+          <tr><td>Collaboration</td><td>You check in, absorb hints, adjust.</td></tr>
+        </table>
+        <div class="callout"><strong>The SDE-2 bar in one line:</strong> own a component end to end, with clear reasoning, honest trade-offs and real depth in one area.</div>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="hld-estimation">
+    <summary>
+      Back-of-envelope estimation
+      <span class="badge easy">Easy</span>
+      <span class="badge pattern">Math</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Rough math that turns "a lot of users" into QPS and storage. Within 10× is enough. Round hard and say the conclusion, not just the number.</p>
+      <div class="statement io"><strong>Golden rule:</strong> 1 day ≈ 86,400 s ≈ 10<sup>5</sup> s. So 1M events/day ≈ 10/s, and 100M/day ≈ 1,000/s.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>Do you round hard? 86,400 becomes 10<sup>5</sup>.</li>
+          <li>Do you sanity-check? "30K QPS ≈ 30 app servers" beats a bare number.</li>
+          <li>Does every estimate drive a design decision?</li>
+          <li>Units: network is bits/s, storage is bytes.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Numbers worth memorizing</summary><div class="fold-body">
+        <p>The recipe: <strong>DAU</strong> × actions per user = events/day; divide by 10<sup>5</sup> s for average <strong>QPS</strong>; split it by the <strong>read/write ratio</strong>; multiply by a <strong>peak factor</strong> of 2–3×. Items/day × item size × 365 gives <strong>storage per year</strong>; QPS × item size gives <strong>bandwidth</strong>.</p>
+        <p><strong>Powers of two:</strong> 2<sup>10</sup> ≈ 10<sup>3</sup> (KB) · 2<sup>20</sup> ≈ 10<sup>6</sup> (MB) · 2<sup>30</sup> ≈ 10<sup>9</sup> (GB) · 2<sup>40</sup> ≈ 10<sup>12</sup> (TB).</p>
+        <p><strong>Latency numbers:</strong></p>
+        <table class="mini">
+          <tr><th>Operation</th><th>Rough cost</th></tr>
+          <tr><td>Read 1 MB from memory</td><td>~0.25 ms</td></tr>
+          <tr><td>Read 1 MB from SSD</td><td>~1 ms</td></tr>
+          <tr><td>Read 1 MB from spinning disk</td><td>~20 ms</td></tr>
+          <tr><td>Round trip inside one datacenter</td><td>~0.5 ms</td></tr>
+          <tr><td>Round trip across regions</td><td>~80–150 ms</td></tr>
+          <tr><td>Redis GET</td><td>&lt; 1 ms</td></tr>
+          <tr><td>Indexed SQL query</td><td>1–10 ms</td></tr>
+        </table>
+        <p><strong>Capacity:</strong> one app server ≈ 1K simple RPS · one SQL node ≈ low thousands of writes/s · one Redis node ≈ 100K ops/s.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Worked example — 100M DAU app</summary><div class="fold-body">
+        <div class="complexity"><span>Writes ~1K/s</span><span>Reads ~10K/s</span><span>Storage ~540 TB raw / 5 yr</span></div>
+        <pre><code>Assume: 100M DAU, 10 reads + 1 write per user/day, item = 1 KB
+
+Writes:  100M/day = 10^8 / 10^5 s ≈ 1,000/s average → ~3,000/s peak
+Reads:   10× writes               ≈ 10,000/s average → ~30,000/s peak
+
+Storage: 10^8 items/day × 1 KB = 100 GB/day
+         × 365          ≈  36 TB/year
+         × 5 years      ≈ 180 TB
+         × 3 replicas   ≈ 540 TB raw
+
+Bandwidth out: 10,000 reads/s × 1 KB ≈ 10 MB/s  (small)</code></pre>
+        <p>Then the conclusion: "Read-heavy → cache. 3K writes/s peak → one SQL node is near its edge. 540 TB → not one box."</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Rules of thumb + turning math into design</summary><div class="fold-body">
+        <ul>
+          <li>Design for peak; state the multiplier and the read:write assumption out loud.</li>
+          <li>20% of items get 80% of traffic. That is why caching works.</li>
+          <li>Metadata is small (SQL); media is big (blob storage). Estimate separately.</li>
+        </ul>
+        <table class="mini">
+          <tr><th>Estimate says</th><th>Design move</th></tr>
+          <tr><td>~30K read QPS</td><td>Cache tier + read replicas.</td></tr>
+          <tr><td>~3K write QPS</td><td>Shard, or buffer writes with a queue.</td></tr>
+          <tr><td>Hundreds of TB</td><td>Shard the DB; large blobs to object storage (Azure Blob Storage).</td></tr>
+          <tr><td>Global users</td><td>CDN for static content; multi-region for latency.</td></tr>
+        </table>
+        <p><strong>Interview default:</strong> spend 3 minutes here, write read QPS, write QPS and storage on the board, and quote them when you justify each box.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="hld-nfr-vocabulary">
+    <summary>
+      Non-functional requirements — the vocabulary: nines, SLOs, p99, consistency, idempotency
+      <span class="badge easy">Easy</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Process</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Interviewers listen for the words. "Highly available" means nothing; "99.9% availability, p99 read latency under 200 ms, eventual consistency acceptable for the feed, strong for payments" gets you marked up. Learn the terms and the numbers behind them.</p>
+      <div class="statement io"><strong>Covers:</strong> availability nines and what they cost · latency percentiles (p50/p95/p99) · throughput vs latency · consistency levels · durability · idempotency · SLA vs SLO vs SLI.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>"How much downtime is 99.9%?" (≈ 8.7 h/year, 43 min/month.)</li>
+          <li>"Why p99 and not average?" (Averages hide the slow tail that users actually hit; with 100 calls per page, 1% slow = every page slow.)</li>
+          <li>"Which parts need strong consistency?" (Money, inventory, auth. Feeds, counters, search can be eventual.)</li>
+          <li>"What does idempotent mean here and why do retries need it?"</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Term</th><th>Meaning</th><th>Say it as</th></tr>
+          <tr><td><strong>Availability</strong></td><td>Fraction of time the service answers correctly. 99% ≈ 3.65 d/yr, 99.9% ≈ 8.7 h/yr, 99.99% ≈ 52 min/yr.</td><td>"Target 99.9%; every extra nine roughly doubles cost: multi-zone, then multi-region, then active-active."</td></tr>
+          <tr><td><strong>Latency percentiles</strong></td><td>p50 = median, p99 = the slowest 1%. Tail latency is what fan-out amplifies.</td><td>"p99 under 200 ms for reads; writes may take 500 ms."</td></tr>
+          <tr><td><strong>Throughput</strong></td><td>Requests/s the system sustains; scales with instances, latency does not.</td><td>"10K QPS average, plan for 3× peak."</td></tr>
+          <tr><td><strong>Consistency</strong></td><td><strong>Strong</strong>: every read sees the latest write. <strong>Eventual</strong>: replicas converge after a delay. <strong>Read-your-writes</strong>: a user sees their own update immediately.</td><td>"Eventual for the timeline, read-your-writes for the author, strong for the wallet."</td></tr>
+          <tr><td><strong>Durability</strong></td><td>Acknowledged writes are never lost: replication + fsync + backups.</td><td>"Replicate to 3 nodes before acking; queue messages persisted."</td></tr>
+          <tr><td><strong>Idempotency</strong></td><td>Doing an operation twice has the same effect as once, so retries are safe.</td><td>"POST /payments takes an Idempotency-Key; duplicates return the first result."</td></tr>
+          <tr><td><strong>SLI / SLO / SLA</strong></td><td>SLI = the measurement (error rate); SLO = your internal target (99.9%); SLA = the contract with penalties (99.5%).</td><td>"We alert on the SLO, long before the SLA is at risk."</td></tr>
+        </table>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> each NFR is a dial with a price. Turning availability up buys redundancy (more machines, more regions); turning consistency up buys coordination (locks, quorums, latency). You cannot max every dial — <strong>say which ones this product needs and why</strong>.</p>
+        <ul>
+          <li>Open the requirements step with four numbers: users/QPS, read:write ratio, latency target, availability target.</li>
+          <li>Then one sentence on consistency: which operations must be strong, which can lag.</li>
+          <li><strong>Interview default:</strong> 99.9% availability, p99 &lt; 200 ms reads, eventual consistency where money is not involved, retries with idempotency keys everywhere a client can time out.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <ul>
+          <li><strong>Availability math:</strong> serial dependencies multiply (0.999 × 0.999 ≈ 0.998); a request that touches five 99.9% services is only 99.5% available. Fewer synchronous hops, or degrade gracefully (serve stale cache) when a non-critical one is down.</li>
+          <li><strong>Tail latency at scale:</strong> if a page fans out to 100 backends, the chance that at least one hits its p99 is 1 − 0.99<sup>100</sup> ≈ 63%. Fixes: hedged requests, tight timeouts, fewer fan-outs, caching.</li>
+          <li><strong>Consistency is per-operation, not per-system:</strong> a single product can mix strong (checkout) and eventual (recommendations). Saying this is an SDE-2 signal.</li>
+          <li><strong>Error budget:</strong> 99.9% gives you 43 minutes/month of allowed failure; spend it on deploys and experiments, freeze releases when it is exhausted.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="sec-blocks">
+  <h2>2. Core building blocks</h2>
+  <p class="tldr">Every design is assembled from the same ten blocks. Know what each one buys you — and what it costs.</p>
+  <details class="card" data-id="blk-loadbalancing">
+    <summary>
+      Load balancing
+      <span class="badge easy">Easy</span>
+      <span class="badge pattern">Traffic</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Spread incoming requests across many servers so no single box melts, and dead boxes stop getting traffic. The first block in almost every diagram.</p>
+      <div class="statement io"><strong>Covers:</strong> L4 vs L7 · round robin / least connections / consistent hashing · health checks · sticky sessions.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>L4 vs L7: when is L7 worth its cost?</li>
+          <li>How does the LB notice a dead server?</li>
+          <li>Per-user state: sticky sessions or stateless + shared store?</li>
+          <li>Is the LB itself a single point of failure?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p><strong>L4</strong> balances at TCP: it sees IPs and ports, forwards packets, and is very fast. <strong>L7</strong> understands HTTP: it routes by path, terminates TLS and retries failed calls, at the cost of more CPU per request.</p>
+        <ul>
+          <li><strong>Round robin:</strong> take turns. Fine when requests cost about the same.</li>
+          <li><strong>Least connections:</strong> send to the least busy server. Better when request cost varies.</li>
+          <li><strong>Consistent hashing:</strong> the same key always lands on the same server. For caches and stateful backends.</li>
+        </ul>
+        <p><strong>Health checks:</strong> the LB probes <code>/health</code> every few seconds and pulls failing servers from rotation; on deploy, servers are drained first.</p>
+        <p><strong>Sticky sessions</strong> pin a user to one server. Prefer <strong>stateless services</strong> with session data in Redis, so any server can take any request and you get <strong>horizontal scaling</strong> by adding servers.</p>
+        <p>Azure: Azure Load Balancer (L4), Application Gateway (L7, regional), Azure Front Door Standard/Premium (L7, global).</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> a receptionist pointing each visitor to an open counter and skipping counters marked closed.</p>
+        <ul>
+          <li><strong>Interview default:</strong> "an L7 load balancer in front of stateless app servers; sessions live in Azure Managed Redis, so we scale out by adding servers."</li>
+          <li>Consistent hashing when backends hold per-key state (cache nodes, WebSocket gateways).</li>
+          <li>L4 for raw speed or non-HTTP protocols.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Choice</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>L4</td><td>Very fast, any protocol</td><td>No URL routing or retries</td></tr>
+          <tr><td>L7</td><td>Path routing, TLS offload, retries</td><td>More CPU, ~1 ms extra</td></tr>
+          <tr><td>Round robin</td><td>Dead simple</td><td>Slow requests pile up on one node</td></tr>
+          <tr><td>Least connections</td><td>Adapts to uneven work</td><td>Needs connection tracking</td></tr>
+          <tr><td>Consistent hashing</td><td>Cache locality</td><td>One hot key overloads one node</td></tr>
+        </table>
+        <ul>
+          <li>Sticky sessions break on scale-in and deploys; keep session state in a shared store instead.</li>
+          <li>The LB is not your SPOF: cloud LBs are managed redundant pairs; go global with Front Door or DNS failover.</li>
+          <li>Health checks should exercise a real dependency path, not just return 200.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-caching">
+    <summary>
+      Caching
+      <span class="badge medium">Medium</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Latency</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Keep hot data in fast memory so most reads never touch the slow, expensive database. The single highest-leverage scaling move, and the source of the hardest bugs (staleness).</p>
+      <div class="statement io"><strong>Covers:</strong> cache-aside vs write-through vs write-back · TTL · LRU/LFU eviction · stampede (thundering herd) · Redis.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>Invalidation: "the row changed; how does the cache find out?"</li>
+          <li>Stampede: "a hot key expires and 10K requests hit the DB at once. Now what?"</li>
+          <li>Where does the cache live: in-process, Redis or CDN, and why?</li>
+          <li>What hit ratio do you expect, and can the DB survive a cold cache?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <ul>
+          <li><strong>Cache-aside:</strong> check the cache; on a miss read the DB and store the result with a TTL. The default; a dead cache never blocks writes.</li>
+          <li><strong>Write-through:</strong> every write goes to cache and DB together. Always fresh; slower writes.</li>
+          <li><strong>Write-back:</strong> write to cache, flush to DB later in batches. Fastest writes; data loss if the cache dies first.</li>
+          <li><strong>TTL:</strong> entries expire after N seconds. Caps how stale data can get.</li>
+          <li><strong>LRU / LFU eviction:</strong> when memory is full, drop the least recently used entry (default) or the least frequently used (resists one-off scans).</li>
+        </ul>
+        <p><strong>Invalidation:</strong> on update, delete the key; the next read refills it. <strong>Cache stampede (thundering herd):</strong> a hot key expires and every request rushes the DB. Fixes: one request refills while others wait (per-key lock), jitter the TTLs, or serve stale while refreshing. <strong>Hit ratio</strong> = hits / reads; at 90% the DB sees 10x fewer reads.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> a sticky note on the database door with the popular answers on it.</p>
+        <ul>
+          <li>Cache read-heavy data that tolerates seconds of staleness: profiles, product pages, feeds.</li>
+          <li>Do not cache what must be exact right now: inventory, balances, seat availability.</li>
+          <li>Layers, fastest to widest: in-process (per node) → Redis (shared, sub-ms) → CDN (edge, static).</li>
+          <li><strong>Interview default:</strong> "cache-aside on Azure Managed Redis, TTL ~60 s, LRU eviction, target 90% hit ratio."</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Pattern</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>Cache-aside</td><td>Simple, survives cache loss</td><td>First read slow; brief staleness</td></tr>
+          <tr><td>Write-through</td><td>Cache always fresh</td><td>Write latency doubles; cache must be up</td></tr>
+          <tr><td>Write-back</td><td>Fastest writes, absorbs bursts</td><td>Data-loss window; more complex</td></tr>
+        </table>
+        <ul>
+          <li>Invalidate by deleting the key, not writing the new value: delete is idempotent, so racing writers cannot leave the older value last. A reader can still refill with a just-stale read; a short TTL is the backstop.</li>
+          <li>Cache down = DB takes full load. If the DB cannot survive a cold cache, plan warm-up or load shedding.</li>
+          <li>Hot key: add a small in-process layer in front. On .NET 10, <code>HybridCache</code> gives L1 in-process + L2 Redis with stampede protection built in.</li>
+          <li>One Redis node is single-threaded, ~100K ops/s; cluster beyond that.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-dbscaling">
+    <summary>
+      Database scaling
+      <span class="badge medium">Medium</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Storage</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">The database is usually the first thing that breaks. Scale it in a fixed order: cheap tricks first, sharding last. Jumping straight to sharding is a classic junior tell.</p>
+      <div class="statement io"><strong>The ladder:</strong> indexes → caching → read replicas → vertical scaling → sharding. Plus: shard key choice, hot shards, rebalancing.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>Do you climb the ladder in order, or reach for sharding first?</li>
+          <li>How do you pick a shard key, and what makes a bad one?</li>
+          <li>What breaks when you shard? (Joins, transactions, unique counters.)</li>
+          <li>Replication lag: "a user posts, refreshes, and the post is gone. Why?"</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <ol>
+          <li><strong>Indexing:</strong> a B-tree turns a full scan into a lookup. Cheapest win; each index slows writes a little.</li>
+          <li><strong>Cache + connection pooling:</strong> a cache soaks up repeated reads; a <strong>connection pooling</strong> layer reuses open connections so thousands of requests share a few hundred (ADO.NET pools by default).</li>
+          <li><strong>Read replicas:</strong> copies that serve reads; the primary takes all writes. Replication is async, so <strong>replication lag</strong> leaves a replica milliseconds to seconds behind.</li>
+          <li><strong>Vertical vs horizontal scaling:</strong> vertical is a bigger machine: no code change, but a price ceiling and one failure domain. Horizontal is more machines, which for writes means sharding.</li>
+          <li><strong>Sharding:</strong> split rows across independent databases by a key, e.g. <code>hash(userId) % 16</code>. The app routes each query to the right shard.</li>
+        </ol>
+        <p><strong>Shard key:</strong> pick it so load spreads evenly and common queries hit one shard. <strong>Hot shard:</strong> one key (a celebrity, one big tenant) takes most of the traffic and its shard melts. Rebalancing: adding shards moves data; consistent hashing keeps the movement small.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> one library → add index cards → photocopy popular books → build a bigger building → finally split into branch libraries by last name.</p>
+        <ul>
+          <li>Read-heavy pain → replicas + cache. Write-heavy or data-too-big pain → sharding.</li>
+          <li><strong>Interview default:</strong> "Azure SQL Hyperscale with read replicas first; at ~5K writes/s we shard by <code>userId</code>, hash-based, 16 logical shards, so user queries stay single-shard."</li>
+          <li>Cosmos DB partitions for you, but you still pick the partition key and a bad one still gives a hot partition.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Move</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>Read replicas</td><td>Easy 5–10× read scale</td><td>Lag → stale reads; failover needed</td></tr>
+          <tr><td>Vertical</td><td>No app changes</td><td>Price ceiling; one failure domain</td></tr>
+          <tr><td>Sharding</td><td>Near-linear write + storage scale</td><td>No cross-shard joins/transactions; rebalancing</td></tr>
+        </table>
+        <ul>
+          <li><strong>Read-your-writes fix:</strong> after a user writes, read their data from the primary for a short window. Name this when replication lag comes up.</li>
+          <li>Cross-shard queries become scatter-gather. Often better: a denormalized view maintained by events.</li>
+          <li>Reshard cheaply with virtual shards: 1024 logical shards on 8 physical nodes; moving one logical shard is small.</li>
+          <li>Hot shard fixes: a finer key, a random suffix merged on read, or a dedicated shard for the whale tenant.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-sql-nosql">
+    <summary>
+      SQL vs NoSQL
+      <span class="badge easy">Easy</span>
+      <span class="badge pattern">Storage</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Pick the store by data shape, query patterns, and consistency needs. Default to SQL until something concrete forces you out.</p>
+      <div class="statement io"><strong>Covers:</strong> relational vs document / key-value / wide-column / graph · Postgres &amp; SQL Server vs DynamoDB, Cosmos DB, Cassandra.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>"Why NoSQL here?" — give a concrete reason: scale, write throughput, or flexible schema.</li>
+          <li>What do you lose when you leave SQL?</li>
+          <li>Can you mix stores in one design and say which data goes where?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p><strong>SQL</strong> (SQL Server, Postgres) gives a fixed <strong>schema</strong>, <strong>joins</strong>, and multi-row <strong>ACID</strong> transactions. Reads scale with replicas; writes need sharding, so <strong>horizontal scale</strong> is manual work.</p>
+        <p><strong>NoSQL</strong> gives up joins and cross-partition transactions for built-in horizontal scale. Most of it is <strong>BASE</strong>: basically available, eventually consistent. Four families:</p>
+        <ul>
+          <li><strong>Key-value</strong> (Redis, DynamoDB): get/put by key. Sessions, carts.</li>
+          <li><strong>Document</strong> (MongoDB, Cosmos DB): JSON per item, query by field. Catalogs, profiles.</li>
+          <li><strong>Wide-column</strong> (Cassandra): rows grouped by partition key, sorted inside it. Messages, events.</li>
+          <li><strong>Graph</strong> (Neo4j, Cosmos Gremlin): relationships are the data. Friend-of-friend, fraud rings.</li>
+        </ul>
+        <p>In NoSQL you model from <strong>access patterns</strong>: list the queries, pick the partition key, and use <strong>denormalization</strong> (copy data into the shape each query reads) instead of joins. Azure Cosmos DB is the multi-model option: one partition key, five consistency levels.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> SQL = a spreadsheet with rules. Key-value = a coat check. Document = a folder of JSON files. Wide-column = one ledger per user. Graph = circles and arrows.</p>
+        <ul>
+          <li>Money, orders, inventory, bookings → SQL: transactions and constraints.</li>
+          <li>Massive scale, simple key access → key-value or document.</li>
+          <li>Append-heavy, time-ordered (chat, telemetry) → wide-column.</li>
+          <li>Relationship traversal as the core query → graph.</li>
+          <li><strong>Interview default:</strong> "Orders stay in Azure SQL for transactions; messages go to Cassandra/Cosmos because they are append-heavy and always read by conversation."</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <ul>
+          <li>"Schemaless" means schema-on-read: the schema moves into application code.</li>
+          <li>Pick the partition key first; changing it later is a data migration.</li>
+          <li>Mixed persistence is normal: SQL for orders, Azure Managed Redis for cache, blob storage for files, wide-column for events. Say which data lives where.</li>
+          <li>Modern SQL stretches far (JSON columns, partitioning, Azure SQL Hyperscale). Do not leave it for imaginary scale.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+  <details class="card" data-id="blk-cap">
+    <summary>
+      CAP &amp; consistency models
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Consistency</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">When the network between replicas breaks, a system cannot be both always-correct and always-up. Know which side your design picks, per data path.</p>
+      <div class="statement io"><strong>Covers:</strong> CAP in plain words · PACELC · strong vs eventual vs read-your-writes · quorums (R + W &gt; N).</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>CAP in your own words — not the three letters recited.</li>
+          <li>"Is your system CP or AP? Where does a user notice?"</li>
+          <li>Quorum math: why does N=3, W=2, R=2 give consistent reads?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p><strong>CAP:</strong> <strong>consistency</strong> (every read sees the latest write), <strong>availability</strong> (every request gets an answer), <strong>partition tolerance</strong> (the system keeps working when nodes cannot talk). Partitions happen in any network, so the real choice is <strong>CP vs AP</strong>: refuse some requests to stay correct (CP), or keep answering everywhere and accept stale data (AP).</p>
+        <p><strong>PACELC</strong> adds the normal case: if Partitioned, trade Availability vs Consistency; Else, trade Latency vs Consistency. Waiting for replicas costs latency even on a healthy network.</p>
+        <p><strong>Strong vs eventual consistency:</strong> strong means every read sees the latest write, like one machine. Eventual means replicas converge over time; you may briefly read old data. Read-your-writes (session) sits between: you see your own updates, others may lag.</p>
+        <p><strong>Quorum:</strong> with N replicas, write to W and read from R. If R + W &gt; N the read set overlaps the write set, so at least one copy you read is fresh. Typical: N=3, W=2, R=2.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> two cashiers share one till by radio. Radios die. One stops selling (CP: correct, partly down) or both keep selling and reconcile later (AP: up, maybe oversold).</p>
+        <ul>
+          <li>Strong: payments, inventory, seat booking, auth state.</li>
+          <li>Eventual: likes, view counts, feeds, analytics.</li>
+          <li>Read-your-writes: posts, profile edits.</li>
+          <li><strong>Interview default:</strong> assign consistency per path — "the booking path is CP; the browse path is AP." Never give one label to the whole system.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <ul>
+          <li>Tune quorums: W=1 is fast but can lose the newest write on failover; W=N is certain but barely available.</li>
+          <li>AP systems must resolve conflicts: last-write-wins (clock skew drops updates), version vectors (detect, app decides), or CRDTs (merge automatically).</li>
+          <li>Azure Cosmos DB offers five levels: strong, bounded staleness, session, consistent prefix, eventual. Say "session gives read-your-writes without paying for strong."</li>
+          <li>Eventual consistency pairs with idempotency and retries.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-queues">
+    <summary>
+      Message queues &amp; async processing
+      <span class="badge medium">Medium</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Async</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Put a queue between the fast part that must not fail (take the order) and the slow part that can retry (send the email). It decouples services, absorbs spikes, and makes retries safe.</p>
+      <div class="statement io"><strong>Covers:</strong> at-least-once vs at-most-once · idempotent consumers · dead-letter queues · ordering · Kafka vs RabbitMQ vs Azure Service Bus.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>"Consumer crashes halfway through a message — what happens?" (Redelivery → duplicates → idempotency.)</li>
+          <li>"Can you guarantee exactly-once?" — a trap. Answer: at-least-once + idempotent processing.</li>
+          <li>A poison message keeps failing. How do you stop it blocking the queue? (DLQ.)</li>
+          <li>Does ordering matter, and what guarantees it? (Per partition/session only.)</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p>A queue is <strong>decoupling</strong>: the <strong>producer</strong> writes a message and moves on; the broker stores it durably; a <strong>consumer</strong> processes it and acknowledges. If the consumer dies before the ack, the broker redelivers. That is <strong>at-least-once</strong>: nothing is lost, but duplicates happen. So the standard combo is at-least-once plus an <strong>idempotent consumer</strong>: processing the same message twice has no extra effect (dedupe on message id).</p>
+        <ul>
+          <li><strong>Dead-letter queue (DLQ):</strong> after N failed attempts, park the message aside and alert, so one bad message does not block the line.</li>
+          <li><strong>Ordering:</strong> guaranteed only inside a partition (Kafka) or session (Service Bus). Route by <strong>partition key</strong> — all events for <code>orderId=42</code> hit the same partition — and you get per-entity order.</li>
+          <li><strong>Pub/sub vs queue:</strong> a queue delivers each message to one consumer (work). Pub/sub delivers each event to every subscriber (fan-out). Service Bus has both: queues, and topics with subscriptions.</li>
+          <li><strong>Backpressure:</strong> watch consumer lag and queue depth; scale workers, and shed or degrade before the queue overflows.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> a kitchen ticket rail. Waiters clip orders and walk away; cooks pull at their own pace; the rail absorbs the rush.</p>
+        <ul>
+          <li>Anything the user should not wait for: emails, thumbnails, notifications, indexing.</li>
+          <li>Spike smoothing: flash-sale orders queue up; workers drain at a steady rate.</li>
+          <li>Not for request/response — an auth check cannot be "eventually" answered.</li>
+          <li><strong>Interview default:</strong> API writes the DB and publishes an event to Azure Service Bus; workers consume with idempotent handlers, retries with backoff, and a DLQ.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th></th><th>Kafka / Event Hubs</th><th>Service Bus / RabbitMQ</th></tr>
+          <tr><td>Model</td><td>Replayable log, consumer offsets</td><td>Queue; message deleted after ack</td></tr>
+          <tr><td>Throughput</td><td>Very high (streams)</td><td>Moderate (work queues)</td></tr>
+          <tr><td>Routing/filtering</td><td>Simple topics</td><td>Rich: topics, filters, sessions</td></tr>
+          <tr><td>Best fit</td><td>Event streams, analytics, fan-out</td><td>Commands, jobs, workflows</td></tr>
+        </table>
+        <ul>
+          <li><strong>Idempotency in practice:</strong> a unique constraint on the message id, or a processed-messages table updated in the same DB transaction as the work.</li>
+          <li><strong>Transactional outbox:</strong> writing the DB and publishing an event are two systems; one can fail. Write the event to an outbox table in the same transaction and let a relay publish it.</li>
+          <li>Ordering vs parallelism: more partitions means more parallel consumers, but order only per key.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-consistent-hashing">
+    <summary>
+      Consistent hashing
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Partitioning</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">A way to spread keys across servers so that adding or removing a server moves only a small slice of keys — instead of reshuffling nearly everything.</p>
+      <div class="statement io"><strong>Covers:</strong> why <code>hash(key) % N</code> fails · the ring · virtual nodes · where it shows up (caches, Dynamo/Cassandra, sharding).</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>What goes wrong with mod-N when N changes?</li>
+          <li>What fraction moves on the ring? (~1/N.)</li>
+          <li>Why virtual nodes?</li>
+          <li>Does consistent hashing fix a hot key? (No.)</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p>Consistent hashing puts servers and keys on one <strong>hash ring</strong>; a key belongs to the first server clockwise from it. A new server claims only the arc before it; a removed server spills only its arc to the next one. That is <strong>minimal re-mapping when nodes join/leave</strong>: about 1/N of keys move. With <code>hash(key) % N</code>, changing N remaps nearly every key — the whole cache misses at once and the database takes the full load.</p>
+        <p><strong>Virtual nodes:</strong> hash each server to 100–200 ring points, not one. Gaps even out, bigger machines take more points, and a dead node's load spreads over many successors.</p>
+        <p>It balances key counts, not traffic, so it does not fix <strong>hotspots</strong>: one viral key still overloads its owner. Durability comes from <strong>replication to next nodes</strong>: store each key on the next R distinct servers clockwise.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> guests at a round table; each plate goes to the next person clockwise. Seat one more guest and only that neighbourhood changes.</p>
+        <ul>
+          <li>Use whenever stateful nodes own keys: distributed caches, KV stores (Dynamo, Cassandra), shard routing, WebSocket gateway affinity.</li>
+          <li><strong>Interview default:</strong> ring with virtual nodes, replicate to the next R nodes; Azure Managed Redis clusters this way for you.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Scheme</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>Mod-N</td><td>Trivial</td><td>Node change remaps almost all keys</td></tr>
+          <tr><td>Ring + vnodes</td><td>~1/N keys move; smooth balance</td><td>Sorted points + binary search per lookup</td></tr>
+          <tr><td>Directory (range → node map)</td><td>Precise control; easy hot-range splits</td><td>A metadata service you must keep available</td></tr>
+        </table>
+        <ul>
+          <li>Hot key: replicate it to several nodes or put a local cache in front; the ring alone will not help.</li>
+          <li>After a topology change, moved keys arrive cold and briefly raise DB load.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+  <details class="card" data-id="blk-ratelimit-algos">
+    <summary>
+      Rate limiting algorithms
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Traffic</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Cap how many requests a client may make per time window. Protects you from abuse, buggy retry loops, and stampedes — and protects fair users from each other.</p>
+      <div class="statement io"><strong>Covers:</strong> fixed window · sliding log · sliding window counter · token bucket · leaky bucket — and how to choose.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>The fixed-window edge case: how does a client get 2× the limit through?</li>
+          <li>Which algorithm allows bursts, and which smooths them out?</li>
+          <li>What does each algorithm store per key?</li>
+          <li>What do you return on limit?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <ul>
+          <li><strong>Token bucket:</strong> up to B tokens, refilled at r per second; each request spends one, empty means reject. Allows a <strong>burst</strong> up to B at average rate r. The default.</li>
+          <li><strong>Leaky bucket:</strong> requests queue and drain at a fixed rate. Perfectly smooth output; excess waits or is dropped.</li>
+          <li><strong>Fixed window:</strong> one counter per minute. Simple, but 100 at 0:59 plus 100 at 1:01 is 200 in two seconds.</li>
+          <li><strong>Sliding window log:</strong> a timestamp per request; count the last 60 s. Exact, but memory grows with traffic.</li>
+          <li><strong>Sliding window counter:</strong> this window's count plus last window's weighted by overlap. Near-exact with two numbers.</li>
+        </ul>
+        <p>On limit return <strong>429 + Retry-After</strong> so clients back off instead of hammering you.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> token bucket = arcade tokens topping up on a schedule; leaky bucket = a funnel that drips at one rate.</p>
+        <ul>
+          <li><strong>Interview default:</strong> token bucket — burst-friendly, average exact, two numbers per key (tokens, last refill). ASP.NET Core 10 ships it in the built-in rate-limiting middleware.</li>
+          <li>Sliding window counter when strict per-window fairness matters.</li>
+          <li>Leaky bucket when the downstream needs a smooth rate, e.g. a fragile third-party API.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Algorithm</th><th>Memory/key</th><th>Bursts</th><th>Accuracy</th></tr>
+          <tr><td>Fixed window</td><td>1 counter</td><td>2× at edges</td><td>Loose</td></tr>
+          <tr><td>Sliding log</td><td>O(requests)</td><td>Exact control</td><td>Exact</td></tr>
+          <tr><td>Sliding counter</td><td>2 counters</td><td>Approximated</td><td>~Exact</td></tr>
+          <tr><td>Token bucket</td><td>2 numbers</td><td>Up to B</td><td>Average exact</td></tr>
+          <tr><td>Leaky bucket</td><td>Queue</td><td>Smoothed away</td><td>Output exact</td></tr>
+        </table>
+        <ul>
+          <li>Key by user id or API key when authenticated; IP only as a fallback (NAT shares IPs).</li>
+          <li>Limiter store down: fail open for product endpoints, fail closed for auth and expensive operations. Say the choice out loud.</li>
+          <li>Enforcement across many servers: see the "Distributed Rate Limiter" design card below.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-cdn-blob">
+    <summary>
+      CDN &amp; object/blob storage
+      <span class="badge easy">Easy</span>
+      <span class="badge pattern">Content</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Big files do not belong in your database or on your app servers. Put the bytes in blob storage, serve them from edge caches near users, and keep only metadata in the DB.</p>
+      <div class="statement io"><strong>Covers:</strong> CDN pull vs push · cache invalidation · blob storage (S3 / Azure Blob) · presigned (SAS) URLs · multipart upload.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>How does CDN content expire or update?</li>
+          <li>How do clients upload a 2 GB file without hogging your API servers?</li>
+          <li>How do private files stay private behind a CDN?</li>
+          <li>Where do the bytes live vs the metadata?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p><strong>Edge caching:</strong> a pull CDN fetches a file from your <strong>origin</strong> on first request and caches it at an edge near the user; later hits take ~10–50 ms. A push CDN is pre-loaded by you. The <strong>Cache-Control / TTL</strong> header says how long the edge may keep it.</p>
+        <p><strong>Cache invalidation (purge / versioned URLs):</strong> purge is slow, so use versioned names (<code>app.v42.js</code>) with a long TTL — a deploy is a new name, the old one ages out.</p>
+        <p><strong>Object storage</strong> (Azure Blob Storage, S3) stores objects by key: effectively infinite, 11 nines durable, cheap, serves HTTP directly.</p>
+        <p><strong>Pre-signed URL</strong> (Azure: SAS token): your API signs a short-lived URL so the client uploads or downloads straight to blob storage; bytes never touch your servers. Big files use <strong>multipart upload</strong>: parts in parallel, retry only failed parts, storage stitches them.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> the database is the card catalog (metadata, blob key); blob storage is the warehouse; the CDN is corner shops stocking bestsellers.</p>
+        <ul>
+          <li><strong>Interview default:</strong> upload via pre-signed URL → Azure Blob Storage; download via Azure Front Door Standard/Premium; one metadata row in the DB.</li>
+          <li>Upload flow to narrate: client asks API → API returns pre-signed URL → client uploads → client (or a storage event) confirms → API marks the file ready.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Choice</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>Files through app servers</td><td>Simple to build</td><td>Burns CPU/bandwidth; does not scale</td></tr>
+          <tr><td>Pre-signed direct upload</td><td>Bytes bypass your fleet</td><td>Needs a confirm step for metadata</td></tr>
+          <tr><td>Pull CDN</td><td>Zero ops, caches on demand</td><td>First hit slow; origin absorbs misses</td></tr>
+          <tr><td>Push CDN</td><td>Always warm</td><td>You manage distribution and cleanup</td></tr>
+        </table>
+        <ul>
+          <li>Private content on a CDN: short-lived signed URLs or token auth — never an obscure URL.</li>
+          <li>Video is not one big file: chunked HLS/DASH segments over CDN.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-resiliency">
+    <summary>
+      Resiliency &amp; observability
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Reliability</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">At scale, something is always failing. Design so failures stay small and short — and instrument so you see them before customers do.</p>
+      <div class="statement io"><strong>Covers:</strong> timeouts · retries with backoff + jitter · circuit breaker · bulkhead · graceful degradation · metrics/logs/traces · SLI/SLO.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>Retry storms: how do retries turn a blip into an outage, and why jitter?</li>
+          <li>What happens without timeouts? (Thread pile-up, cascading failure.)</li>
+          <li>Circuit breaker states — closed, open, half-open — and what trips it.</li>
+          <li>"Your p99 latency tripled at 2am. Walk me through finding it."</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <ul>
+          <li><strong>Timeout:</strong> every remote call gets a budget (say 500 ms). Without it a slow dependency pins your threads and your service dies too.</li>
+          <li><strong>Retry with exponential backoff + jitter:</strong> only for transient errors (timeouts, 503), a few times, waiting 1 s, 2 s, 4 s plus randomness so clients do not retry in lockstep. The call must be idempotent.</li>
+          <li><strong>Circuit breaker:</strong> after k failures stop calling the sick service (open); let a trickle test it (half-open); resume when healthy (closed). Fail fast.</li>
+          <li><strong>Bulkhead:</strong> separate thread/connection pools per dependency, so one slow dependency cannot drain everything.</li>
+          <li><strong>Graceful degradation:</strong> serve something instead of nothing — recommendations down? show bestsellers. <strong>Health checks</strong> let the load balancer pull a bad instance out.</li>
+          <li>Observability is <strong>logs / metrics / traces</strong>: structured logs with a correlation id; rate, errors, p99 latency; one request followed across services. <strong>SLO</strong> = the target you promise ("99.95% succeed in &lt; 300 ms"); error budget = the failure you may spend.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> a ship — watertight compartments (bulkheads), shutoff valves (breakers), gauges on everything (metrics).</p>
+        <ul>
+          <li><strong>Interview default:</strong> one sentence in every design: "All cross-service calls get timeouts, retries with exponential backoff and jitter, and circuit breakers; we emit rate/error/duration metrics and trace with correlation ids."</li>
+          <li>Then one concrete degradation path: "if ranking is down, the feed falls back to chronological."</li>
+          <li>.NET 10: <code>AddStandardResilienceHandler()</code> from the HTTP resilience package gives timeout, retry and breaker in one line; Application Insights for traces and metrics, Azure Monitor alerts on SLO burn.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Pattern</th><th>Protects against</th><th>Trap</th></tr>
+          <tr><td>Timeout</td><td>Thread pile-ups</td><td>Too short → false failures</td></tr>
+          <tr><td>Retry + backoff + jitter</td><td>Transient blips</td><td>Amplifies real outages; needs idempotency</td></tr>
+          <tr><td>Circuit breaker</td><td>Hammering a dying dependency</td><td>Thresholds need tuning</td></tr>
+          <tr><td>Bulkhead</td><td>One dependency starving all</td><td>Smaller pools each</td></tr>
+          <tr><td>Degradation</td><td>All-or-nothing outages</td><td>Product must agree the fallbacks</td></tr>
+        </table>
+        <ul>
+          <li>Retry budget: retries may add at most ~10% traffic — a fleet retrying 3× triples load exactly when the system is weakest.</li>
+          <li>Alert on symptoms users feel (SLO burn rate), not causes (CPU%). Causes go on dashboards, not pagers.</li>
+          <li>Timeout budgets nest: if the edge has 1 s, inner calls get less, or inner retries outlive the caller.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-idempotency-sagas">
+    <summary>
+      Idempotency, the outbox pattern and sagas (distributed transactions)
+      <span class="badge medium">Medium</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Consistency</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">How to keep data correct when one business action spans a database write, a message and another service — without a distributed transaction. The most common "what if it fails halfway?" probe in recent interviews.</p>
+      <div class="statement io"><strong>Covers:</strong> why retries need idempotency keys · dual-write problem · transactional outbox · saga (choreography vs orchestration) with compensating actions · exactly-once is really at-least-once + dedupe.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>"The client timed out and retried — did we charge twice?"</li>
+          <li>"You wrote to the DB and the message publish failed. Now what?"</li>
+          <li>"Why not a 2-phase commit across services?"</li>
+          <li>"Order placed, payment failed, stock already reserved — how do you undo?"</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p><strong>Idempotency:</strong> networks fail after the server did the work, so clients retry; an operation must be safe to repeat. Clients send an <strong>Idempotency-Key</strong> (a UUID per attempt-group); the server stores key → result and returns the stored result for a duplicate. Natural keys work too (order id, "set status = shipped").</p>
+        <p><strong>Dual-write problem:</strong> "save order to DB, then publish OrderPlaced" can fail between the two, leaving a saved order nobody hears about (or a message for an order that rolled back). The fix is the <strong>transactional outbox</strong>: write the event into an <code>Outbox</code> table <em>in the same DB transaction</em> as the order; a relay process reads the outbox and publishes, marking rows sent. Delivery becomes <strong>at-least-once</strong>, so consumers de-duplicate by event id.</p>
+        <p><strong>Saga:</strong> a multi-service business transaction broken into local transactions, each with a <strong>compensating action</strong> (reserve stock ↔ release stock, charge ↔ refund). <strong>Choreography</strong>: services react to each other's events — simple for 2–3 steps, hard to follow beyond. <strong>Orchestration</strong>: a coordinator (a state machine, e.g. an Azure Durable Function) tells each service what to do and runs compensations on failure — explicit and debuggable.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> a travel booking — flight, hotel, car are separate companies; if the hotel fails you cancel the flight (compensate), you do not hold all three in one lock.</p>
+        <pre><code>Outbox flow:
+  BEGIN TX
+    INSERT INTO Orders ...
+    INSERT INTO Outbox (id, type='OrderPlaced', payload, sent=false)
+  COMMIT
+  relay: SELECT unsent -&gt; publish to Service Bus -&gt; UPDATE sent=true   (at-least-once)
+  consumer: if ProcessedEvents contains event.id -&gt; skip; else handle + record id</code></pre>
+        <ul>
+          <li>Idempotency keys on every mutating endpoint a client can retry (payments, orders, messages).</li>
+          <li>Outbox whenever a DB write and a message must both happen.</li>
+          <li>Saga when a flow spans services and some steps must be undone; prefer orchestration past 3 steps.</li>
+          <li><strong>Interview default:</strong> idempotency key + outbox + orchestrated saga; say "at-least-once delivery with idempotent consumers" instead of "exactly-once".</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Approach</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>2PC / distributed transaction</td><td>Atomic across stores</td><td>Blocking locks, coordinator SPOF, does not work across HTTP services — avoid</td></tr>
+          <tr><td>Outbox + relay</td><td>No lost events, simple</td><td>Extra table, relay lag (ms–s), duplicates possible</td></tr>
+          <tr><td>Choreography saga</td><td>Loose coupling</td><td>Flow is implicit; cyclic dependencies; hard to see where a transaction is stuck</td></tr>
+          <tr><td>Orchestration saga</td><td>Explicit state, retries, timeouts</td><td>A coordinator to run and scale; some coupling to it</td></tr>
+        </table>
+        <ul>
+          <li>Compensation is not rollback: the charge happened and the refund is a new fact; design for the window where both are visible (pending states).</li>
+          <li>Idempotency store needs a TTL and should hold the <em>response</em>, not just "seen", so a retry gets the same 201 with the same id.</li>
+          <li>Change Data Capture (Debezium, SQL CDC) is the outbox without the relay code; same guarantees.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-realtime">
+    <summary>
+      Real-time delivery — polling, long polling, SSE and WebSockets
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Communication</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">How the server pushes updates to a client — chat messages, live scores, notifications, collaborative editing — and how to keep millions of open connections manageable.</p>
+      <div class="statement io"><strong>Covers:</strong> short polling · long polling · Server-Sent Events · WebSockets (and SignalR) · the connection-gateway layer · pub/sub fan-out behind it · presence and reconnection.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>"Why not just poll every second?" (Wasted requests, latency up to the interval, thundering herd.)</li>
+          <li>"WebSocket or SSE for notifications?" (SSE: one-way, plain HTTP, auto-reconnect; WebSocket: two-way.)</li>
+          <li>"User A is on gateway 1, user B on gateway 7 — how does a message cross?" (Pub/sub between gateways, or a user → gateway registry.)</li>
+          <li>"What happens when a gateway dies with 50K connections?"</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Technique</th><th>How</th><th>Good for</th><th>Cost</th></tr>
+          <tr><td><strong>Short polling</strong></td><td>Client asks every N seconds</td><td>Rare, non-urgent updates; dashboards</td><td>Latency ≈ N, mostly empty responses</td></tr>
+          <tr><td><strong>Long polling</strong></td><td>Server holds the request until data or timeout (~30 s), client immediately re-asks</td><td>Near-real-time where WebSockets are blocked</td><td>One hanging request per client; reconnect churn</td></tr>
+          <tr><td><strong>SSE</strong></td><td>One HTTP response kept open, server streams <code>data:</code> events; browser auto-reconnects with <code>Last-Event-ID</code></td><td>Server → client only: notifications, feeds, progress</td><td>No client → server channel (use normal POSTs)</td></tr>
+          <tr><td><strong>WebSockets</strong></td><td>HTTP upgrade to a persistent full-duplex TCP connection</td><td>Chat, games, collaborative editing, trading</td><td>Stateful connections: sticky routing, heartbeats, custom reconnect; no HTTP caching</td></tr>
+        </table>
+        <p>At scale the persistent connections live on a <strong>connection gateway</strong> tier (stateless business services behind it). A <strong>registry</strong> (Redis: userId → gateway) or a <strong>pub/sub bus</strong> (Redis Pub/Sub, Azure Web PubSub / SignalR Service) routes a message to whichever gateway holds the recipient. Gateways send <strong>heartbeats</strong> to detect dead clients and keep NATs open; clients reconnect with exponential backoff and ask for anything missed since a cursor.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> polling is checking the mailbox every hour; long polling is waiting at the mailbox; SSE is a newspaper subscription; WebSockets is a phone call.</p>
+        <pre><code>client ⇄ WS gateway (holds ~100K+ conns/node) ⇄ Redis pub/sub (channel per user or room)
+                                                 ↑
+                           chat/notification service publishes "deliver to user 42"
+registry: user 42 -&gt; gateway 7   (or every gateway subscribes to channels for its users)</code></pre>
+        <ul>
+          <li>Default to <strong>SSE</strong> for one-way pushes (cheapest, works through proxies), <strong>WebSockets</strong> when the client also streams (typing, cursors, game input).</li>
+          <li>In .NET say <strong>SignalR</strong>: it picks WebSockets → SSE → long polling automatically and Azure SignalR Service hosts the connections for you.</li>
+          <li><strong>Interview default:</strong> WebSocket gateway tier + Redis pub/sub for fan-out + durable store for history; clients catch up by cursor on reconnect.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <ul>
+          <li><strong>Capacity:</strong> a connection costs memory (tens of KB) not CPU; 1M users ≈ 10–20 gateway nodes. Load balancers must support long-lived connections (L4 or L7 with WebSocket upgrade, idle timeouts raised).</li>
+          <li><strong>Delivery guarantee:</strong> a push over a socket is fire-and-forget; persist first, push second, and let the client ack or re-fetch by cursor. Never let the socket be the source of truth.</li>
+          <li><strong>Gateway failure:</strong> 50K clients reconnect at once — jittered backoff on the client and a connection-rate limiter on the server prevent a thundering herd.</li>
+          <li><strong>Hot rooms:</strong> a room with 1M viewers should fan out from gateway-local subscriptions, not 1M registry lookups; group channels per room, per-user channels for DMs.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-microservices-gateway">
+    <summary>
+      Monolith vs microservices, API gateway and service communication
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Architecture</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">When to split a system into services, what sits in front of them, and how they talk — sync (REST/gRPC) vs async (events). Expect "would you start with microservices?" and "how do services find each other?"</p>
+      <div class="statement io"><strong>Covers:</strong> modular monolith first · service boundaries (bounded contexts) · API gateway duties · service discovery · REST vs gRPC vs messaging · database-per-service and its cost.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>"Microservices from day one?" (No — modular monolith; split when team size or scaling needs force it.)</li>
+          <li>"What does the API gateway do that a load balancer doesn't?" (Auth, rate limiting, routing, aggregation, TLS termination, versioning.)</li>
+          <li>"Service A needs data owned by service B — join across databases?" (No: call B's API, or keep a read-only copy fed by events.)</li>
+          <li>"When gRPC over REST?"</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p>Start with a <strong>modular monolith</strong>: one deployable, clear internal module boundaries, one database. Split into <strong>microservices</strong> when you need independent deploys for many teams, independent scaling of a hot component, or isolation of a risky one. Boundaries follow <strong>bounded contexts</strong> (orders, payments, catalog), each owning its <strong>own database</strong> — that is what gives independence and what makes cross-service joins and transactions hard (see outbox / sagas).</p>
+        <p>An <strong>API gateway</strong> is the single entry point: TLS, <strong>authentication</strong> (validate the JWT once), <strong>rate limiting</strong>, routing by path/version, request aggregation for mobile (BFF — backend for frontend), and response caching. Behind it, services find each other via <strong>service discovery</strong> (Kubernetes DNS, Consul) and talk <strong>synchronously</strong> when the caller needs an answer now (REST/JSON for public APIs, <strong>gRPC</strong> for internal: binary, typed contracts, streaming, ~5–10× less overhead) or <strong>asynchronously</strong> through a broker when work can happen later or must fan out to many consumers (Service Bus, Kafka).</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> a restaurant — one kitchen (monolith) is efficient until the queue at the pass becomes the bottleneck; then you split into stations (services) and need a head chef calling orders (gateway) and tickets passing between stations (messages).</p>
+        <pre><code>mobile/web → API gateway (auth, rate limit, routing, BFF) → order-svc ──gRPC──→ inventory-svc
+                                                             │
+                                                             └──event "OrderPlaced"──→ bus → email-svc, analytics-svc</code></pre>
+        <ul>
+          <li>Sync call: the caller cannot proceed without the answer (price check, auth). Add timeout + retry + circuit breaker.</li>
+          <li>Async event: others merely need to know (notifications, reporting, search indexing). Decouples availability.</li>
+          <li><strong>Interview default:</strong> gateway + a handful of services by bounded context, REST externally, gRPC internally, events for side effects, one DB per service.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Choice</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>Monolith</td><td>Simple deploy, transactions, in-process calls, easy refactors</td><td>One scaling unit; one slow build; blast radius of a bad deploy</td></tr>
+          <tr><td>Microservices</td><td>Independent deploy/scale/tech per team</td><td>Network failures, data duplication, observability and ops burden, distributed transactions</td></tr>
+          <tr><td>REST</td><td>Universal, cacheable, human-readable</td><td>Verbose JSON, no streaming, loose contracts</td></tr>
+          <tr><td>gRPC</td><td>Fast, typed (.proto), bidirectional streaming</td><td>Not browser-native, harder to debug by eye</td></tr>
+        </table>
+        <ul>
+          <li>Chatty synchronous chains multiply latency and failure probability — aggregate at the gateway or replicate read data via events.</li>
+          <li>A shared database between services is a "distributed monolith": you get the network cost without the independence.</li>
+          <li>Mention service mesh (Istio/Linkerd/Dapr) only as "mTLS, retries and tracing handled outside the code" — do not lead with it.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="blk-search-indexing">
+    <summary>
+      Search &amp; indexing — inverted index, Elasticsearch, and keeping it in sync
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Storage</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">"Add search to the product catalog / tweets / documents." Why <code>LIKE '%term%'</code> does not scale, what an inverted index is, and how search stays consistent with the primary database.</p>
+      <div class="statement io"><strong>Covers:</strong> inverted index · tokenization and analyzers · relevance (TF-IDF / BM25) · Elasticsearch / Azure AI Search as a secondary store · indexing pipeline via events · sharding and near-real-time refresh.</div>
+
+      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+        <ul>
+          <li>"Why not a SQL <code>LIKE</code> or a B-tree index?" (Leading wildcard = full scan; no ranking, no stemming.)</li>
+          <li>"What is an inverted index?" (term → list of document ids, like a book index.)</li>
+          <li>"A product price changed — when does search reflect it?" (Event → indexer → near-real-time, seconds.)</li>
+          <li>"Search is down — does the site go down?" (No: it is a secondary store; degrade to basic DB filtering.)</li>
+        </ul>
+      </div></details>
+
+      <details class="fold explain"><summary>Explanation (plain words)</summary><div class="fold-body">
+        <p>A database index on a column finds rows by exact value or prefix. Full-text search needs the opposite mapping: an <strong>inverted index</strong> from each <strong>term</strong> to the documents (and positions) containing it. Text goes through an <strong>analyzer</strong> — lowercase, split into tokens, drop stop words, <strong>stem</strong> ("running" → "run") — at index time and at query time, so the same normalization applies to both. A query ANDs/ORs the posting lists and <strong>ranks</strong> hits by relevance (<strong>BM25</strong>: rarer terms and shorter documents score higher), optionally boosted by business signals (popularity, recency).</p>
+        <p>You do not build this; you run <strong>Elasticsearch/OpenSearch</strong> or <strong>Azure AI Search</strong> as a <strong>secondary, derived store</strong>. The primary DB stays the source of truth; every create/update/delete emits an event (outbox or CDC) that an <strong>indexer</strong> consumes and applies to the search index — <strong>near-real-time</strong> (the index refreshes about every second). The index is sharded by document id and replicated; queries scatter to every shard and gather the top-K.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Mental model + when to use</summary><div class="fold-body">
+        <p><strong>Mental model:</strong> the index at the back of a textbook — you look up "sharding" and get page numbers, instead of reading every page.</p>
+        <pre><code>write path:  API → SQL (truth) → outbox/CDC → indexer → Elasticsearch (derived, rebuildable)
+read path:   API → Elasticsearch: query "wireless headphones", filter brand/price, sort by score → ids
+             → hydrate details from cache/DB (or store display fields in the index to skip this)</code></pre>
+        <ul>
+          <li>Use it for free-text search, typo tolerance, faceted filtering, autocomplete (edge n-grams or a trie — see Typeahead).</li>
+          <li>Keep the index <strong>rebuildable</strong> from the primary store: a full re-index job is your recovery and schema-migration tool.</li>
+          <li><strong>Interview default:</strong> SQL/Cosmos as truth, events to an indexer, Elasticsearch/Azure AI Search for queries, results hydrated from cache.</li>
+        </ul>
+      </div></details>
+
+      <details class="fold sol2"><summary>Trade-offs &amp; senior-level points</summary><div class="fold-body">
+        <table class="mini">
+          <tr><th>Option</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>SQL <code>LIKE</code></td><td>Zero infra</td><td>Full scans, no ranking; fine below ~100K rows</td></tr>
+          <tr><td>SQL full-text index</td><td>Built in, transactional</td><td>Limited relevance/analyzers, scales with the DB only</td></tr>
+          <tr><td>Elasticsearch / AI Search</td><td>Relevance, facets, scale, vectors</td><td>Second system to run; eventual consistency (seconds); dual-write discipline</td></tr>
+        </table>
+        <ul>
+          <li>Deep pagination (page 1000) is expensive on scatter-gather — use <code>search_after</code> cursors and cap page depth.</li>
+          <li>Hot shards from a skewed routing key (all documents of one big tenant) — route by document id, filter by tenant.</li>
+          <li>Semantic search: embeddings + a vector index (HNSW) in the same engine; mention it as an extension, not the baseline.</li>
+        </ul>
+      </div></details>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="sec-designs">
+  <h2>3. Design questions</h2>
+  <p class="tldr">Ten classics. For each: agree requirements, do the math, start simple, then scale only the parts that break.</p>
+  <details class="card" data-id="dq-url-shortener">
+    <summary>
+      URL Shortener (bit.ly)
+      <span class="badge easy">Easy</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Read-heavy</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Turn a long URL into a short code; redirect anyone who opens it — fast, worldwide. The classic warm-up: small data, huge read skew.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> create short link (optional custom alias, optional expiry), redirect, basic click stats. <strong>Non-functional:</strong> redirect p99 &lt; 100 ms · ~100:1 read:write · very high availability (broken links look like a broken internet) · codes hard to guess, no collisions.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Custom aliases? Can links expire or be deleted?</li>
+          <li>Click analytics — real-time, or daily is fine?</li>
+          <li>Scale: new links per day, redirects per second?</li>
+          <li>Same long URL twice — same code or a new one?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>This is a read-heavy key-value lookup: ~100 reads per write, and a code's target almost never changes, so it caches perfectly. The only hard problem is generating unique codes without a central bottleneck.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>Writes ~40/s</span><span>Reads ~4K/s, peak ~10K/s</span><span>Storage ~3 TB / 5 yr</span></div>
+        <pre><code>Writes: 100M new links/month ≈ 10^8 / (30 × 10^5 s) ≈ 40/s
+Reads:  100× ≈ 4,000/s average → ~10,000/s peak
+Storage: 100M × 500 B/month ≈ 50 GB/month → ~3 TB over 5 years (small)
+Codes:  base62, 7 chars → 62^7 ≈ 3.5 × 10^12 — enough forever</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>POST   /links {longUrl, customAlias?, expiresAt?} → {shortUrl}
+GET    /{code}                → 302 redirect to longUrl
+GET    /links/{code}/stats    → {clicks}
+DELETE /links/{code}</code></pre>
+        <p><strong>Data model:</strong> one table <code>links(code PK, long_url, owner_id, created_at, expires_at)</code>, index on <code>owner_id</code>. Click counts live elsewhere (deep dive 3).</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>Stateless API behind a load balancer, one SQL database, Redis <strong>cache-aside</strong> for <code>code → longUrl</code> (Azure Managed Redis). Create = generate a 7-char <strong>base62</strong> code, insert, retry on the rare <strong>collision</strong>. Redirect = cache lookup, DB on miss, 302. The system is <strong>read-heavy</strong>, so the redirect path never writes.</p>
+        <pre><code>GET /r7f3Qx
+client -> LB -> API (stateless)
+                 |-> Redis: code -> longUrl   (hit ~95%+)
+                 |-> SQL DB: links            (on miss, then fill cache)
+API -> client: 302 Location: longUrl</code></pre>
+        <p><strong>Interview default:</strong> this baseline handles 40 writes/s and 4K cached reads/s. Say so, then scale it.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> global latency (one region = 150 ms round trips from Asia), the ID generator as a shared bottleneck, analytics writes on the hot redirect path.</p>
+        <ul>
+          <li>Scale reads: Redis + read replicas in several regions; Azure Front Door routes users to the nearest. Writes stay in one region (40/s).</li>
+          <li>A viral link is one hot key — Redis serves 100K/s, plus a tiny in-process cache on each API node.</li>
+        </ul>
+        <p><strong>Deep dive 1 — unique code generation:</strong></p>
+        <table class="mini">
+          <tr><th>Option</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>DB auto-increment → base62</td><td>Trivial, no collisions</td><td>Single writer; sequential = guessable</td></tr>
+          <tr><td><strong>Key generation service</strong> (each API node leases blocks of 100K ids)</td><td>No per-write coordination; scales</td><td>One small counter service; gaps on restart (fine)</td></tr>
+          <tr><td>Random 7 chars + insert-if-absent</td><td>Stateless, unguessable</td><td>Rare collision retry; check costs a read</td></tr>
+          <tr><td>Hash of long URL (prefix)</td><td>Same URL → same code (dedup)</td><td>Collisions need handling; one owner per URL</td></tr>
+        </table>
+        <p>Recommend the key generation service or random-with-retry; say why auto-increment alone fails (single writer, guessable).</p>
+        <p><strong>Deep dive 2 — 301 vs 302:</strong> 301 (permanent) lets browsers cache the redirect: less load, but no click stats and no clean <strong>expiry</strong> or target change. 302 keeps control at the cost of always being hit. Pick 302 and name the trade. Expired links: check <code>expires_at</code> on redirect, purge in a background job.</p>
+        <p><strong>Deep dive 3 — click analytics off the hot path:</strong> never <code>UPDATE click_count</code> per redirect. Emit an event (Azure Event Hubs/Kafka), aggregate in the background, store rollups. Counts are eventually consistent — say so.</p>
+        <p><strong>Interview tip:</strong> expect "what if the cache is cold or down?" Read replicas absorb the miss storm; per-node connection limits stop the DB being flattened.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-rate-limiter">
+    <summary>
+      Distributed Rate Limiter
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Counters</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">A rate-limiting service/middleware used by all our APIs — e.g. 100 requests/min per user — enforced consistently across many API servers.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> allow/deny per key (user, API key, IP) against configurable rules; return remaining quota + retry-after; multiple rules per request. <strong>Non-functional:</strong> adds &lt; 5 ms to each request · must not become the outage (define fail-open/closed) · ~1M checks/s fleet-wide · small overshoot tolerable (it's throttling, not billing).</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Limit per what — user, API key, IP, endpoint, or combinations?</li>
+          <li>Hard limit, or is a small overshoot acceptable? (Decides local caching.)</li>
+          <li>Global across regions, or per-region limits?</li>
+          <li>What do clients get — 429 with <code>Retry-After</code>, remaining-quota headers?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>An atomic counter per key is 90% of the system. The trade-off is exactness vs latency: shared Redis is accurate but a network hop; local memory is fast but approximate. Say it early.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>Checks = API QPS (~1M/s fleet)</span><span>State: ~100s of MB</span><span>Latency budget &lt; 5 ms</span></div>
+        <pre><code>Every API request → one check → limiter QPS = total API QPS (~1M/s)
+Keys: 10M active users × ~2 rules × ~30 B state ≈ 600 MB — fits Redis easily
+So: throughput and latency are the problems, not storage</code></pre>
+        <p><strong>API</strong> (a client library / middleware, not a public REST service — say this; in ASP.NET Core 10 the built-in rate-limiting middleware is the in-process half):</p>
+        <pre><code>check(key, ruleId) → {allowed, remaining, retryAfterMs}
+PUT /rules/{id} {keyType, limit, windowSec, burst}   // admin/config
+response headers: X-RateLimit-Remaining, Retry-After (on 429)</code></pre>
+        <p><strong>Data model:</strong> per (key, rule) in Redis — token bucket state <code>{tokens, lastRefillMs}</code> as a small hash; rules in config, cached in-process on every node.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>Middleware in every API server calls one shared Redis (Azure Managed Redis), keyed <strong>per user or per API key</strong>. Simplest correct version: fixed-window counter — one <strong>Redis atomic</strong> <code>INCR</code> plus <code>EXPIRE</code>.</p>
+        <pre><code>request -> API middleware -> Redis: INCR rl:{userId}:{minute}
+                             (set EXPIRE 60 on first hit)
+count &lt;= limit → pass through to handler
+count &gt;  limit → 429 + Retry-After</code></pre>
+        <p>Atomic <code>INCR</code> means two servers cannot double-count the same slot — the race the interviewer is fishing for. Over the limit → <strong>429</strong> with <code>Retry-After</code>. Weakness: 2× bursts at the window edge and one Redis round trip per request.</p>
+        <p><strong>Interview default:</strong> start with this, then upgrade to a token bucket in Lua (deep dive 1).</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> boundary bursts (fixed window), the extra hop on every request, Redis as a hot single point, multi-region.</p>
+        <p><strong>Deep dive 1 — token bucket in Redis via Lua:</strong> a <strong>token bucket</strong> allows bursts, and a <strong>Lua</strong> script keeps it atomic: read <code>{tokens, lastRefill}</code>, add <code>elapsed × rate</code> tokens (cap at burst), spend one if available, write back, return allow/deny. One round trip, no read-modify-write race. A <strong>sliding window counter</strong> (current window count + weighted previous window) also removes the boundary burst with two cheap <code>INCR</code>s; choose it when a smooth rate matters more than bursts.</p>
+        <p><strong>Deep dive 2 — cutting latency and Redis load:</strong> each API node takes tokens in batches (say 10) for a hot key, spends them locally, syncs every ~100 ms. Redis traffic drops ~10×; a node can briefly overspend, bounded by batch size × nodes — quantify that. Shard Redis by key hash for 1M/s; each key lives on one shard, so atomicity holds.</p>
+        <p><strong>Deep dive 3 — failure policy:</strong> <strong>fail-open vs fail-closed</strong>. Redis unreachable → circuit-break and fail open for product endpoints (dropping all traffic because the <em>limiter</em> died is self-inflicted downtime); fail closed for auth, OTP, and payment endpoints. Alert either way. Multi-region: per-region limits (simple, slight global overshoot) beat one global Redis (accurate, cross-region latency).</p>
+        <p><strong>Interview tip:</strong> they will probe the race between two servers ("both read 99, both allow") — the answer is atomicity at the store (INCR / Lua), not app-side locks. Say out loud that a distributed limiter is approximate by design.</p>
+      </div></details>
+    </div>
+  </details>
+  <details class="card" data-id="dq-chat">
+    <summary>
+      Chat System
+      <span class="badge medium">Medium</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Real-time</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Messaging with 1:1 chats, group chats, online presence, and sent/delivered/read receipts. Real-time delivery to phones that come and go.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> 1:1 + groups (cap ~200), delivery status, presence, history, multi-device. <strong>Non-functional:</strong> online delivery &lt; 200 ms · no message loss (durable before ack) · 50M DAU, 10M concurrent connections · per-conversation ordering · presence may be eventual.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Group size cap? (200 vs 100K changes the fan-out story.)</li>
+          <li>Multi-device sync? History — how long, searchable?</li>
+          <li>End-to-end encryption in scope? (Usually parked: the server can't read, so server features change.)</li>
+          <li>Offline users: push notifications in scope or a separate system?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>HTTP request/response cannot push to a phone. You need long-lived WebSocket connections held by a <strong>gateway fleet</strong>, plus a registry of which gateway holds user B right now. Receipts, presence and groups all ride on that spine. Second insight: persist first, deliver second — delivery is retryable, loss is not.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>~20K msg/s, peak 60K</span><span>10M concurrent conns ≈ 100 gateways</span><span>~400 GB/day messages</span></div>
+        <pre><code>50M DAU × 40 msgs/day = 2 × 10^9 /day ≈ 20K/s avg → 60K/s peak
+Text msg ≈ 200 B → 2 × 10^9 × 200 B ≈ 400 GB/day (media → blob storage)
+Connections: 10M concurrent ÷ ~100K per gateway box ≈ 100 gateways</code></pre>
+        <p><strong>API:</strong> WebSocket frames + REST for history:</p>
+        <pre><code>ws SEND    {convId, clientMsgId, text}         // client → server
+ws DELIVER {convId, msgId, senderId, text}     // server → client
+ws ACK / RECEIPT {msgId, state: delivered|read}
+GET  /conversations/{id}/messages?before={cursor}&amp;limit=50
+POST /conversations {memberIds[]}</code></pre>
+        <p><strong>Data model:</strong> wide-column store (Cassandra / Azure Cosmos DB) — <code>messages(convId PART KEY, msgId CLUSTERING, senderId, text, ts)</code>: append-heavy, always read by conversation. <code>conversations(id, members[])</code> in SQL/document DB. <code>presence</code> and <code>userId → gatewayId</code> routing in Redis with TTL. Per-device sync cursors: <code>device(userId, deviceId, lastSyncedMsgId per conv)</code>.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>Clients hold a <strong>WebSocket</strong> to a gateway (Azure Web PubSub if managed). The chat service persists the message, looks up the recipient's gateway in Redis, and pushes it. Offline recipient → <strong>push notification</strong> (Azure Notification Hubs); they pull history on reconnect.</p>
+        <pre><code>sender ==ws==> Gateway A -> Chat service
+                              1) write messages DB (durable) -> ack "sent" to sender
+                              2) Redis lookup: userB -> Gateway C
+                              3) Gateway C ==ws==> userB  -> device ack -> "delivered"
+                              3') userB offline -> Push Notification service
+receipts (delivered/read) flow back as tiny messages on the same path</code></pre>
+        <p>Gateways only hold connections; chat logic and state live behind them, so a gateway crash only forces reconnects.</p>
+        <p><strong>Interview default:</strong> WebSocket gateways, persist-then-deliver, per-device pull of missed messages on reconnect.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> <strong>group chat</strong> multiplies delivery, presence updates fan out to every contact, a gateway dies with 100K connections, and multi-device wants every message in N places.</p>
+        <p><strong>Deep dive 1 — message ordering &amp; receipts:</strong> the client attaches <code>clientMsgId</code> (idempotency — retries don't duplicate). The server assigns a per-conversation monotonic <code>msgId</code> (one partition owner per conversation), which gives <strong>message ordering</strong> per conversation; reject global order as unnecessary. Persist before ack; deliver at-least-once; devices dedupe by <code>msgId</code>. <strong>Delivery receipts</strong>: <strong>sent</strong> (server has it) → <strong>delivered</strong> (device acked) → <strong>read</strong> (user opened it).</p>
+        <p><strong>Deep dive 2 — group fan-out + multi-device sync:</strong> write the message once to the conversation partition; a <strong>fan-out</strong> worker (Azure Service Bus queue) resolves the 200 members and pushes to online devices' gateways. Each device keeps a cursor per conversation and pulls the gap on connect — pull makes sync self-healing. For huge channels (100K), don't fan out messages: push a tiny activity ping; clients fetch on open.</p>
+        <p><strong>Deep dive 3 — presence:</strong> heartbeat every ~30 s → Redis key with 60 s TTL; missing heartbeat = offline. Never broadcast every flap to all contacts: publish <strong>presence</strong> only to users who have that chat open, and debounce transitions. Trade: freshness vs a fan-out storm that can dwarf message traffic.</p>
+        <p><strong>Interview tip:</strong> expect "what exactly happens when a gateway dies?" Clients detect via heartbeat, reconnect through the LB to any gateway, re-register in Redis, pull missed messages via cursors — no loss because durability lives in the DB, not the gateway.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-notifications">
+    <summary>
+      Notification System (push / email / SMS)
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Async fan-out</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">A platform service other teams call to send push, email, and SMS, with retries, dedup, user preferences, and status tracking. The archetype of a queue-and-workers design.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> send(user, template, data, channels), respect preferences/opt-outs and quiet hours, dedup, delivery status, optional scheduling. <strong>Non-functional:</strong> 100M/day with 10× bursts · seconds-level latency OK (OTP = fast lane) · at-least-once + dedup · provider outages must not lose messages.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Which channels? Is OTP/transactional in scope?</li>
+          <li>Per-user caps and quiet hours?</li>
+          <li>Delivery status back to callers, or fire-and-forget?</li>
+          <li>Campaign blasts (10M at once) or only event-driven sends?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>A pipeline: validate → queue per channel → workers → providers (APNs, FCM, email provider, SMS provider). Providers are flaky, so everything retries; correctness comes from an idempotency key at the API and a dedup check right before the send. Design for duplicates.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>~1K/s avg, 10K/s bursts</span><span>Status rows ~20 GB/day</span><span>Queue absorbs spikes</span></div>
+        <pre><code>100M/day ≈ 10^8 / 10^5 ≈ 1,000/s average; campaign bursts ~10K/s
+Status: 100M × 200 B/day ≈ 20 GB/day → keep 30–90 days, then archive
+Device tokens: 500M rows, small — one indexed table</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>POST /notifications {idempotencyKey, userId, templateId, data,
+                     channels[], sendAt?}      → {id, status}
+GET  /notifications/{id}                       → {status per channel}
+PUT  /users/{id}/preferences {channel opt-ins, quietHours}</code></pre>
+        <p><strong>Data model:</strong> <code>notifications(id, idem_key UNIQUE, userId, template, channels, status, createdAt)</code> · <code>user_prefs(userId, optIns, quietHours)</code> · <code>device_tokens(userId, token, platform, lastSeen)</code>.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>The API validates, enforces <strong>idempotency</strong> (unique constraint on the key), applies <strong>user preferences</strong> (opt-outs, quiet hours), writes a status row, and enqueues one message per channel. Channel workers sit behind a <strong>provider abstraction</strong> (push / email / SMS): one <code>INotificationProvider</code> interface, so vendors are swappable. Broker redelivery is the <strong>retry</strong>; after N failures the message goes to a <strong>dead-letter</strong> queue.</p>
+        <pre><code>caller -&gt; Notification API -&gt; DB (status, idem_key UNIQUE)
+             |-&gt; queue:push  -&gt; push workers  -&gt; APNs / FCM
+             |-&gt; queue:email -&gt; email workers -&gt; email provider
+             |-&gt; queue:sms   -&gt; sms workers   -&gt; SMS provider
+workers: success -&gt; status=sent | transient fail -&gt; redeliver (backoff)
+         permanent fail -&gt; mark failed | N fails -&gt; DLQ + alert</code></pre>
+        <p><strong>Interview default:</strong> Azure Service Bus queues (built-in dead-letter queue, scheduled delivery, duplicate detection) plus Azure Notification Hubs for push.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> a 10M-user campaign as one API call, provider rate limits, a worker crash between "sent to provider" and "acked queue", and OTPs stuck behind marketing blasts.</p>
+        <p><strong>Deep dive 1 — <strong>deduplication</strong> layers:</strong> (1) the idempotency key makes caller retries safe. (2) Before the provider call, an atomic claim <code>SETNX sent:{notifId}:{channel}</code> in Redis with a TTL, so two workers cannot both send. (3) A crash after the provider call but before the ack can still double-send; exactly-once across a third party is impossible. Shrink the window, use provider-side dedup ids, and say this out loud.</p>
+        <p><strong>Deep dive 2 — retries and DLQ:</strong> transient errors (timeout, 429, 5xx) → redelivery with exponential backoff + jitter. Permanent (invalid token, unsubscribed) → mark failed, no retry. Poison messages → DLQ with alerting and replay. Feed "token invalid" responses back to prune <code>device_tokens</code>.</p>
+        <p><strong>Deep dive 3 — <strong>priority queues</strong> and <strong>rate limiting</strong>:</strong> an OTP/transactional fast lane with dedicated workers; a marketing bulk lane rate-limited per provider quota and per user (caps and quiet hours checked at send time, since queued messages may fire hours later). Campaigns: a fan-out job expands the audience into batches.</p>
+        <p><strong>Interview tip:</strong> expect "a user got the same email twice — why?" Walk the crash windows and which dedup layer catches each. Never claim exactly-once.</p>
+      </div></details>
+    </div>
+  </details>
+  <details class="card" data-id="dq-news-feed">
+    <summary>
+      News Feed
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Fan-out</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Users follow people; new posts show up in followers' feeds, newest-first (or ranked). The canonical fan-out-on-write vs fan-out-on-read question.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> create post, follow/unfollow, read paginated feed, like/comment counts. <strong>Non-functional:</strong> feed load p95 &lt; 500 ms · 200M DAU, read-skewed · eventual consistency fine (seconds to appear) · celebrities with 100M followers exist.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Chronological or ranked?</li>
+          <li>Do celebrity accounts exist, and what is the max follower count?</li>
+          <li>Media in posts? (Blob + CDN, orthogonal.)</li>
+          <li>How fresh must a new post be: seconds or minutes?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>You pay the fan-out cost at write time (precompute every follower's feed: fast reads, expensive posts) or at read time (gather from everyone you follow: cheap posts, expensive reads). Neither works alone at this scale; the expected answer is a hybrid split by follower count.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>Feed reads ~20K/s, peak 60K</span><span>Posts ~1K/s</span><span>Fan-out ~200K inserts/s</span></div>
+        <pre><code>Reads:  200M DAU × 10 feed loads ≈ 2 × 10^9/day ≈ 20K/s → 60K/s peak
+Writes: ~100M posts/day ≈ 1K/s
+Fan-out on write: 1K posts/s × ~200 followers avg ≈ 200K feed inserts/s
+Feed cache: 200M users × 500 post ids × 8 B ≈ 800 GB — cache active users only</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>POST /posts {text, mediaIds[]}         → {postId}
+POST /users/{id}/follow                 (and DELETE to unfollow)
+GET  /feed?cursor={ts,postId}&amp;limit=20 → {posts[], nextCursor}</code></pre>
+        <p><strong>Data model:</strong> <code>posts(postId, authorId, content, ts)</code> in a wide-column store (Azure Cosmos DB), partitioned by author. <code>follows(followerId, followeeId)</code> indexed both directions. Feed cache: a Redis list of post ids per user. Like counts in a separate eventually-consistent counter store.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>Pure <strong>fan-out on write</strong>: when someone posts, workers push the post id into each follower's <strong>feed cache</strong>. Reading the feed is one Redis read plus hydrating post bodies. The alternative, <strong>fan-out on read</strong>, gathers posts from everyone you follow at request time: cheap posts, but every feed load is a 200-way scatter.</p>
+        <pre><code>POST /posts -&gt; API -&gt; posts DB
+                  |-&gt; queue -&gt; fan-out workers:
+                        get followers -&gt; LPUSH feed:{follower} postId (trim ~500)
+GET /feed -&gt; API -&gt; LRANGE feed:{user} -&gt; multi-get post bodies (cache/DB) -&gt; respond</code></pre>
+        <p><strong>Interview default:</strong> fan-out on write, feed cache in Azure Managed Redis, hybrid for celebrities. Reads are O(1); it works until someone has 100M followers.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> one celebrity post = 100M list inserts (hours of lag); dormant users waste feed cache; a ranked feed does not fit a plain list.</p>
+        <p><strong>Deep dive 1 — <strong>hybrid for celebrities</strong>:</strong> users under a threshold (~100K followers) → fan-out on write. Celebrities → no fan-out; store the post once. At read time, merge the precomputed feed with fresh posts from the few celebrities the user follows (hot in cache, one multi-get). A small merge on the read path removes the 100M-insert storm. State the threshold and that it is tunable.</p>
+        <p><strong>Deep dive 2 — feed cache economics and <strong>ranking</strong>:</strong> materialize feeds only for active users (last 7 days), capped at ~500 ids; a returning dormant user gets one slow read-path rebuild. 50M active × 4 KB ≈ 200 GB, feasible. Ranking: fetch ~2× the page as candidates, score them (recency, affinity, engagement) in a ranking service, return the top 20; the architecture does not change.</p>
+        <p><strong>Deep dive 3 — <strong>cursor pagination</strong> and counters:</strong> cursor = (timestamp, postId), never offset; the list shifts under the reader and offsets duplicate or skip. Dedup ids when merging sources. Like counts: no join at read time; eventually-consistent counters with a short TTL.</p>
+        <p><strong>Interview tip:</strong> volunteer the hybrid before "what happens when a celebrity posts?" For "why not fan-out on read for everyone?": 60K QPS each doing a 200-way gather across partitions is a tail-latency disaster.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-file-sync">
+    <summary>
+      File Storage &amp; Sync
+      <span class="badge hard">Hard</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Core design exercise</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Files upload from any device, sync automatically to all of a user's devices, support sharing and versions, and reconcile offline edits. Practice chunking, conflict resolution, and offline recovery in depth.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> upload/download any size, auto-sync across devices, versioning, sharing, offline edits reconcile. <strong>Non-functional:</strong> durability ~11 nines · sync latency seconds · 500M users, ~100 PB · bandwidth-efficient (a 1-line edit must not re-upload 1 GB) · metadata strongly consistent (no device sees half a commit).</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Max file size? Sync whole files or deltas?</li>
+          <li>Real-time co-editing in scope? (Usually no; park it explicitly.)</li>
+          <li>How many devices per user; is a web client included?</li>
+          <li>Sharing depth: is link sharing enough?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>Split every file into content-addressed chunks (id = hash of bytes). Then dedup is free (same hash, store once), delta sync = "which chunk hashes changed", resumable upload = per-chunk retry, and a version = a list of chunk hashes. Second insight: metadata (small, consistent → SQL) and content (huge, immutable → blob) have opposite needs, so split them.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>~2.5K file ops/s</span><span>~100 PB blobs</span><span>Metadata ~5 TB (sharded SQL)</span></div>
+        <pre><code>Uploads: 50M active/day × 5 file ops ≈ 2.5 × 10^8/day ≈ 2.5K/s (chunk ops ~10×)
+Content: ~100 PB → blob storage, 3-way replicated / erasure-coded
+Metadata: 10^10 files × ~500 B ≈ 5 TB → SQL sharded by userId</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>POST /files/init {name, folderId, size, chunkHashes[]}
+     → {fileId, missingChunks[], uploadUrls[]}     // dedup happens here
+PUT  {presigned blob URL} per missing chunk        // bytes bypass API
+POST /files/{id}/commit {baseVersion, chunkHashes[]} → {version}
+GET  /files/{id}?version=n → metadata + chunk download URLs
+GET  /changes?since={cursor} → [{fileId, op, version}]   // the sync API
+POST /shares {fileId, grantee, role}</code></pre>
+        <p><strong>Data model:</strong> <code>files(id, ownerId, name, folderId, currentVersion)</code> · <code>versions(fileId, ver, chunkList, size, modifiedBy, ts)</code> · <code>chunks(hash PK, size, blobKey, refCount)</code> · <code>devices(userId, deviceId, lastSyncCursor)</code> · <code>changes(userId, seq, fileId, op)</code>, an append-only journal per user; sync = "everything after my cursor."</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>Client: <strong>watcher</strong> (detects local changes), <strong>chunker</strong> (<strong>chunking</strong> into 4 MB pieces, SHA-256 <strong>content hash</strong> per chunk), <strong>local index</strong> (file → chunk hashes), <strong>sync engine</strong>. Server: a <strong>metadata DB</strong> (Azure SQL Database Hyperscale, sharded by user) for files, versions and the change journal, and <strong>blob storage</strong> (Azure Blob Storage) for chunks. The init call does <strong>deduplication</strong>: it returns only the hashes the server lacks, which is also the <strong>delta sync</strong>.</p>
+        <pre><code>UPLOAD
+device: watcher -&gt; chunker (4 MB + SHA-256) -&gt; sync engine
+sync engine -&gt; Metadata service: init(name, chunkHashes)
+Metadata service -&gt; "missing: [h3, h7]" + presigned URLs
+sync engine -&gt; Blob storage: PUT h3, h7 (parallel, retry per chunk)
+sync engine -&gt; Metadata service: commit(version) -&gt; SQL txn + journal append
+
+DOWNLOAD / SYNC (other devices)
+device long-polls GET /changes?since=cursor
+new version -&gt; fetch metadata -&gt; download only chunks it lacks -&gt; reassemble</code></pre>
+        <p>Commit is one metadata transaction: a version exists entirely or not at all. Blob writes happen <em>before</em> commit, so a crash mid-upload leaves orphan chunks, never a broken file. <strong>Interview default:</strong> fixed 4 MB chunks + SHA-256, metadata in SQL, bytes to blob via presigned URLs, <strong>change notification</strong> by <strong>long polling</strong> <code>/changes</code> with a cursor.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> whole-tail re-uploads on small edits, two devices editing offline, dedup vs privacy, and 500M devices polling.</p>
+        <p><strong>Deep dive 1 — chunking and delta sync:</strong> fixed 4 MB chunks are simple, but inserting one byte early shifts every later boundary and the whole tail re-uploads. <strong>Content-defined chunking</strong> (rolling hash, rsync-style) sets boundaries by content, so an insert changes only nearby chunks; cost: more client CPU, variable sizes. Start fixed, upgrade hot paths to rolling hash. Send a full-file hash too, to short-circuit "nothing changed."</p>
+        <p><strong>Deep dive 2 — <strong>conflict resolution</strong>:</strong> every commit carries <code>baseVersion</code>. Server: if <code>current == base</code>, accept; else reject (optimistic concurrency). The loser does <em>not</em> overwrite; it uploads its copy as "Report (conflict copy — Device B)". Never silent last-write-wins: losing edits is unforgivable, a duplicate file is a shrug. Renames/moves travel as move ops in the journal, not delete+create, or a rename races a concurrent edit into data loss.</p>
+        <p><strong>Deep dive 3 — dedup vs privacy:</strong> cross-user dedup saves petabytes, but a client-side "do you have hash H?" leaks whether <em>anyone</em> has that file and breaks per-user encryption. Options: dedup only within a user/tenant, or server-side after upload. Chunks are GC'd by <code>refCount</code>: decrement on version delete, background sweep for zero-ref.</p>
+        <p><strong>Deep dive 4 — change notification at scale:</strong> do not push payloads. Push a tiny "something changed" ping (WebSocket via Azure SignalR Service, long-poll fallback) and let the device pull <code>/changes</code> with its cursor. A missed ping costs nothing; reconnect resumes from the cursor.</p>
+        <p><strong>Interview tip:</strong> expect "device offline for a week — walk me through reconnect", "two devices rename the same file", "exactly what is in the commit transaction". Practice narrating upload and download end to end.</p>
+      </div></details>
+    </div>
+  </details>
+  <details class="card" data-id="dq-typeahead">
+    <summary>
+      Typeahead / Autocomplete
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Low latency</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">As the user types in a search box, show the top 5–10 completions — within ~100 ms, ranked by popularity, refreshed as trends change.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> prefix → top-k suggestions ranked by popularity; rankings learn from real searches; filter offensive terms. <strong>Non-functional:</strong> p99 &lt; 100 ms end to end · every keystroke is a query (huge read QPS) · suggestions may lag reality by minutes–hours · personalization optional/out.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>How fresh must trending queries be — minutes or daily?</li>
+          <li>Per-language/market suggestion sets?</li>
+          <li>Typo tolerance in scope? (Usually parked.)</li>
+          <li>Min prefix length and max suggestions?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>Never compute suggestions at query time. <strong>Offline aggregation</strong> precomputes the <strong>top-k per prefix</strong>; serving is one lookup in an in-memory <strong>prefix cache</strong>. The read path and the rebuild pipeline are two separate, easy problems.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>~5K/s avg, 15K/s peak</span><span>Prefix map ~50 GB</span><span>Answer from RAM only</span></div>
+        <pre><code>10M DAU × 10 searches × ~5 keystrokes ≈ 5 × 10^8/day ≈ 5K/s → 15K/s peak
+100M distinct queries; store top-10 per prefix (prefixes len 1–10)
+≈ a few hundred million keys × ~100 B ≈ 50 GB → sharded Redis / in-memory</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>GET /suggest?q=hote&amp;k=8 → ["hotels", "hotel deals", ...]
+client: debounce ~150 ms, cancel stale in-flight requests,
+        filter previous results locally while typing</code></pre>
+        <p><strong>Data model:</strong> KV <code>p:{prefix} → [top-10 (term, score)]</code>. Pipeline: search logs → hourly counts → decayed scores → prefix map. Blocklist applied at build time.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>Serving = one GET on Azure Managed Redis; the client <strong>debounces</strong> keystrokes (~150 ms). A nightly job counts terms, keeps top-10 per prefix, and bulk-loads a versioned keyspace.</p>
+        <pre><code>keystroke "ho" -&gt; LB -&gt; API -&gt; Redis GET p:ho -&gt; ["hotels", "hotmail", ...]
+
+nightly pipeline:
+search logs -&gt; count terms -&gt; for each prefix keep top-10 -&gt; bulk load Redis
+(swap via versioned keyspace: build p_v42:*, flip a pointer, drop v41)</code></pre>
+        <p>A <strong>trie</strong> with top-k cached at each node is the single-box classic; the prefix→list KV is how you shard it.</p>
+        <p><strong>Interview default:</strong> prefix→top-k hash in sharded in-memory KV, rebuilt offline; name the trie and say why you did not pick it.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> daily rebuilds miss breaking news; one-char prefixes are extremely hot; global users need answers near them.</p>
+        <p><strong>Deep dive 1 — trie vs prefix hash:</strong> the trie saves memory and walks prefixes naturally, but shards and updates badly. The hash duplicates a term under every prefix, but gives O(1) lookups and trivial sharding by key. Spend the memory; take the hash.</p>
+        <p><strong>Deep dive 2 — freshness:</strong> the daily batch gives base scores; a streaming layer <strong>samples</strong> live searches (1 in 100) into a count-min sketch and merges the last hour's top terms every few minutes. Exponential decay fades old spikes. Approximate counts are fine — suggestions are a hint, not a ledger.</p>
+        <p><strong>Deep dive 3 — hot prefixes &amp; latency:</strong> replicate single-char keys across many read replicas; cache the ~10K hottest prefixes in-process on every API node, or at the edge (Azure Front Door) with a 1-minute TTL. Copy the whole map to every region — it is small and read-only.</p>
+        <p><strong>Interview tip:</strong> the probe is "every keystroke at 15K QPS — really?" Name the layers: debounce (~40% fewer calls), edge/in-process cache for hot prefixes, sharded in-memory KV. Nothing on the serve path touches a database.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-crawler">
+    <summary>
+      Web Crawler
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Pipeline</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Download billions of pages for a search index: follow links, never hammer any one site, skip duplicates, revisit pages that change. A politeness-and-pipeline problem.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> seed URLs → fetch → parse → extract links → keep crawling; store content; recrawl by freshness; obey robots.txt. <strong>Non-functional:</strong> ~1B pages/month · politeness: ≤1 concurrent request per host + delay · dedup URLs and near-duplicate content · resilient to traps, malformed HTML, giant files.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Purpose — search index, archive, mirror?</li>
+          <li>HTML only, or PDFs/images? JavaScript rendering? (Usually out.)</li>
+          <li>Whole web or a domain allowlist?</li>
+          <li>How fresh — news hourly, static pages monthly?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>The heart is the <strong>URL frontier</strong>: a <strong>BFS</strong> over links, driven by a scheduler rather than one big queue. It balances <strong>priority</strong> (important, fresh pages first) against <strong>politeness</strong> (never two concurrent requests to one host). Model it as per-host queues with a "next allowed time" per host.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>~400 pages/s</span><span>~100 TB content/month</span><span>URL set: 10B seen</span></div>
+        <pre><code>1B pages/month ≈ 10^9 / (2.6 × 10^6 s) ≈ 400 pages/s sustained
+Avg page 100 KB → 40 MB/s ingest ≈ 100 TB/month → blob storage
+Seen URLs: 10^10 × ~50 B ≈ 500 GB KV + a Bloom filter in RAM for speed
+Politeness math: 400 pages/s at 1 req/s/host needs ~400+ hosts in flight</code></pre>
+        <p><strong>Interfaces (internal):</strong> <code>frontier.enqueue(url, priority)</code> · <code>frontier.next(fetcher) → url</code> · <code>report(url, status, contentHash, links[])</code>.</p>
+        <p><strong>Data model:</strong> <code>url_seen</code> (Bloom + exact KV) · frontier state (per-host queues + next-allowed-time) · <code>pages(url, fetchTs, status, contentHash)</code>, bytes in Azure Blob Storage keyed by content hash · <code>hosts(robotsRules, crawlDelay, lastAccess)</code>.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <pre><code>seeds -&gt; URL frontier (priority + per-host politeness)
+frontier -&gt; fetchers (async HTTP, DNS cache, robots.txt check)
+fetchers -&gt; content store (blob, keyed by content hash)
+         -&gt; parser -&gt; link extractor -&gt; URL normalizer
+         -&gt; seen before? (Bloom filter) -- new URLs -&gt; frontier</code></pre>
+        <p>The scheduler gives a host to one fetcher at a time and waits <code>crawl-delay</code> (from <strong>robots.txt</strong>, default ~1 s) between requests to it. Fetchers are async-I/O <strong>distributed workers</strong> with a <strong>DNS cache</strong>; one box holds hundreds of connections to different hosts. <strong>Deduplication</strong> is two-level: a Bloom filter on normalized URLs, a <strong>content hash</strong> on fetched bytes.</p>
+        <p><strong>Interview default:</strong> Mercator-style frontier, hosts hash-partitioned across workers, Bloom + exact KV for URLs, content hash + SimHash for pages.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> one global queue serializes on hot hosts; the seen-set outgrows memory; traps generate infinite URLs; 100 nodes may gang up on one host.</p>
+        <p><strong>Deep dive 1 — frontier (Mercator-style):</strong> <em>front</em> queues by priority class (importance × freshness), <em>back</em> queues strictly one per host, and a min-heap of (host, nextAllowedTime) drives the scheduler. Refill a host's back queue from the front queues when it empties. Politeness caps per-host throughput, so you scale by crawling <em>more hosts in parallel</em>, never one host faster.</p>
+        <p><strong>Deep dive 2 — dedup:</strong> URL level — normalize (lowercase host, strip fragments and tracking params, resolve relative), then the Bloom filter: ~1% false positives skip a few new URLs, a fair trade for 10× less memory. Content level — exact dupes via content hash; near-dupes (same article, different boilerplate) via <strong>SimHash</strong> with a small Hamming distance.</p>
+        <p><strong>Deep dive 3 — traps &amp; distribution:</strong> cap URL length, depth and per-host page budget; timeouts and size limits per fetch. Partition <em>hosts</em> across nodes by hash: each host is owned by exactly one node, so its politeness state is node-local and needs no coordination.</p>
+        <p><strong>Deep dive 4 — freshness:</strong> recrawl priority = f(observed change rate, page importance): news hourly, docs monthly.</p>
+        <p><strong>Interview tip:</strong> the standard push is "100 crawler machines — how do they not gang up on one site?" Host partitioning answers it in one sentence. Also mention being a good citizen: honor robots.txt, identifiable user-agent, contact URL.</p>
+      </div></details>
+    </div>
+  </details>
+  <details class="card" data-id="dq-distributed-cache">
+    <summary>
+      Distributed Cache (design Redis)
+      <span class="badge hard">Hard</span>
+      <span class="badge pattern">Infrastructure</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Build the cache itself: a Redis-like in-memory key-value cluster — sub-millisecond GET/SET, terabytes across nodes, survives node failures. Infrastructure design, not app design.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> GET/SET/DEL with TTL, atomic ops (INCR), eviction when full. <strong>Non-functional:</strong> p99 &lt; 1 ms in-datacenter · millions of ops/s · add nodes with minimal key movement · availability over strong consistency — losing a few recent writes on failover is acceptable for a cache.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Pure cache (misses OK) or a durable store?</li>
+          <li>On failover, may we lose the last few writes? Serve stale from a replica?</li>
+          <li>Value size limits? Data structures beyond strings?</li>
+          <li>Single region or cross-region replication?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>Three separable sub-problems: partitioning (which node owns a key → <strong>consistent hashing</strong>), <strong>replication</strong> (copies for failover → async leader-follower), and the per-node engine (hashtable + <strong>eviction</strong> + <strong>TTL</strong>). Answer them one at a time.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>2 TB, ~2B items</span><span>5M ops/s</span><span>~64 primaries + 64 replicas</span></div>
+        <pre><code>Dataset: 2 TB, avg item 1 KB → ~2 × 10^9 items
+Node: ~64 GB usable RAM, ~100K ops/s
+RAM:        2 TB / 64 GB  ≈ 32 nodes
+Throughput: 5M / 100K     ≈ 50 nodes → say 64 primaries (+64 replicas)</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>GET k | SET k v [EX ttl] | DEL k | INCR k | MGET k1 k2 ...
+(client library owns routing: key → ring position → node)</code></pre>
+        <p><strong>Per-node internals:</strong> hashtable · eviction metadata (LRU list or sampled idle-time) · TTL: lazy delete on read + an active sampling sweeper.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p><strong>Client-side sharding</strong>: the client library hashes the key onto a consistent-hash ring (virtual nodes) and talks straight to the owner node in the <strong>cluster</strong> — no proxy hop. Each node runs a single-threaded event loop: no locks, predictable latency. When memory is full, evict <strong>LRU</strong>.</p>
+        <pre><code>app -&gt; client lib: hash(key) on ring -&gt; node 7 (owner)
+node 7: event loop -&gt; hashtable -&gt; reply   (&lt; 1 ms in-DC)
+memory full -&gt; evict (LRU) -&gt; accept new write
+TTL: expired? delete on read + background sampler</code></pre>
+        <p>Single-threaded is not slow: everything is RAM, nothing contends — Redis's actual bet. Scale with more nodes, not more threads.</p>
+        <p><strong>Interview default:</strong> the Redis Cluster model — client-side sharding over a consistent-hash ring, async primary→replica replication, approximate LRU. On Azure: Azure Managed Redis.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> a node dies with all its keys; one celebrity key saturates its owner; new nodes arrive cold; strict LRU costs memory.</p>
+        <p><strong>Deep dive 1 — eviction:</strong> exact LRU = hashmap + doubly-linked list, O(1) but two pointers per key (gigabytes at 2B keys). Redis's answer: <em>approximate</em> LRU — sample 5 random keys, evict the longest-idle. Nearly as good, ~zero overhead. Mention LFU for scan-resistance (one big scan must not flush the hot set).</p>
+        <p><strong>Deep dive 2 — replication &amp; failover:</strong> each primary streams changes async to a replica: writes stay fast; cost = a small loss window on crash, acceptable for a cache. Failure detection by quorum ("3 monitors agree it's dead"), promote the replica, publish the new topology to clients. Split-brain guard: config epochs — a returning old primary must demote itself.</p>
+        <p><strong>Deep dive 3 — hot keys &amp; big keys:</strong> consistent hashing balances key <em>counts</em>, not traffic; one viral key still melts its owner. Detect <strong>hot keys</strong> with per-key hit counters; fix with a tiny client-side cache (1 s TTL) or K replicated copies read round-robin (<code>key#1..K</code>). Big values: cap (~1 MB), chunk, or reject — one 100 MB value ruins tail latency.</p>
+        <p><strong>Interview tip:</strong> the guaranteed probe is "a node dies — walk me through the next 30 seconds": detection quorum → replica promotion → client topology update → which writes were lost and why that's fine for a cache. Close with when it's <em>not</em> fine — then you need a database.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-ticket-booking">
+    <summary>
+      Ticket Booking
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Concurrency</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Browse events, pick seats, pay. Never sell one seat twice — even when 500K fans hit "buy" the second sales open. Small data, brutal concurrency.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> browse/search events, live seat map, hold seats during checkout, pay, confirm/cancel. <strong>Non-functional:</strong> zero overselling (hard correctness) · hold TTL ~10 min · on-sale spikes: 100K+ concurrent on one event · payment provider is slow (seconds) and flaky · seat-map <em>view</em> may lag seconds; the <em>booking</em> decision must be exact.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Assigned seats or general admission? (GA is just a counter — a different problem.)</li>
+          <li>How long do users get to pay? Can they extend the hold?</li>
+          <li>Refunds, cancellations, resale in scope?</li>
+          <li>One currency/region, or global events?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>Split read and write paths. The seat map millions browse can be cached and seconds-stale; <strong>double-booking prevention</strong> lives in one small <strong>ACID</strong> transactional core — a seat state machine <code>available → held (TTL) → booked</code> with atomic transitions. Bookings are rare (10/s); views are huge. Don't let the big boring path complicate the small critical one.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>Browse ~5K/s</span><span>Bookings ~10/s</span><span>Spike: 10K holds/s briefly</span></div>
+        <pre><code>Browse: 10M DAU ≈ 5K QPS reads (cacheable)
+Book:   1M tickets/day ≈ 10/s — tiny; correctness, not throughput
+On-sale spike: 500K users, 50K seats, minutes → ~10K hold attempts/s burst
+Storage: trivial (events × seats × ~100 B)</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>GET    /events/{id}/seatmap       → sections + per-seat status (cached)
+POST   /holds {eventId, seatIds[]} → {holdId, expiresAt} | 409 taken
+POST   /bookings {holdId, paymentToken, idempotencyKey} → {bookingId}
+DELETE /holds/{id}</code></pre>
+        <p><strong>Data model (SQL — this is what transactions are for):</strong> <code>seats(eventId, seatId, status: available|held|booked, holdId, holdExpiresAt)</code> · <code>holds(id, userId, seatIds, expiresAt)</code> · <code>bookings(id, userId, seats, paymentId, status, idemKey UNIQUE)</code>. Index <code>(eventId, status)</code>.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>The hold is a <strong>seat lock with TTL</strong>, taken by one conditional UPDATE — the WHERE clause is the concurrency control:</p>
+        <pre><code>HOLD (SQL txn):
+  UPDATE seats SET status='held', holdId=@h, holdExpiresAt=now()+10min
+  WHERE eventId=@e AND seatId IN (@ids) AND status='available';
+  -- rows affected must equal count(@ids), else ROLLBACK → "seat taken"
+
+BOOK: verify hold valid -> charge PSP (idempotency key)
+      -> txn: held -> booked
+SWEEP: background job (+ lazy check on read) frees expired holds</code></pre>
+        <p>Two users race for seat 12A → the database serializes the two UPDATEs; exactly one affects the row. This is <strong>optimistic concurrency</strong>; the <strong>pessimistic</strong> alternative is <code>SELECT … FOR UPDATE</code>. No app locks, no distributed locks. The charge is an <strong>idempotent payment</strong>: one idempotency key per attempt, so a retry can't double-bill.</p>
+        <p><strong>Interview default:</strong> conditional UPDATE in Azure SQL Database as the single source of truth, 10-minute hold TTL, Redis only to accelerate reads — never to decide.</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> on-sale stampedes hammer the seat table; payment takes seconds and fails in ambiguous ways; the live seat map becomes a broadcast problem.</p>
+        <p><strong>Deep dive 1 — concurrency options (name all three, pick one):</strong></p>
+        <table class="mini">
+          <tr><th>Option</th><th>Win</th><th>Cost</th></tr>
+          <tr><td>Conditional UPDATE (status in WHERE)</td><td>Atomic, simple, no extra infra</td><td>Hot rows contend under spike (fine at 10K/s brief)</td></tr>
+          <tr><td>Pessimistic <code>SELECT … FOR UPDATE</code></td><td>Explicit, easy multi-seat reasoning</td><td>Held locks + long txns = lock queues, deadlocks</td></tr>
+          <tr><td>Redis hold + TTL</td><td>Fast, expiry for free</td><td>Two sources of truth; Redis/DB drift needs reconciliation</td></tr>
+        </table>
+        <p>Pick the conditional UPDATE: optimistic, with the DB as the single source of truth.</p>
+        <p><strong>Deep dive 2 — payments (slow, flaky third party):</strong> never hold a DB transaction open across the PSP call — the 10-min hold covers the gap. Booking states: <code>pending_payment → confirmed | failed</code>. Ambiguous timeout → query the PSP or await its webhook before deciding; crash after charge → a reconciliation job matches PSP records to bookings and refunds (compensating action). "User paid but the app crashed" must end in a ticket or a refund — automatically.</p>
+        <p><strong>Deep dive 3 — the on-sale stampede:</strong> don't let 500K browsers hit the seat table. (1) <strong>Virtual waiting room</strong>: queue users at the edge, admit at a rate the core sustains. (2) Serve section-level availability counts from cache; exact per-seat truth checked only at hold time. (3) Per-user rate limits and bot defenses. Trade: users wait in a fair line vs the site falling over.</p>
+        <p><strong>Interview tip:</strong> the two scripted pushes are "two users click the same seat in the same millisecond" (one atomic conditional update wins, the other gets 0 rows → 409) and "user paid but never got the ticket" (idempotent finalize + webhook reconciliation). Volunteer the seat state machine early — it shows you see where correctness lives.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-ride-hailing">
+    <summary>
+      Ride-hailing — matching riders to nearby drivers
+      <span class="badge hard">Hard</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Geo-index</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Riders request a trip; the system finds nearby available drivers, offers the trip, tracks the ride live and computes the fare. The core challenge is "who is near me?" over millions of moving points.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> drivers stream location; rider requests a ride; match to a nearby driver; live ETA/tracking; trip lifecycle (requested → accepted → in progress → completed) and fare. <strong>Non-functional:</strong> match in &lt; 3 s · location updates every ~4 s from 1M online drivers · 99.99% for matching · a driver must never get two trips at once.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Scale: online drivers and concurrent ride requests? (Say 1M drivers, 50K requests/min peak.)</li>
+          <li>Matching rule: nearest driver, or best ETA with road distance?</li>
+          <li>One offer at a time per driver, or broadcast to several?</li>
+          <li>Surge pricing, pooling, scheduled rides in scope? (Usually out.)</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>A 2D "find points within radius" query is the whole system: use a <strong>geospatial index</strong> (geohash / S2 cells) kept <strong>in memory</strong>, because driver positions change every few seconds and never need to be durable.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>Location writes: ~250K/s</span><span>Matches: ~1K/s</span><span>Live state: ~1M points, &lt; 1 GB</span></div>
+        <pre><code>1M drivers × 1 update / 4 s        = 250K location writes/s  → in-memory store, not a DB
+50K requests/min                   ≈ 1K matches/s           → each = one radius query + an offer
+driver point ≈ 100 B × 1M          ≈ 100 MB                  → fits in a few Redis shards
+trip records: 3M/day × 1 KB        ≈ 3 GB/day               → SQL/Cosmos, partitioned by city + day</code></pre>
+        <p><strong>API</strong> (drivers use a persistent connection; riders REST + push):</p>
+        <pre><code>WS  driver → location {lat, lon, heading, ts}      every 4 s
+POST /rides {pickup, dropoff}                     → rideId, state=REQUESTED
+WS  driver ← offer {rideId, pickup, eta}          driver has 15 s to accept
+POST /rides/{id}/accept   (driver)                → first accept wins
+GET  /rides/{id}                                  → state, driver position, ETA</code></pre>
+        <p><strong>Data model:</strong> Redis GEO / geohash buckets: <code>cell → set of driverIds</code> with position; <code>Driver{id, status, cell}</code>; durable <code>Trip{id, riderId, driverId, state, pickup, dropoff, fare}</code> in SQL (Azure SQL / Cosmos DB), partitioned by city.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>Drivers push locations over WebSockets to a <strong>location service</strong> that writes to <strong>Redis GEO</strong> (<code>GEOADD drivers:{city} lon lat driverId</code>). A ride request hits the <strong>matching service</strong>: <code>GEOSEARCH</code> radius 3 km → candidates sorted by distance → offer to the closest available driver; on accept, write the trip to SQL and notify the rider. One Redis per city keeps data local and small.</p>
+        <pre><code>driver app ──WS──→ location-svc ──→ Redis GEO (per city)
+rider app ──POST /rides──→ matching-svc ──GEOSEARCH──→ candidates ──offer via WS──→ driver
+                                         └──accept──→ Trip in SQL ──push──→ rider</code></pre>
+        <p><strong>Interview default:</strong> this plus "offer one driver at a time with a 15 s timeout" and "driver status flips to BUSY atomically on accept".</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> a single Redis for a mega-city, double-assigning a driver, straight-line distance vs road ETA, and location write volume.</p>
+        <p><strong>Deep dive 1 — the geo index:</strong> <strong>geohash</strong> encodes lat/lon into a string where a longer shared prefix means closer; a radius query reads the rider's cell plus its 8 neighbours (edge cases at cell borders). Shard the index by region/cell prefix; hot areas (airport) get finer cells. Updates are in-memory only; a driver that stops sending for 30 s is expired by TTL. Durable history (for trip replay, analytics) goes to a time-series/blob store asynchronously.</p>
+        <p><strong>Deep dive 2 — exactly one driver per trip:</strong> the accept is a race (two riders, one driver; or driver accepts after timeout). Make it a <strong>compare-and-set</strong>: <code>UPDATE Driver SET status='BUSY', tripId=@t WHERE id=@d AND status='AVAILABLE'</code> (or a Redis Lua script) — only one caller wins; the loser's trip re-enters matching. Offer with a <strong>lease</strong> (15 s TTL) so an unanswered offer moves on automatically.</p>
+        <p><strong>Deep dive 3 — better matching:</strong> take the top-N by straight-line distance, then call a routing/ETA service for road time and pick the best; batch matching every 1–2 s in dense areas (assign many riders to many drivers at once — better global outcome than greedy). Rider-side live tracking: the rider subscribes to the trip's channel; location-svc publishes the assigned driver's position every few seconds (not every driver's).</p>
+        <p><strong>Interview tip:</strong> say "geohash or S2 cells" early, then spend time on the accept race — that is where SDE-2 candidates separate from SDE-1.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-video-streaming">
+    <summary>
+      Video upload &amp; streaming — transcoding pipeline and CDN delivery
+      <span class="badge hard">Hard</span>
+      <span class="badge pattern">Blob + CDN + pipeline</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Users upload videos; viewers watch them smoothly on any device and connection. Covers large-file upload, the asynchronous processing pipeline, adaptive streaming and the metadata/view-count side.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> upload (up to GBs), process into multiple qualities, watch with adaptive quality, basic metadata/search, view counts. <strong>Non-functional:</strong> playback start &lt; 2 s · no buffering on 3G–fibre · uploads resumable · processing done in minutes · very read-heavy (100:1).</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Scale: uploads/day and concurrent viewers? (Say 500K uploads/day, 10M concurrent viewers.)</li>
+          <li>Live streaming in scope, or only on-demand? (On-demand.)</li>
+          <li>Which devices/qualities? (240p–4K.)</li>
+          <li>Comments, recommendations, monetization? (Out of scope.)</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>Video bytes never touch your servers' hot path: <strong>upload straight to blob storage</strong>, process <strong>asynchronously</strong> into segmented renditions, and serve everything through a <strong>CDN</strong>. Your services only handle metadata.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>Ingest: ~500 TB/day raw</span><span>Egress: CDN, PB/day</span><span>Metadata QPS: ~100K/s</span></div>
+        <pre><code>500K uploads/day × 1 GB avg        = 500 TB/day into blob storage (object store scales; cost is the issue)
+each video → 5 renditions          ≈ 2–3× storage after transcoding
+10M concurrent viewers × 3 Mbps    = 30 Tbps egress → only a CDN can serve this
+metadata: 100K reads/s             → cache + replicated DB</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>POST /videos                        {title, size}  → videoId + pre-signed upload URL (chunked/resumable)
+PUT  &lt;blob upload url&gt;              client uploads directly to storage in chunks
+POST /videos/{id}/complete          → status=PROCESSING, enqueue transcode job
+GET  /videos/{id}                   → metadata, status, manifest URL when READY
+GET  cdn/.../{id}/master.m3u8       → HLS/DASH manifest; player fetches 4–6 s segments</code></pre>
+        <p><strong>Data model:</strong> <code>Video{id, ownerId, title, status, durationSec, manifestUrl, createdAt}</code> in SQL/Cosmos; <code>Rendition{videoId, quality, path}</code>; raw + processed objects in blob storage keyed by videoId; view counters in Redis, flushed to the DB.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>The API issues a <strong>pre-signed URL</strong> and the client uploads directly to Azure Blob Storage (no bytes through the API). On completion a message goes to a queue; a <strong>transcoding worker</strong> (ffmpeg on a worker pool / Azure Media-style service) produces renditions and an <strong>HLS/DASH manifest</strong>, writes them to blob, and marks the video READY. Playback: the player fetches the manifest and segments from the <strong>CDN</strong> (Azure Front Door / CDN) with blob as origin.</p>
+        <pre><code>client ──PUT chunks──→ Blob (raw) ──event──→ queue ──→ transcode workers ──→ Blob (renditions + manifest)
+client ──GET metadata──→ API ──→ SQL/Cosmos (+ cache)
+player ──GET manifest/segments──→ CDN ──(miss)──→ Blob origin</code></pre>
+        <p><strong>Interview default:</strong> this is already most of the answer; make sure you say "pre-signed upload", "async pipeline", "adaptive bitrate", "CDN".</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> a 4 GB upload failing at 90%, slow/costly transcoding of long videos, viral videos and view counts, CDN misses in new regions.</p>
+        <p><strong>Deep dive 1 — resumable upload &amp; pipeline:</strong> upload in <strong>chunks</strong> (e.g. 8 MB blocks) with a per-chunk checksum; the client can resume from the last acknowledged block (Azure block blobs commit a block list). Transcoding is a <strong>DAG</strong>: split the source into segments → transcode segments in parallel across workers (per quality) → stitch → generate thumbnails → write manifest. Parallel-by-segment turns a 1-hour video into minutes. Use a priority queue so short videos are not stuck behind long ones; idempotent steps so retries are safe.</p>
+        <p><strong>Deep dive 2 — adaptive streaming:</strong> each rendition is cut into <strong>4–6 s segments</strong>; the manifest lists qualities; the player measures throughput and switches quality per segment (<strong>HLS/DASH</strong>). This is why playback starts fast (first segment is small) and why CDN caching works (segments are immutable files with long TTLs). Pre-warm the first segments of trending videos at edge POPs.</p>
+        <p><strong>Deep dive 3 — view counts and hot videos:</strong> do not <code>UPDATE views = views + 1</code> per play. Count in Redis (<code>INCR</code> per video, sharded) or stream play events to an aggregator and flush totals to the DB every few seconds; display counts are allowed to lag. Metadata for viral videos is cached (CDN + Redis) so the DB sees ~1 read per cache TTL, not 1M.</p>
+        <p><strong>Interview tip:</strong> interviewers often pivot to "now make it live streaming": same CDN + segments, but a continuous encoder produces segments every few seconds and the manifest is refreshed; latency floor ≈ 2–3 segment lengths.</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-payment-system">
+    <summary>
+      Payment system — correctness over everything (idempotency, ledger, reconciliation)
+      <span class="badge hard">Hard</span>
+      <span class="badge must">Must-do</span>
+      <span class="badge pattern">Consistency</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">A checkout service that charges customers through external payment providers (cards, UPI, wallets), records money movements, and never double-charges or loses a payment. Increasingly common at every big-tech loop because it tests consistency thinking, not scale.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> create a payment for an order, charge via a provider (PSP), webhooks for async results, refunds, a ledger of every movement, reconciliation with the PSP. <strong>Non-functional:</strong> exactly-once <em>effect</em> (no double charge) · durable (never lose a payment) · strongly consistent balances · ~1K payments/s, bursts at sales · audit trail.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Are we the merchant (calling a payment gateway) or the PSP itself? (Merchant side — much more common.)</li>
+          <li>Which flows: one-shot charge, auth + capture, refunds, payouts?</li>
+          <li>Do we hold balances (wallet) or only move money through providers?</li>
+          <li>Compliance: PCI scope — can we store card numbers? (No: tokenize at the PSP.)</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>Every external call can time out <em>after</em> succeeding. So the design is a <strong>state machine with idempotency keys at every hop</strong>, an <strong>append-only ledger</strong> as the source of truth, and <strong>reconciliation</strong> to catch what the happy path missed.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>Volume: ~1K payments/s</span><span>Storage: small (GB/yr)</span><span>Priority: correctness, not throughput</span></div>
+        <pre><code>1K payments/s × 5 rows each ≈ 5K writes/s   → a single well-indexed SQL primary (with replicas) handles this
+retention: 7+ years for audit               → ledger is append-only; archive old partitions
+latency budget: PSP call 1–3 s dominates    → our own work must be async-safe, not fast</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>POST /payments   Idempotency-Key: &lt;uuid&gt;   {orderId, amount, currency, method}
+                 → 201 {paymentId, status: PENDING|SUCCEEDED|FAILED}   (same key → same response)
+GET  /payments/{id}
+POST /payments/{id}/refunds   Idempotency-Key: &lt;uuid&gt;   {amount}
+POST /webhooks/psp             (signed) {pspPaymentId, event: succeeded|failed, ...}</code></pre>
+        <p><strong>Data model:</strong> <code>Payment{id, orderId, amount, currency, status, pspRef, idempotencyKey (unique), version}</code>; <code>LedgerEntry{id, paymentId, account, debit/credit, amount, createdAt}</code> — <strong>append-only, double-entry</strong> (every movement has a matching debit and credit, so the books always balance); <code>IdempotencyRecord{key, responseBody, expiresAt}</code>; <code>WebhookEvent{pspEventId (unique), processedAt}</code>.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>A <strong>payment service</strong> with a SQL database (ACID matters here). Create: check the idempotency key → insert <code>Payment PENDING</code> → call the PSP with <em>our payment id as the PSP's idempotency key</em> → update to SUCCEEDED/FAILED and write ledger entries in one transaction → store the response under the key. PSP <strong>webhooks</strong> update payments whose synchronous call timed out; the handler is idempotent by <code>pspEventId</code>.</p>
+        <pre><code>client ──POST /payments (key)──→ payment-svc ──→ SQL: Payment PENDING
+                                     │──→ PSP.charge(idempotency = paymentId) ──→ result / timeout
+                                     │──→ SQL TX: Payment SUCCEEDED + ledger debit/credit
+PSP ──webhook──→ payment-svc ──→ same transition, deduped by event id</code></pre>
+        <p><strong>Interview default:</strong> this, said with the words "idempotency key", "state machine", "double-entry ledger", "webhook dedupe".</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> timeouts between "PSP charged" and "we recorded it", concurrent updates to one payment, PSP outages, and drift between our ledger and the PSP's records.</p>
+        <p><strong>Deep dive 1 — the timeout window:</strong> we called the PSP, the response was lost. Never retry blindly with a new request: reuse the <strong>same idempotency key</strong> (PSP returns the original result) or query the PSP by our reference. Transitions are guarded by <strong>optimistic concurrency</strong> (<code>UPDATE … WHERE status='PENDING' AND version=@v</code>) so a webhook and a retry cannot both apply. The payment stays PENDING until confirmed; a <strong>sweeper job</strong> re-queries the PSP for payments pending longer than N minutes.</p>
+        <p><strong>Deep dive 2 — ledger and money math:</strong> store amounts as integers in minor units (paise/cents) or <code>decimal</code>, never float. The ledger is <strong>append-only</strong>: a refund is a new pair of entries, not an edit. Balances are derived (sum of entries, with periodic snapshots for speed). Double-entry means every transaction sums to zero across accounts — a cheap, powerful invariant check.</p>
+        <p><strong>Deep dive 3 — reconciliation &amp; resilience:</strong> a nightly job compares our ledger with the PSP's settlement file; mismatches go to a manual queue. Wrap PSP calls with timeouts, <strong>circuit breaker</strong> and provider fallback; queue payment requests (outbox) so a PSP outage delays rather than loses them. Webhook endpoint verifies the signature, stores the event first, processes asynchronously, returns 200 fast.</p>
+        <p><strong>Interview tip:</strong> they want to hear you choose SQL + transactions deliberately, and say "exactly-once effect via at-least-once delivery + idempotency". Avoid saying "distributed transaction".</p>
+      </div></details>
+    </div>
+  </details>
+
+  <details class="card" data-id="dq-job-scheduler">
+    <summary>
+      Distributed job scheduler (cron as a service)
+      <span class="badge medium">Medium</span>
+      <span class="badge pattern">Queues + leases</span>
+      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+    </summary>
+    <div class="inner">
+      <p class="statement">Users register jobs ("run report X every day at 02:00", "send this email at 5 pm") and the platform runs them on time, exactly once per schedule, across many workers that may crash. A clean test of queues, leases and idempotency.</p>
+      <div class="statement io"><strong>Agree on — Functional:</strong> create/update/delete jobs with a cron or one-off time; run jobs on workers; retries with backoff; execution history and status; priorities. <strong>Non-functional:</strong> run within a few seconds of the due time · a job never runs twice for the same schedule tick (or at least never concurrently) · no single point of failure · millions of jobs, thousands of executions/s.</div>
+
+      <details class="fold hint"><summary>Clarifying questions to ask</summary><div class="fold-body">
+        <ul>
+          <li>Scale: number of jobs and executions per second? (10M jobs, 5K executions/s.)</li>
+          <li>Precision: seconds or minutes?</li>
+          <li>What is a job — an HTTP callback, a message, or code we run? (HTTP callback / message keeps us generic.)</li>
+          <li>Missed runs during an outage: skip, or catch up?</li>
+        </ul>
+      </div></details>
+
+      <details class="fold hint"><summary>Key insight that shapes the design</summary><div class="fold-body">
+        <p>Separate <strong>deciding what is due</strong> (a scheduler that scans by next-run time) from <strong>doing it</strong> (workers pulling from a queue), and make every execution idempotent by (jobId, scheduledTime) so crashes and duplicates are harmless.</p>
+      </div></details>
+
+      <details class="fold explain"><summary>Estimates, API &amp; data model</summary><div class="fold-body">
+        <div class="complexity"><span>Jobs: 10M rows</span><span>Executions: 5K/s</span><span>Scheduler scan: every 1 s</span></div>
+        <pre><code>10M jobs × 500 B                     = 5 GB     → one SQL DB with an index on (nextRunAt)
+5K executions/s × 1 KB history       = 5 MB/s   → ~400 GB/day history → partition by day, TTL 30 days
+due per second ≈ 5K                   → scheduler must pick them up in batches, not one by one</code></pre>
+        <p><strong>API:</strong></p>
+        <pre><code>POST /jobs      {name, schedule: "0 2 * * *" | runAt, payload, callbackUrl, maxRetries, priority} → jobId
+GET  /jobs/{id} → definition + nextRunAt + last 10 executions
+DELETE /jobs/{id}
+GET  /jobs/{id}/executions?from=…   → history (scheduledAt, startedAt, status, attempt)</code></pre>
+        <p><strong>Data model:</strong> <code>Job{id, schedule, payload, nextRunAt, status, priority, ownerId}</code> indexed on <code>nextRunAt</code>; <code>Execution{jobId, scheduledAt, attempt, status, workerId, startedAt, finishedAt}</code> with a unique key on <code>(jobId, scheduledAt)</code> — the idempotency guard.</p>
+      </div></details>
+
+      <details class="fold sol"><summary>Baseline design (start here)</summary><div class="fold-body">
+        <p>One <strong>scheduler</strong> process polls every second: <code>SELECT … WHERE nextRunAt &lt;= now ORDER BY nextRunAt LIMIT 1000</code>, pushes an execution message <code>(jobId, scheduledAt)</code> onto a <strong>queue</strong> (Azure Service Bus / Storage Queue), and advances <code>nextRunAt</code> from the cron expression — in one transaction. <strong>Workers</strong> pull messages, insert the Execution row (unique key rejects duplicates), call the job's callback, record the result; failures are re-queued with exponential backoff up to <code>maxRetries</code>, then dead-lettered.</p>
+        <pre><code>scheduler (every 1 s) ──SELECT due jobs──→ SQL ──→ enqueue (jobId, scheduledAt) ──→ queue ──→ worker pool
+                                                                                       │
+                                                           Execution row (unique jobId+scheduledAt) ← ┘ → callback → status</code></pre>
+        <p><strong>Interview default:</strong> this design, then immediately address "what if the scheduler dies?"</p>
+      </div></details>
+
+      <details class="fold sol2"><summary>Scaled design + deep dives (SDE-2 answer)</summary><div class="fold-body">
+        <p><strong>Where it breaks:</strong> a single scheduler is a SPOF and a bottleneck; two schedulers would double-enqueue; worker crashes mid-job; a hot second with 100K due jobs.</p>
+        <p><strong>Deep dive 1 — scheduler HA without duplicates:</strong> run several schedulers but let only one scan at a time via <strong>leader election</strong> (a lease on a blob/Redis key with TTL, renewed every few seconds); if the leader dies the lease expires and another takes over within seconds. Alternative that scales further: <strong>partition</strong> jobs by <code>hash(jobId) % N</code> and give each scheduler a range (each still leases its partition). Either way, the <code>(jobId, scheduledAt)</code> unique key makes any accidental double-enqueue harmless — <strong>belt and braces</strong>.</p>
+        <p><strong>Deep dive 2 — worker crashes and at-least-once:</strong> the queue hands a message with a <strong>visibility timeout / lease</strong>; the worker renews it while running and acks on completion. If it crashes, the message reappears and another worker retries; the callback must therefore be idempotent (we pass the execution id so the callee can dedupe). Long jobs: heartbeat + "running" status, and a reaper marks executions whose heartbeat stopped as FAILED for retry.</p>
+        <p><strong>Deep dive 3 — hot seconds and priorities:</strong> thousands of jobs set for 00:00 — spread with <strong>jitter</strong> on creation, enqueue in batches, scale workers on queue depth, and use separate queues per priority so a flood of low-priority reports cannot starve urgent jobs. Missed runs after an outage: policy per job — "catch up" (enqueue all missed ticks) vs "skip to next" (default).</p>
+        <p><strong>Interview tip:</strong> name the three guarantees in one breath — leader lease for the scheduler, lease/visibility timeout for workers, unique (jobId, scheduledAt) for exactly-once effect. Mention Quartz.NET/Hangfire as "this is what they implement".</p>
+      </div></details>
+    </div>
+  </details>
+</section>
+
+<footer>
+  Prepared for software engineering interviews. Self-contained file — works offline.
+</footer>
+</main>
+<script>
+(function(){
+
+  document.querySelectorAll('.done-box').forEach(function(box) {
+    box.addEventListener('click', function(event) { event.stopPropagation(); });
+  });
+  var KEY = document.body.dataset.progressKey || "prep-progress";
+  var saved;
+  try {
+    var stored = JSON.parse(localStorage.getItem(KEY) || "[]");
+    saved = new Set(Array.isArray(stored) ? stored.filter(function(id) { return typeof id === "string"; }) : []);
+  } catch (e) { saved = new Set(); }
+  var cards = Array.prototype.slice.call(document.querySelectorAll("details.card"));
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("input.done"));
+  function updateProgress(){
+    var total = cards.length, done = 0;
+    cards.forEach(function(c){ if (saved.has(c.dataset.id)) done++; });
+    document.getElementById("progress").textContent = done + " / " + total + " done";
+  }
+  boxes.forEach(function(b){
+    var card = b.closest("details.card");
+    if (saved.has(card.dataset.id)) b.checked = true;
+    b.addEventListener("change", function(){
+      if (b.checked) saved.add(card.dataset.id); else saved.delete(card.dataset.id);
+      try { localStorage.setItem(KEY, JSON.stringify(Array.from(saved))); } catch (e) { /* keep progress in memory */ }
+      updateProgress();
+    });
+  });
+  var search = document.getElementById("search");
+  search.addEventListener("input", function(){
+    var q = search.value.trim().toLowerCase();
+    cards.forEach(function(c){
+      c.style.display = !q || c.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("section.topic"), function(s){
+      var visible = s.querySelector("details.card:not([style*='none'])");
+      s.style.display = visible || !q ? "" : "none";
+    });
+  });
+  document.getElementById("expandAll").addEventListener("click", function(){
+    cards.forEach(function(c){ c.open = true; });
+  });
+  document.getElementById("collapseAll").addEventListener("click", function(){
+    cards.forEach(function(c){ c.open = false; });
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
