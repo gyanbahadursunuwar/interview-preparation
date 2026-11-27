@@ -95,6 +95,9 @@ li{margin:4px 0}
 .skipgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .skipgrid>div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 16px 10px}
 .skipgrid h3{font-size:15px;margin:12px 0 4px}
+.blind-list{columns:2;column-gap:28px;margin:10px 0;padding-left:24px}
+.blind-list li{break-inside:avoid;margin:6px 0}
+.blind-list a{font-weight:650}
 footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
 
 /* ---------- animation player ---------- */
@@ -367,6 +370,7 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
   <a href="#sec-dp">Dynamic Programming</a>
   <a href="#sec-greedy">Greedy &amp; Intervals</a>
   <a href="#sec-more">Tries &amp; Bits</a>
+  <a href="#sec-blind-50">Blind 50</a>
   <a href="#sec-skip">Skip for now</a>
 </nav>
 
@@ -434,6 +438,12 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
   <h2>11. Tries &amp; Bit Tricks</h2>
   <p class="tldr">Two smaller topics that still show up regularly — quick wins once the rest feels comfortable.</p>
   <div class="cards" data-sec="more"></div>
+</section>
+
+<section class="topic" id="sec-blind-50">
+  <h2>12. Blind 50 - mixed interview practice</h2>
+  <p class="tldr">A mixed final revision set of recurring LeetCode-style questions for SDE II interviews. The list intentionally does not reveal the category or expected technique.</p>
+  <ol class="blind-list" id="blind-list"></ol>
 </section>
 
 <section class="topic" id="sec-skip">
@@ -3311,6 +3321,63 @@ missingNumber(nums holding 0..n with one gap):
     return F.list;
   }
 });
+
+const BLIND_50 = [
+  ['Two Sum', 1, 'two-sum'],
+  ['Valid Parentheses', 20, 'valid-parentheses'],
+  ['Best Time to Buy and Sell Stock', 121, 'best-time-to-buy-and-sell-stock'],
+  ['Longest Substring Without Repeating Characters', 3, 'longest-substring-without-repeating-characters'],
+  ['Merge Intervals', 56, 'merge-intervals'],
+  ['Number of Islands', 200, 'number-of-islands'],
+  ['Product of Array Except Self', 238, 'product-of-array-except-self'],
+  ['3Sum', 15, '3sum'],
+  ['Top K Frequent Elements', 347, 'top-k-frequent-elements'],
+  ['Binary Tree Level Order Traversal', 102, 'binary-tree-level-order-traversal'],
+  ['Reverse Linked List', 206, 'reverse-linked-list'],
+  ['Course Schedule', 207, 'course-schedule'],
+  ['Coin Change', 322, 'coin-change'],
+  ['Group Anagrams', 49, 'group-anagrams'],
+  ['Maximum Subarray', 53, 'maximum-subarray'],
+  ['House Robber', 198, 'house-robber'],
+  ['Search in Rotated Sorted Array', 33, 'search-in-rotated-sorted-array'],
+  ['Kth Largest Element in an Array', 215, 'kth-largest-element-in-an-array'],
+  ['Clone Graph', 133, 'clone-graph'],
+  ['Lowest Common Ancestor of a Binary Tree', 236, 'lowest-common-ancestor-of-a-binary-tree'],
+  ['Validate Binary Search Tree', 98, 'validate-binary-search-tree'],
+  ['Word Break', 139, 'word-break'],
+  ['Combination Sum', 39, 'combination-sum'],
+  ['Subsets', 78, 'subsets'],
+  ['Permutations', 46, 'permutations'],
+  ['Min Stack', 155, 'min-stack'],
+  ['Daily Temperatures', 739, 'daily-temperatures'],
+  ['Linked List Cycle', 141, 'linked-list-cycle'],
+  ['Remove Nth Node From End of List', 19, 'remove-nth-node-from-end-of-list'],
+  ['Reorder List', 143, 'reorder-list'],
+  ['Maximum Depth of Binary Tree', 104, 'maximum-depth-of-binary-tree'],
+  ['Diameter of Binary Tree', 543, 'diameter-of-binary-tree'],
+  ['Implement Trie (Prefix Tree)', 208, 'implement-trie-prefix-tree'],
+  ['Longest Consecutive Sequence', 128, 'longest-consecutive-sequence'],
+  ['Insert Interval', 57, 'insert-interval'],
+  ['Meeting Rooms II', 253, 'meeting-rooms-ii'],
+  ['Rotting Oranges', 994, 'rotting-oranges'],
+  ['Word Search', 79, 'word-search'],
+  ['Decode Ways', 91, 'decode-ways'],
+  ['Longest Increasing Subsequence', 300, 'longest-increasing-subsequence'],
+  ['Minimum Window Substring', 76, 'minimum-window-substring'],
+  ['Spiral Matrix', 54, 'spiral-matrix'],
+  ['Container With Most Water', 11, 'container-with-most-water'],
+  ['Trapping Rain Water', 42, 'trapping-rain-water'],
+  ['House Robber II', 213, 'house-robber-ii'],
+  ['Binary Search', 704, 'binary-search'],
+  ['Valid Anagram', 242, 'valid-anagram'],
+  ['Flood Fill', 733, 'flood-fill'],
+  ['Majority Element', 169, 'majority-element'],
+  ['Same Tree', 100, 'same-tree']
+];
+document.getElementById('blind-list').innerHTML = BLIND_50.map((q, i) =>
+  '<li><a href="https://leetcode.com/problems/' + q[2] + '/" target="_blank" rel="noopener">' +
+  (i + 1) + '. ' + q[0] + ' (#' + q[1] + ')</a></li>'
+).join('');
 
 /* =====================================================================
    Page boot: cards, lazy players, progress, search
