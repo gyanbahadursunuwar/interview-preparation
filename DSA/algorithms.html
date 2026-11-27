@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F7mWlrlRz32sJKXxCNttx9vhom1V2/ypZbBXrkek4FQ='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tcdp+ZUYOqrkHpQ3+TEdp3NTvTl5CSybbrtjGRo6UuY='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSA Algorithms — Visual Guide</title>
 <style>
@@ -3374,10 +3374,12 @@ const BLIND_50 = [
   ['Majority Element', 169, 'majority-element'],
   ['Same Tree', 100, 'same-tree']
 ];
-document.getElementById('blind-list').innerHTML = BLIND_50.map((q, i) =>
-  '<li><a href="https://leetcode.com/problems/' + q[2] + '/" target="_blank" rel="noopener">' +
-  (i + 1) + '. ' + q[0] + ' (#' + q[1] + ')</a></li>'
-).join('');
+if (typeof document !== 'undefined') {
+  document.getElementById('blind-list').innerHTML = BLIND_50.map((q, i) =>
+    '<li><a href="https://leetcode.com/problems/' + q[2] + '/" target="_blank" rel="noopener">' +
+    (i + 1) + '. ' + q[0] + ' (#' + q[1] + ')</a></li>'
+  ).join('');
+}
 
 /* =====================================================================
    Page boot: cards, lazy players, progress, search
