@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tcdp+ZUYOqrkHpQ3+TEdp3NTvTl5CSybbrtjGRo6UuY='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IZ95XHE95zQnep+L9P9eyzWJlgL3dJnWPRtjn8ox1Wo='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSA Algorithms — Visual Guide</title>
 <style>
@@ -64,6 +64,11 @@ section.topic>p.tldr{margin:0 0 12px;color:var(--muted);font-size:14px}
 .done-box{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;cursor:pointer}
 .done-box input{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
 .idea{font-size:15px;margin:12px 0 6px}
+.beginner{background:#f3f7ff;border:1px solid #cddcff;border-radius:8px;padding:10px 14px;margin:12px 0;color:#233554}
+.beginner h3{font-size:15px;margin:0 0 5px}
+.beginner h4{font-size:13px;margin:9px 0 2px}
+.beginner p{font-size:13.5px;margin:6px 0}
+.beginner ul,.beginner ol{font-size:13.5px;margin:4px 0;padding-left:22px}
 .analogy{font-size:14px;margin:8px 0;color:#33415c;background:#fbfcfe;border:1px dashed #cbd6e6;border-radius:7px;padding:8px 12px}
 .clues{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
 .clues .lab{font-size:12px;font-weight:800;color:var(--muted);margin-right:2px}
@@ -272,7 +277,7 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
   <p class="crumbs"><a href="../index.html">← Prep home</a> · <a href="program.html">DSA problems in C#</a> · <a href="question-tracker.html">Question tracker</a></p>
   <h1>DSA Algorithms — Visual Guide</h1>
   <p class="subtitle">28 common interview algorithms and patterns, explained in plain words with animations and C#-style pseudocode.</p>
-  <div class="howto"><strong>How to use:</strong> Go top to bottom — it's a learning path. In each card, read the idea, press <b>▶ Play</b> (or step with ◀ ▶ / arrow keys) and watch the glowing pseudocode line, then type <b>your own input</b> and run it again. Solve 2–3 practice problems before you tick <b>Done</b>. Progress is saved in this browser.</div>
+  <div class="howto"><strong>How to use:</strong> Go top to bottom — it's a learning path. In each card, read the idea and the key points (goal, tools, assumptions, and steps), then press <b>▶ Play</b> (or step with ◀ ▶ / arrow keys) and watch the glowing pseudocode line. Try your own input, solve 2–3 practice problems, then tick <b>Done</b>. Progress is saved in this browser.</div>
 </header>
 
 <details class="panel" open>
@@ -3384,26 +3389,175 @@ if (typeof document !== 'undefined') {
 /* =====================================================================
    Page boot: cards, lazy players, progress, search
    ===================================================================== */
-const CONCEPTS = {
-  arrays: 'A hash map stores key/value pairs for average O(1) lookup. A pointer is an index; a window is a contiguous range; a prefix is the part before a given index.',
-  sorting: 'Sorting puts values in order. Recursion solves a smaller instance of the same problem; a base case stops it. A pivot is the value used to partition a range.',
-  stack: 'A stack is last-in, first-out: Push adds to the top, Peek reads it and Pop removes it. A monotonic stack keeps its values in a chosen order.',
-  list: 'A linked list node stores a value and a reference to the next node. null marks the end. Moving a pointer changes a reference, not the node itself.',
-  trees: 'A tree has a root and child nodes; a leaf has no children. DFS explores a branch before returning; BFS uses a first-in, first-out queue to visit levels. A BST orders values by subtree.',
-  heap: 'A min-heap exposes the smallest item first. Enqueue and Dequeue normally take O(log n); Peek is O(1). A size-k heap can retain the k largest values.',
-  graphs: 'A graph has vertices and edges; an adjacency list records each vertex’s neighbors. A queue is first-in, first-out. A visited set prevents cycles from being explored repeatedly.',
-  backtrack: 'Recursion keeps a stack of unfinished calls. Backtracking makes a choice, explores its consequences, then removes that choice before trying another.',
-  dp: 'A state describes a smaller subproblem. A recurrence combines earlier states; base cases are answers known without recursion. Memoization or a table avoids recomputing states.',
-  greedy: 'A greedy choice commits to a locally useful option. It is correct only when the problem’s structure proves that the choice cannot prevent an optimal answer.',
-  more: 'A trie stores shared prefixes as paths of characters. Bits are binary digits; XOR is 1 exactly when two corresponding bits differ.'
-};
-const EXTRA_CONCEPTS = {
-  'heap-topk': 'Kth largest means that k - 1 values occur before it in descending order; duplicates count as separate elements.',
-  'topo-sort': 'A directed edge u → v means u must come before v. In-degree counts incoming edges; a cycle is a chain of dependencies that returns to its starting point.',
-  'union-find': 'Union-find stores disjoint groups using parent links. A root represents a group; path compression shortens links, and union by size attaches the smaller group to the larger one.',
-  'dijkstra': 'A weighted edge has a cost. A min-heap removes the smallest distance first. Relaxing an edge means replacing a known distance when a cheaper route is found.',
-  'dp-2d': 'A subsequence keeps characters in their original order but may skip some. An LCS is a longest subsequence shared by both strings.',
-  'trie': 'A prefix is the beginning of a word. Each path in a trie spells a prefix; a separate flag marks where a complete word ends.'
+const BEGINNER_NOTES = {
+  'hash-map': {
+    goal: 'Find two values that add up to the target without checking every possible pair.',
+    tools: ['Array loop: visits each number once.', 'Hash map (number → index): remembers earlier numbers, so checking for the needed partner is fast instead of scanning the array again.'],
+    assumptions: 'The example returns one pair of distinct indices. Check whether a pair is guaranteed and whether the problem asks for one pair or every pair.',
+    steps: ['For the current number, calculate target minus that number.', 'Look for that needed value in the map; if it is there, the pair is found.', 'If not, save the current number and its index for a later number to find.']
+  },
+  'two-pointers': {
+    goal: 'Find a pair by narrowing the remaining range instead of trying every pair.',
+    tools: ['Left and right indices: point to the smallest and largest remaining values.', 'No extra collection is needed; the sorted order tells us which side to move.'],
+    assumptions: 'The values must be sorted for the move-left-or-right logic to be safe; this animation sorts its input first. If sorting changes the required original indices, keep those indices too.',
+    steps: ['Add the values at the left and right indices.', 'If the sum is too small, move the left index one step right to get a larger value.', 'If the sum is too large, move the right index one step left to get a smaller value.', 'Stop when the sum matches or the pointers meet.']
+  },
+  'sliding-window': {
+    goal: 'Find a useful contiguous stretch without restarting the scan for every possible stretch.',
+    tools: ['Left and right indices: mark the current window.', 'A set in this example: tells us which letters are already inside the window; other problems may need counts or a running sum.'],
+    assumptions: 'The example finds a longest substring with no repeated letters. The rule must be checkable as the window grows or shrinks; this simple grow/shrink pattern does not fit every subarray problem.',
+    steps: ['Move right forward to include the next item.', 'If the rule is broken, remove items from the left until the window is valid again.', 'Measure the valid window and keep the best answer seen.']
+  },
+  'prefix-sum': {
+    goal: 'Answer many range-sum questions quickly after one pass over the numbers.',
+    tools: ['Prefix array P: stores the running total; P[k] means the total of the first k numbers.', 'Two prefix values: subtracting the total before a range leaves just the range sum. A hash map of prefixes is used in the separate sum-equals-K variation.'],
+    assumptions: 'This example uses zero-based inclusive endpoints [i..j], so it reads P[j + 1] - P[i]. Use a wide enough number type if totals can be large.',
+    steps: ['Set P[0] to zero because the sum of no items is zero.', 'For each number, add it to the previous running total to fill the next prefix slot.', 'For a range, subtract the prefix before its first item from the prefix just after its last item.']
+  },
+  'binary-search': {
+    goal: 'Find a value in sorted data while ruling out half of the remaining choices each time.',
+    tools: ['Low and high indices: bound the part that may still contain the answer.', 'Middle index: gives one comparison that tells us which half to discard.'],
+    assumptions: 'The searched values must be sorted according to the same order used by the comparison. This card shows finding a value; boundary-search variants need slightly different stopping rules.',
+    steps: ['Look at the middle value of the remaining range.', 'If it matches, return its index.', 'If it is too small, keep only the right half; if too large, keep only the left half.', 'If the range becomes empty, the value is not present.']
+  },
+  'kadane': {
+    goal: 'Find the contiguous part of an array with the greatest sum.',
+    tools: ['Current sum: the best subarray that must end at this position.', 'Best sum: the best answer found anywhere so far. No separate table is needed.'],
+    assumptions: 'The example expects a non-empty array. Starting both values from the first number is important so an all-negative array still returns its largest (least negative) value.',
+    steps: ['At each number, decide whether to extend the previous subarray or start fresh here.', 'Update the best answer if this ending-here sum is larger.', 'Return the largest sum recorded.']
+  },
+  'merge-sort': {
+    goal: 'Sort reliably by sorting small pieces and merging them in order.',
+    tools: ['Recursion: handles the left and right halves the same way.', 'Temporary output array: holds the merged values while the two sorted halves are combined.'],
+    assumptions: 'The merge step needs extra memory for its temporary values. When equal values are compared, taking the left one first keeps the sort stable.',
+    steps: ['Split the range in half until each piece has at most one item.', 'Sort each half recursively.', 'Compare the first unused item in each half and copy the smaller one to the output.', 'Copy any leftovers, then put the merged range back.']
+  },
+  'quick-sort': {
+    goal: 'Use a pivot to divide values into smaller and larger sides; sorting both sides finishes the array.',
+    tools: ['Pivot: the value used as the dividing point.', 'Indices i and j: scan the range and mark where the next smaller value belongs; partitioning can happen in place.'],
+    assumptions: 'The shown partition puts values smaller than the pivot on the left. Quick sort is usually fast but can degrade to O(n²) with repeatedly poor pivots. Quickselect only repeats on the side containing the requested rank.',
+    steps: ['Choose a pivot from the current range.', 'Scan the other values and move each smaller value to the left side.', 'Place the pivot between the smaller and larger values.', 'For sorting, repeat on both sides; for quickselect, repeat only on the side that can contain the answer.']
+  },
+  'stack': {
+    goal: 'Check that every closing bracket matches the most recent opening bracket that has not been closed.',
+    tools: ['Stack: keeps opening brackets in last-in, first-out order, because nested brackets close in reverse order.', 'Matching table: tells which opening bracket belongs with each closing bracket.'],
+    assumptions: 'The example accepts only (), [] and {}. Other characters need their own handling if the input format allows them.',
+    steps: ['Push each opening bracket onto the stack.', 'For a closing bracket, fail if the stack is empty or its top does not match.', 'Pop the matching opening bracket.', 'At the end, the stack must be empty.']
+  },
+  'monotonic-stack': {
+    goal: 'Find the next greater value for each item without comparing it to every later item.',
+    tools: ['Stack of indices: remembers which positions are still waiting for a warmer or larger value; indices also let us calculate the distance.', 'Decreasing order in the stack: a new larger value can answer and remove the smaller values waiting below it.'],
+    assumptions: 'The example requires strictly warmer temperatures, so it uses > rather than >=. Items left in the stack have no later greater value and keep the default answer.',
+    steps: ['Scan values from left to right.', 'While the current value is greater than the value at the top index, pop that index and record the distance to today.', 'Push the current index because it may need a future answer.', 'Anything never popped has no next greater value.']
+  },
+  'fast-slow': {
+    goal: 'Detect a cycle in a linked list without storing every node visited.',
+    tools: ['Slow pointer: moves one link at a time.', 'Fast pointer: moves two links at a time; if a cycle exists, it eventually catches the slow pointer.'],
+    assumptions: 'Each node has a next reference, and null means the list ends. Check fast and fast.next before moving two links.',
+    steps: ['Start both pointers at the head.', 'Move slow one node and fast two nodes.', 'If they meet, the list loops; if fast reaches null, the list ends without a cycle.']
+  },
+  'reverse-list': {
+    goal: 'Reverse the direction of every next link in a linked list.',
+    tools: ['Previous, current, and next references: keep the reversed part, the node being changed, and the still-unprocessed part safe while links are rewired.'],
+    assumptions: 'The list is singly linked and may be empty. Save current.next before changing it, or the remaining list becomes unreachable.',
+    steps: ['Save the next node before changing the current link.', 'Point current.next backward to previous.', 'Advance previous and current one node.', 'When current is null, previous is the new head.']
+  },
+  'tree-dfs': {
+    goal: 'Visit every tree node by exploring a branch deeply before returning to earlier branches.',
+    tools: ['Recursion call stack: remembers which parent to return to after a child branch finishes.', 'Visit position: choosing before, between, or after the child calls creates preorder, inorder, or postorder.'],
+    assumptions: 'The input is a tree with null child links. The example builds a BST, so inorder happens to be sorted; inorder is not sorted for every tree.',
+    steps: ['Stop when the current node is null.', 'Call the left and right child traversals.', 'Process the node before both calls for preorder, between them for inorder, or after both for postorder.']
+  },
+  'tree-bfs': {
+    goal: 'Visit nodes in a tree one level at a time.',
+    tools: ['Queue: first-in, first-out order makes earlier (shallower) nodes come out first.', 'Level-size snapshot: counts how many nodes belong to the current level before their children are added.'],
+    assumptions: 'The tree may be empty. A queue is essential here; a stack would go deep like DFS instead of finishing each level first.',
+    steps: ['Put the root in the queue.', 'Record the queue size; those are exactly the nodes for this level.', 'Remove that many nodes, record each value, and add their children to the queue.', 'Repeat until the queue is empty.']
+  },
+  'bst': {
+    goal: 'Find or insert a value by using the ordering already stored in a binary search tree.',
+    tools: ['One current-node reference: follows only one branch at a time.', 'Left/right links: values smaller than a node go left, larger values go right, so the other branch can be skipped.'],
+    assumptions: 'The tree must obey one consistent duplicate-value rule. Search is O(height), which is O(log n) only when the tree is balanced; a skewed tree can be O(n).',
+    steps: ['Compare the target with the current node.', 'If equal, the search succeeds; if smaller, move left; if larger, move right.', 'If you reach null, it is absent; for insertion, place a new node at that empty link.']
+  },
+  'heap-topk': {
+    goal: 'Keep only the k largest values seen so far, so the smallest of those k is easy to remove.',
+    tools: ['One min-heap of at most k values: its root is the weakest value currently kept, so each new value only needs to be compared with that one.', 'Heap: makes the smallest item available in O(1); adding or removing it takes O(log k). It is one shared structure, not a separate heap per value.'],
+    assumptions: 'The example assumes 1 <= k <= number of values. Duplicate values count as separate positions when asking for the k-th largest.',
+    steps: ['Add the next value to the heap.', 'If the heap has more than k values, remove its smallest value.', 'After all values are processed, the heap root is the k-th largest.']
+  },
+  'graph-bfs': {
+    goal: 'Find the fewest-edge path from a start node to every reachable node.',
+    tools: ['Adjacency list: stores each node and its neighbors without checking every possible node pair.', 'Queue: processes nodes in increasing distance from the start.', 'Distance map: also marks discovered nodes, preventing repeats; a parent map can be added to rebuild the route.'],
+    assumptions: 'Every move must have equal cost. If edges have different costs, use a weighted shortest-path algorithm such as Dijkstra when weights are nonnegative.',
+    steps: ['Set the start distance to zero and put it in the queue.', 'Remove the next node and inspect its neighbors.', 'For each unseen neighbor, set its distance to current distance plus one and enqueue it.', 'Continue until the queue is empty.']
+  },
+  'graph-dfs': {
+    goal: 'Count connected land regions by exploring and marking an entire region each time a new one is found.',
+    tools: ['Grid: represents the cells and which are land.', 'Visited marks: stop the same cell being explored or counted again.', 'Recursion: spreads the search to each neighboring cell; an explicit stack can replace recursion for very large grids.'],
+    assumptions: 'This example treats only up, down, left, and right as connected. The animation uses a separate visited grid; the C# snippet changes land cells to 0, so copy the grid first if the original must stay unchanged.',
+    steps: ['Scan every cell.', 'When an unvisited land cell appears, increase the island count.', 'From it, visit each in-bounds land neighbor and mark it before exploring further.', 'Finish that region, then continue scanning.']
+  },
+  'topo-sort': {
+    goal: 'Order dependent tasks so every prerequisite appears before the task that needs it.',
+    tools: ['Adjacency list: records which tasks become available after a task is completed.', 'In-degree count: records how many prerequisites each task still has.', 'Queue: holds tasks with zero remaining prerequisites; output list stores the order built so far.'],
+    assumptions: 'Dependencies must form a directed graph. If fewer than all nodes are output, a cycle means no valid complete ordering exists.',
+    steps: ['Count incoming dependency arrows for every task.', 'Queue tasks whose count is zero.', 'Output one ready task and reduce the count of each task it unlocks.', 'Queue any count that reaches zero; if tasks remain afterward, report a cycle.']
+  },
+  'union-find': {
+    goal: 'Track connected groups while edges or merge requests arrive, without searching the whole graph each time.',
+    tools: ['Parent array: points each item toward its group leader; a leader points to itself.', 'Size array: tracks group sizes so the smaller leader can be attached under the larger.', 'Path compression: makes nodes on a find path point closer to the leader for future fast lookups.'],
+    assumptions: 'This structure is best for groups that merge; it does not support splitting a group when an edge is removed.',
+    steps: ['Find the leader of each item by following parent links.', 'If leaders match, the items are already in one group.', 'Otherwise connect the smaller group leader under the larger one.', 'During find, shorten the path to make later lookups faster.']
+  },
+  'dijkstra': {
+    goal: 'Find the cheapest known route from the start to each reachable node.',
+    tools: ['Distance map: stores the best route cost found so far for each node; infinity means none found yet.', 'One shared min-priority queue of (distance, node) pairs: chooses the cheapest pending candidate across the whole graph. It is not one queue per node.', 'A pair is needed so the queue can compare costs and still tell us which node that cost belongs to. Better routes add a new pair; older, more expensive pairs are skipped when removed.'],
+    assumptions: 'Every edge weight must be nonnegative. Negative weights can make a supposedly final route cheaper later, breaking Dijkstra.',
+    steps: ['Set all distances to infinity, set the start to zero, and enqueue (0, start).', 'Remove the pair with the smallest distance; skip it if it no longer matches the best distance map.', 'For each neighbor, add the edge weight to the current distance.', 'If that route is cheaper, update the neighbor distance and enqueue its new pair.', 'When the queue is empty, the distance map contains the shortest costs.']
+  },
+  'backtracking': {
+    goal: 'Generate every valid answer by trying choices, exploring what follows, and then undoing each choice.',
+    tools: ['Path list: holds the partial answer being built.', 'Recursion call stack: remembers which choice to return to next.', 'Result list: stores a copy of each finished answer so later edits to path do not change it. A used set is useful when items cannot be reused.'],
+    assumptions: 'The number of possible answers can grow very quickly (for example 2^n subsets). Add pruning only when you can prove a branch cannot lead to a valid answer.',
+    steps: ['If the current choices form a complete answer, save a copy.', 'Try each allowed next choice by adding it to path.', 'Explore recursively.', 'Remove that choice before trying the next option.']
+  },
+  'dp-1d': {
+    goal: 'Solve each smaller prefix once and reuse its answer instead of recomputing the same choices.',
+    tools: ['dp[i]: the best money obtainable from houses 0 through i.', 'Previous answers: skipping house i uses dp[i - 1], while taking it uses dp[i - 2] plus its money.', 'The table stores answers; only the last two values are needed if reducing memory.'],
+    assumptions: 'Adjacent houses cannot both be chosen. The sample input uses nonnegative amounts; define base cases carefully for an empty list, one house, or other problem rules.',
+    steps: ['Write down exactly what dp[i] means.', 'Set the first answer or answers directly.', 'For each next house, compare taking it with skipping it.', 'Keep the larger answer and return the final state.']
+  },
+  'dp-2d': {
+    goal: 'Find the longest sequence of letters shared by two strings while keeping each string in its original order.',
+    tools: ['2D table dp[i][j]: stores the LCS length for the first i letters of A and first j letters of B.', 'Extra empty row and column: make the answer for an empty prefix zero and keep edge cases simple.', 'Neighboring cells: diagonal + 1 when letters match; otherwise the best value from above or left.'],
+    assumptions: 'A subsequence may skip letters but may not reorder them. Table indices count letters, so the matching characters are A[i - 1] and B[j - 1].',
+    steps: ['Initialize the empty-prefix row and column to zero.', 'Fill the table from top-left to bottom-right.', 'If the current letters match, extend the diagonal answer by one.', 'If they differ, keep the better answer from dropping one letter from either string.', 'The bottom-right cell is the LCS length.']
+  },
+  'intervals': {
+    goal: 'Combine intervals that overlap into larger, non-overlapping ranges.',
+    tools: ['Sort by start time: makes possible overlaps appear next to each other.', 'Merged list: stores the answer built so far; only its last interval can overlap the next one.'],
+    assumptions: 'The example merges touching closed intervals too: [1, 3] and [3, 5] count as overlapping because start <= end. Change the comparison if the problem defines endpoints differently.',
+    steps: ['Sort intervals by their start.', 'Start the answer with the first interval.', 'If the next interval starts before or at the last answer end, extend that end to the larger end.', 'Otherwise, add a new interval.']
+  },
+  'greedy': {
+    goal: 'Decide whether the last array position can be reached with the allowed jump lengths.',
+    tools: ['farthest number: one variable records the furthest position any already-reachable index can reach.', 'Current index: if it lies beyond farthest, there is a gap and no route can cross it.'],
+    assumptions: 'Jump lengths are nonnegative and each index up to farthest is reachable. Greedy is correct here because tracking the furthest reach is enough; do not assume every problem has a safe greedy choice.',
+    steps: ['Start with farthest = 0.', 'Walk through indices only while each is reachable.', 'Update farthest using the current index plus its jump length.', 'If farthest reaches the last index, succeed; if the scan hits an unreachable index, fail.']
+  },
+  'trie': {
+    goal: 'Store words so shared beginnings share the same path, making prefix checks quick.',
+    tools: ['Trie node: represents a position along a prefix.', 'Children dictionary (letter → node): follows or creates the next letter branch.', 'isWord flag: distinguishes a complete stored word from a prefix that only begins longer words.'],
+    assumptions: 'All words use the same character rules. An exact-word search must check isWord; merely reaching a node only proves that a prefix exists.',
+    steps: ['Start at the root and read the word one letter at a time.', 'Follow the matching child, creating it if needed.', 'After the final letter, mark that node as a complete word.', 'For a prefix query, return true if every letter path exists.']
+  },
+  'bits': {
+    goal: 'Find the number that appears once when every other number appears exactly twice.',
+    tools: ['One accumulator x: XOR each value into it; equal pairs cancel because a XOR a equals zero, and zero XOR a leaves a.', 'No map or set is needed, so extra space stays constant.'],
+    assumptions: 'This shortcut requires exactly one unpaired value and every other value appearing exactly twice. If counts differ, XOR may combine several values into an unrelated answer.',
+    steps: ['Start x at zero.', 'XOR each number into x; repeated pairs cancel regardless of their positions.', 'Return the one value left in x.']
+  }
 };
 
 // These examples use ordinary C# syntax where practical; named helpers and node types
@@ -3443,12 +3597,18 @@ function cardHTML(a, num) {
     '<span class="badge ' + (a.level === 'Easy' ? 'easy' : 'medium') + '">' + a.level + ' idea</span>';
   const extra = (a.extra || []).map(x => '<details class="fold"><summary>' + x.t + '</summary><div class="fold-body">' +
     (x.p ? '<p>' + x.p + '</p>' : '') + (x.code ? '<pre><code>' + hlBlock(x.code) + '</code></pre>' : '') + '</div></details>').join('');
+  const note = BEGINNER_NOTES[a.id];
+  const beginner = '<section class="beginner"><h3>Key points: what we use and why</h3>' +
+    '<p><strong>Goal:</strong> ' + esc(note.goal) + '</p>' +
+    '<h4>Tools and their purpose</h4><ul>' + note.tools.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    '<p><strong>Assumptions to check:</strong> ' + esc(note.assumptions) + '</p>' +
+    '<h4>Walk-through</h4><ol>' + note.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></section>';
   return '<details class="card" data-id="' + a.id + '" id="algo-' + a.id + '">' +
     '<summary><span class="num">' + num + '</span>' + esc(a.title) + badges +
     '<label class="done-box"><input type="checkbox" class="done" aria-label="mark as done">Done</label></summary>' +
     '<div class="inner">' +
-      '<p class="idea"><strong>Quick concepts:</strong> ' + (CONCEPTS[a.sec] || 'Follow the state shown in each step of the animation.') + (EXTRA_CONCEPTS[a.id] ? ' ' + EXTRA_CONCEPTS[a.id] : '') + '</p>' +
       '<p class="idea"><strong>The idea:</strong> ' + a.idea + '</p>' +
+      beginner +
       '<p class="analogy"><strong>Think of it like:</strong> ' + a.analogy + '</p>' +
       '<div class="clues"><span class="lab">Use it when the problem says:</span>' + a.when.map(c => '<span class="clue">' + c + '</span>').join('') + '</div>' +
       '<div class="viz" data-algo="' + a.id + '"><div class="viz-ph">Loading the animation…</div></div>' +
