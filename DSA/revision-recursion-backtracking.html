@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursion &amp; Backtracking — Interview Revision</title>
+<style>
+:root{
+  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
+  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--violet:#6d28d9;
+  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
+  --code-bg:#0f172a;--code-ink:#e2e8f0;--shadow:0 10px 30px rgba(18,31,54,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.shell{max-width:1000px;margin:0 auto;padding:24px 20px 72px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
+header{padding:18px 0 16px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 7px;font-size:clamp(27px,4vw,38px);line-height:1.12}
+.subtitle{max-width:830px;margin:0;color:var(--muted);font-size:15px}
+.callout{margin:14px 0;padding:10px 14px;border:1px solid #cddcff;border-left:4px solid var(--blue);border-radius:7px;background:var(--soft-blue);font-size:13.5px}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 22px}
+nav a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:12.5px;font-weight:650}
+section{margin:25px 0;scroll-margin-top:16px}
+h2{margin:0 0 7px;padding-top:5px;font-size:21px}
+h3{margin:14px 0 5px;font-size:15px}
+p{margin:7px 0}
+.lead{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{margin:11px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.point{margin:0;padding:0;list-style:none}
+.point li{margin:7px 0;padding-left:23px;position:relative}
+.point li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.tree-wrap{overflow-x:auto;padding:4px 0}
+svg.tree{display:block;width:100%;min-width:520px;height:auto}
+.tree line{stroke:#93a4bc;stroke-width:2}
+.tree rect{fill:#fff;stroke:#9bb4da;stroke-width:2;rx:9}
+.tree text{font-family:"Segoe UI",Roboto,Arial,sans-serif;fill:var(--ink);font-size:15px;text-anchor:middle}
+.tree text.edge{fill:var(--muted);font-size:12px}
+.tree .leaf rect{fill:var(--soft-green);stroke:#86c7a4}
+.tree .node-label{font-weight:700}
+.fig-note{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+pre{margin:10px 0;padding:14px 16px;overflow:auto;border-radius:8px;background:var(--code-bg);color:var(--code-ink);font-size:13px;line-height:1.55}
+code{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+p code,li code,td code{padding:1px 5px;border-radius:4px;background:#eef2f8;color:#0f2f66;font-size:12.8px}
+.complexity{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.complexity span{padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:#eef2f8;color:#33415c;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f5fb;color:#41516a;font-size:12px;text-transform:uppercase}
+.tag{display:inline-block;margin-right:5px;padding:2px 8px;border-radius:999px;background:var(--soft-violet);color:#4c1d95;font-size:11.5px;font-weight:700}
+.warn{border-left-color:var(--orange);background:var(--soft-orange)}
+.good{border-left-color:var(--green);background:var(--soft-green)}
+footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:650px){.shell{padding:16px 12px 56px}.grid{grid-template-columns:1fr}.card{padding:11px 13px}}
+@media print{body{background:#fff}.shell{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+<p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a></p>
+<header>
+  <h1>Recursion &amp; Backtracking</h1>
+  <p class="subtitle">A compact interview guide to exploring choices, proving a search correct, and deciding when enumeration is the right tool. Focus: constraints, tradeoffs, and clean C# state management.</p>
+  <div class="callout"><strong>Core idea:</strong> Define what one recursive call means, make one choice, solve the smaller remainder, then undo that choice. Backtracking is exhaustive search made practical by early rejection—not a guarantee of polynomial time.</div>
+</header>
+
+<nav aria-label="Page sections">
+  <a href="#model">Mental model</a>
+  <a href="#patterns">Subsets, combinations, permutations</a>
+  <a href="#pruning">Base cases &amp; pruning</a>
+  <a href="#tradeoffs">Choose the right tool</a>
+  <a href="#template">Interview template</a>
+  <a href="#pitfalls">Pitfalls</a>
+</nav>
+
+<section id="model">
+  <h2>1. Model the search as a state-space tree</h2>
+  <p class="lead">Each node is a partial solution (the current state); outgoing edges are legal next choices. A path from root to a terminal node is one candidate answer.</p>
+  <div class="card">
+    <figure style="margin:0">
+      <div class="tree-wrap">
+        <svg class="tree" viewBox="0 0 760 300" role="img" aria-labelledby="tree-title tree-desc">
+          <title id="tree-title">A subset search tree for choices 1 and 2</title>
+          <desc id="tree-desc">At each level, include or skip the next value. A root state branches to subsets containing 1 and subsets not containing 1, then each branch makes the include-or-skip choice for 2.</desc>
+          <line x1="380" y1="55" x2="190" y2="125"></line>
+          <line x1="380" y1="55" x2="570" y2="125"></line>
+          <line x1="190" y1="160" x2="95" y2="230"></line>
+          <line x1="190" y1="160" x2="285" y2="230"></line>
+          <line x1="570" y1="160" x2="475" y2="230"></line>
+          <line x1="570" y1="160" x2="665" y2="230"></line>
+          <text class="edge" x="255" y="86">include 1</text>
+          <text class="edge" x="505" y="86">skip 1</text>
+          <text class="edge" x="125" y="195">include 2</text>
+          <text class="edge" x="245" y="195">skip 2</text>
+          <text class="edge" x="505" y="195">include 2</text>
+          <text class="edge" x="625" y="195">skip 2</text>
+          <g><rect x="330" y="20" width="100" height="40"></rect><text class="node-label" x="380" y="46">[]</text></g>
+          <g><rect x="140" y="125" width="100" height="40"></rect><text class="node-label" x="190" y="151">[1]</text></g>
+          <g><rect x="520" y="125" width="100" height="40"></rect><text class="node-label" x="570" y="151">[]</text></g>
+          <g class="leaf"><rect x="45" y="230" width="100" height="40"></rect><text class="node-label" x="95" y="256">[1, 2]</text></g>
+          <g class="leaf"><rect x="235" y="230" width="100" height="40"></rect><text class="node-label" x="285" y="256">[1]</text></g>
+          <g class="leaf"><rect x="425" y="230" width="100" height="40"></rect><text class="node-label" x="475" y="256">[2]</text></g>
+          <g class="leaf"><rect x="615" y="230" width="100" height="40"></rect><text class="node-label" x="665" y="256">[]</text></g>
+        </svg>
+      </div>
+      <figcaption class="fig-note">Subsets of {1, 2}: each value creates an include/skip decision. A real search over n values has up to 2ⁿ leaves; the tree is conceptual, not something to allocate.</figcaption>
+    </figure>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Define the state</h3>
+      <ul class="point">
+        <li><strong>Path:</strong> choices already made (e.g. current subset or permutation).</li>
+        <li><strong>Position:</strong> next candidate/index, or remaining values.</li>
+        <li><strong>Invariant:</strong> what is true of every partial path (e.g. sum ≤ target).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Choose → explore → unchoose</h3>
+      <ul class="point">
+        <li><strong>Choose:</strong> apply one legal option to the shared path/state.</li>
+        <li><strong>Explore:</strong> recurse to complete or extend that choice.</li>
+        <li><strong>Unchoose:</strong> restore exactly the prior state for the next sibling.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="patterns">
+  <h2>2. Subsets, combinations, permutations</h2>
+  <p class="lead">First identify whether order matters, whether length is fixed, and whether each input item may be reused.</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>Pattern</th><th>Decision / search size</th><th>Typical interview use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Subsets</strong></td><td>For each item: include or skip. 2ⁿ subsets.</td><td>All selections; each input item used at most once.</td></tr>
+        <tr><td><strong>Combinations</strong></td><td>Select k items; order does not matter. C(n,k) answers.</td><td>Pick a team, k numbers, or a fixed-size set.</td></tr>
+        <tr><td><strong>Permutations</strong></td><td>Choose any unused item at each position. n! full arrangements.</td><td>Order matters: schedules, sequences, arrangements.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Ordering rule:</strong> For combinations/subsets, advance a <code>start</code> index so the same set is not generated in multiple orders. For permutations, keep a <code>used</code> marker and allow any unused position at each depth.</p>
+  </div>
+  <div class="card">
+    <h3>C# example: unique subsets</h3>
+    <p>Sort first so equal values are adjacent. Skip a duplicate only when it would start the same sibling branch; the same value can still be chosen deeper in the path.</p>
+    <pre><code>public IList&lt;IList&lt;int&gt;&gt; SubsetsWithDup(int[] nums) {
+    Array.Sort(nums);
+    var result = new List&lt;IList&lt;int&gt;&gt;();
+    var path = new List&lt;int&gt;();
+
+    void Search(int start) {
+        result.Add(new List&lt;int&gt;(path)); // every node is a subset
+        for (int i = start; i &lt; nums.Length; i++) {
+            if (i &gt; start &amp;&amp; nums[i] == nums[i - 1]) continue;
+            path.Add(nums[i]);           // choose
+            Search(i + 1);               // explore; no reuse
+            path.RemoveAt(path.Count - 1);// unchoose
+        }
+    }
+
+    Search(0);
+    return result;
+}</code></pre>
+    <div class="complexity"><span>Time: O(n · 2ⁿ) incl. copying</span><span>Search stack/path: O(n)</span><span>Output: O(n · 2ⁿ)</span></div>
+    <p>For combinations of size <code>k</code>, record only when <code>path.Count == k</code> and stop a loop once fewer than <code>k - path.Count</code> candidates remain. For permutations, use <code>bool[] used</code>; with duplicate values, sort and skip when <code>i &gt; 0 &amp;&amp; nums[i] == nums[i - 1] &amp;&amp; !used[i - 1]</code>.</p>
+  </div>
+</section>
+
+<section id="pruning">
+  <h2>3. Base cases, validity, and pruning</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Three distinct checks</h3>
+      <ul class="point">
+        <li><strong>Success / terminal:</strong> the path is a complete answer—copy it into results and return, or continue if valid partial paths also count.</li>
+        <li><strong>Failure:</strong> the state is invalid or cannot progress; return without recording it.</li>
+        <li><strong>Prune:</strong> a valid-looking partial state cannot possibly lead to a useful answer; skip the rest of that subtree.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Safe pruning test</h3>
+      <ul class="point">
+        <li>Prove that every completion below this state violates a constraint or cannot improve the required result.</li>
+        <li>Examples: sum already exceeds a positive target; not enough candidates remain to reach k; an optimistic score bound cannot beat the best known score.</li>
+        <li>Do not prune merely because the current choice looks worse; later choices may change the result.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn"><strong>Base-case discipline:</strong> Define when to stop before writing recursion. Ensure every recursive call makes measurable progress (index advances, an item becomes used, or remaining target shrinks); otherwise the recursion may never terminate.</div>
+</section>
+
+<section id="tradeoffs">
+  <h2>4. Backtracking vs. DP vs. greedy</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Approach</th><th>Reach for it when…</th><th>Tradeoff / interview signal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Backtracking</strong></td><td>You must construct or enumerate valid choices under constraints; partial choices can be rejected early.</td><td>Often exponential. Best when output itself can be exponential, or constraints/pruning make the search feasible.</td></tr>
+        <tr><td><strong>Dynamic programming</strong></td><td>Different decision paths reach the same subproblem, and the future depends on a compact state—not the full path.</td><td>Memoize/count/optimize each state once. State design can reduce repeated work, but adds memory and may not preserve all requested outputs.</td></tr>
+        <tr><td><strong>Greedy</strong></td><td>A locally best choice can be proven safe and never needs revision.</td><td>Usually faster and simpler, but a plausible local rule is not proof. Use an exchange argument, invariant, or known property.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Decision check:</strong> If the question asks for all paths/arrangements, start with backtracking. If it asks for a count or optimum and many branches share the same remaining state, test DP. If choices can be finalized locally with a proof, consider greedy.</p>
+    <p><strong>Space tradeoff:</strong> The recursion stack and mutable path are typically O(depth)—O(n) for subsets/permutations—not counting stored answers. Copy the path at each answer; storing references to the mutable path makes every result change during unwinding. Output storage can dominate total space.</p>
+  </div>
+</section>
+
+<section id="template">
+  <h2>5. Compact interview decision template</h2>
+  <div class="card">
+    <ol>
+      <li><strong>Clarify output:</strong> one answer, any answer, count, optimum, or every answer? Are duplicates distinct? Can an item be reused?</li>
+      <li><strong>Define state/invariant:</strong> path + next position/remaining options; explain what every valid partial path guarantees.</li>
+      <li><strong>Define choices:</strong> include/skip, next unused item, or legal move; pick an ordering to avoid repeated states.</li>
+      <li><strong>Write stop rules:</strong> success, failure, and safe pruning; prove progress on every recursive call.</li>
+      <li><strong>Implement and restore:</strong> choose → recurse → unchoose; copy the answer when recording it.</li>
+      <li><strong>Analyze:</strong> bound the search tree and work per node; state stack/path separately from output space.</li>
+      <li><strong>Test edges:</strong> empty input, no solution, one item, repeated values, boundary target, and a branch pruned early.</li>
+    </ol>
+    <div class="callout good"><strong>Say it aloud:</strong> “I’ll search candidates in a fixed order. The path is the partial answer, and the index marks the next eligible choice. I’ll record at the target depth, prune only when completion is impossible, and undo each append before exploring its sibling.”</div>
+  </div>
+</section>
+
+<section id="pitfalls">
+  <h2>6. Pitfalls interviewers look for</h2>
+  <div class="card">
+    <ul class="point">
+      <li><strong>Forgetting to undo:</strong> every mutation must be restored after recursion—not only the path, but also <code>used</code>, sums, counters, and board cells.</li>
+      <li><strong>Wrong duplicate rule:</strong> sort when using adjacent-duplicate checks; skip duplicates at the same depth for subsets/combinations. For permutations, skip a duplicate if its equal predecessor is not currently used.</li>
+      <li><strong>Bounds and progress:</strong> check index/board bounds before reading; ensure loop limits leave enough candidates; advance state so recursion terminates.</li>
+      <li><strong>Aliasing output:</strong> append a fresh copy of the path at a solution, not the shared mutable list.</li>
+      <li><strong>Misstating complexity:</strong> include the number of answers and copy cost; distinguish O(depth) auxiliary stack from potentially exponential output.</li>
+      <li><strong>Over-pruning:</strong> prune only with a correctness argument; a heuristic may reorder search, but cannot discard a branch unless it proves that branch is irrelevant.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Self-contained study page. No external assets, network requests, or scripts.</footer>
+</main>
+</body>
+</html>

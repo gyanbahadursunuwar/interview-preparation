@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Algorithms — Big Tech DSA Revision</title>
+<style>
+:root{
+  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
+  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;
+  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;
+  --code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.shell{max-width:1120px;margin:0 auto;padding:24px 20px 80px}
+header{padding:18px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.subtitle{margin:0;color:var(--muted);max-width:900px}
+.howto{background:var(--soft-blue);border:1px solid #cddcff;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:13.5px;color:#1e3a8a}
+nav.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 18px}
+nav.chips a{font-size:12.5px;font-weight:650;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted)}
+nav.chips a:hover{border-color:var(--blue);color:var(--blue)}
+section.topic{margin:26px 0;scroll-margin-top:16px}
+section.topic>h2{font-size:21px;margin:0 0 4px}
+section.topic>.tldr{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.card>summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:13px 16px;cursor:pointer;font-weight:750;font-size:15.5px;list-style:none}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary::before{content:"▸";color:var(--muted);margin-right:2px}
+.card[open]>summary::before{content:"▾"}
+.card .inner{padding:2px 16px 16px;border-top:1px solid var(--line)}
+.badge{display:inline-flex;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.badge.must{color:var(--red);background:var(--soft-red);border-color:#ffd1c9}
+.badge.tradeoff{color:var(--violet);background:var(--soft-violet);border-color:#e2d4ff}
+.badge.path{color:var(--orange);background:var(--soft-orange);border-color:#ffdca8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.two h3{font-size:14.5px;margin:10px 0 4px}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.callout{border-left:4px solid var(--blue);background:var(--soft-blue);padding:9px 13px;border-radius:0 7px 7px 0;margin:10px 0;font-size:13.5px}
+.callout.warn{border-color:var(--orange);background:var(--soft-orange)}
+.callout.danger{border-color:var(--red);background:var(--soft-red)}
+.complexity{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.complexity span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eef2f8;color:#33415c;border:1px solid var(--line)}
+.diagram{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:1px dashed #cbd6e6;border-radius:8px;padding:10px 14px;margin:10px 0}
+.diagram svg{max-width:280px;height:auto}
+.diagram .caption{max-width:620px;color:var(--muted);font-size:13.5px}
+table.mini{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+table.mini th{background:#f1f5fb;font-size:12px;text-transform:uppercase;color:#41516a}
+.tw{overflow-x:auto}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.55;margin:10px 0}
+code{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+p code,li code,td code{background:#eef2f8;color:#0f2f66;padding:1px 6px;border-radius:5px;font-size:12.8px}
+.point{font-weight:750}
+.signal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signal span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--soft-violet);color:#4c1d95;border:1px solid #e2d4ff}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:700px){.shell{padding:16px 12px 60px}.two{grid-template-columns:1fr}.diagram{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+  <div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="interview-questions.html">Interview questions</a> · <a href="program.html">Programs</a></div>
+  <h1>Graph Algorithms — Interview Revision</h1>
+  <p class="subtitle">Representation, traversal, cycle, connectivity, ordering, and shortest-path decisions for software engineering interviews.</p>
+  <div class="howto"><strong>How to use:</strong> State the graph assumptions first: directed or undirected, weighted or unweighted, sparse or dense, and whether node count is large. Then choose an algorithm and its complexity.</div>
+</header>
+
+<nav class="chips">
+  <a href="#representation">Representation</a><a href="#traversals">BFS vs DFS</a><a href="#cycles">Cycle detection</a>
+  <a href="#components">Components</a><a href="#topological">Topological sort</a><a href="#shortest">Shortest paths</a>
+  <a href="#pitfalls">Pitfalls</a><a href="#signals">Interview signals</a>
+</nav>
+
+<section class="topic" id="representation">
+  <h2>1. Representation and memory tradeoffs</h2>
+  <p class="tldr">Most interviews expect adjacency lists for sparse graphs; adjacency matrices are useful mainly for dense graphs or constant-time edge tests.</p>
+
+  <details class="card" open>
+    <summary>Adjacency list vs adjacency matrix <span class="badge tradeoff">Core tradeoff</span></summary>
+    <div class="inner">
+      <div class="tw">
+      <table class="mini">
+        <tr><th>Representation</th><th>Build / edge check</th><th>Neighbors / space</th><th>Prefer when</th></tr>
+        <tr><td><code>List&lt;List&lt;int&gt;&gt;</code> or <code>Dictionary&lt;int,List&lt;int&gt;&gt;</code></td><td>Add O(1); <code>u-v</code> edge O(degree(u))</td><td>Enumerate O(degree(u)); O(V+E)</td><td>Large sparse graph, traversal, lists of neighbors</td></tr>
+        <tr><td>Adjacency matrix <code>bool[,]</code> or <code>double[,]</code></td><td>Edge check O(1)</td><td>Enumerate all V; O(V²)</td><td>Dense graph, very small V, weighted-edge lookup</td></tr>
+      </table>
+      </div>
+
+      <p><span class="point">Sparse graph rule:</span> if E is much smaller than V², use an adjacency list.</p>
+      <p><span class="point">Weighted graph rule:</span> store neighbor pairs or an edge object; <code>(neighbor, weight)</code> is often simplest.</p>
+
+<pre><code>var graph = new List&lt;List&lt;int&gt;&gt;(n);
+for (int i = 0; i &lt;n; i++) graph.Add(new List&lt;int&gt;());
+
+// Directed: add u -> v once
+graph[u].Add(v);
+
+// Undirected: add both directions
+graph[u].Add(v);
+graph[v].Add(u);</code></pre>
+
+      <div class="callout warn"><strong>Interview follow-up:</strong> "What if 10 million nodes and 20 million edges?" Adjacency list wins on space, but your visited set and queue still add O(V) memory.</div>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="traversals">
+  <h2>2. BFS vs DFS</h2>
+  <p class="tldr">Choose by the property you need: BFS explores distance layers; DFS explores deep paths and is natural for cycles and postorder.</p>
+
+  <div class="diagram" aria-label="BFS and DFS comparison diagram">
+    <svg viewBox="0 0 280 130" role="img" aria-labelledby="graph-diagram-title">
+      <title id="graph-diagram-title">A small graph explored by BFS and DFS</title>
+      <line x1="42" y1="65" x2="125" y2="65" stroke="#9fb0c8" stroke-width="2"/>
+      <line x1="125" y1="65" x2="205" y2="28" stroke="#9fb0c8" stroke-width="2"/>
+      <line x1="125" y1="65" x2="205" y2="102" stroke="#9fb0c8" stroke-width="2"/>
+      <circle cx="42" cy="65" r="20" fill="#e8f0ff" stroke="#2563eb" stroke-width="3"/>
+      <circle cx="125" cy="65" r="20" fill="#e8f7ef" stroke="#12805c" stroke-width="3"/>
+      <circle cx="205" cy="28" r="20" fill="#fff3e2" stroke="#b95d05" stroke-width="3"/>
+      <circle cx="205" cy="102" r="20" fill="#f1e9ff" stroke="#6d28d9" stroke-width="3"/>
+      <g font-family="Segoe UI, sans-serif" font-size="14" text-anchor="middle" fill="#172033">
+        <text x="42" y="70">A</text><text x="125" y="70">B</text><text x="205" y="33">C</text><text x="205" y="107">D</text>
+      </g>
+    </svg>
+    <div class="caption"><strong>BFS:</strong> A → B → C,D in distance layers.<br><strong>DFS:</strong> A → B → C, then D (path-first, but exact order is implementation-dependent).</div>
+  </div>
+
+  <details class="card" open>
+    <summary>BFS: shortest hops and level work <span class="badge must">Must know</span></summary>
+    <div class="inner">
+      <div class="complexity"><span>Time: O(V+E)</span><span>Space: O(V)</span></div>
+      <div class="two">
+        <div>
+          <h3>Use BFS for</h3>
+          <ul>
+            <li>Minimum number of edges / moves in unweighted graphs or grids</li>
+            <li>Level-order information</li>
+            <li>Nearest source, bipartite checking, or 1-to-many reachability</li>
+            <li>Finding connected components (also works as DFS)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tradeoff</h3>
+          <ul>
+            <li>Queue gives FIFO distance layers</li>
+            <li>Mark visited when enqueuing; it prevents duplicate queue entries</li>
+            <li>Wide graph can use large O(V) queue memory</li>
+          </ul>
+        </div>
+      </div>
+<pre><code>public int[] DistBfs(List&lt;List&lt;int&gt;&gt; g, int start) {
+    int[] dist = Enumerable.Repeat(-1, g.Count).ToArray();
+    var queue = new Queue&lt;int&gt;();
+    dist[start] = 0;
+    queue.Enqueue(start);
+
+    while (queue.Count &gt; 0) {
+        int u = queue.Dequeue();
+        foreach (int v in g[u])
+            if (dist[v] == -1) {
+                dist[v] = dist[u] + 1;
+                queue.Enqueue(v);
+            }
+    }
+    return dist;
+}</code></pre>
+    </div>
+  </details>
+
+  <details class="card" open>
+    <summary>DFS: deep paths, postorder, cycles, and bridges <span class="badge must">Must know</span></summary>
+    <div class="inner">
+      <div class="complexity"><span>Time: O(V+E)</span><span>Space: O(V) recursion/stack</span></div>
+      <div class="two">
+        <div>
+          <h3>Use DFS for</h3>
+          <ul>
+            <li>Cycle detection and topological sort</li>
+            <li>Reachability, flood fill, and region size</li>
+            <li>Postorder decisions: finish time, bridge, articulation point</li>
+            <li>Parenthesis-style structure and backtracking</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tradeoff</h3>
+          <ul>
+            <li>Recursion may overflow on very deep or adversarial graphs</li>
+            <li>Iterative stack gives explicit O(V) memory</li>
+            <li>Does not guarantee shortest edges or shortest hops</li>
+          </ul>
+        </div>
+      </div>
+<pre><code>void Dfs(List&lt;List&lt;int&gt;&gt; g, int u, bool[] seen) {
+    seen[u] = true;
+    foreach (int v in g[u])
+        if (!seen[v])
+            Dfs(g, v, seen);
+}</code></pre>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="cycles">
+  <h2>3. Cycle detection: directed vs undirected</h2>
+  <p class="tldr">Do not reuse the same rule in both directions. Directed graphs need active recursion state; undirected graphs need immediate parent tracking.</p>
+
+  <details class="card" open>
+    <summary>Directed graph: recursion-stack / color DFS <span class="badge must">Common interview trap</span></summary>
+    <div class="inner">
+      <p><span class="point">States:</span> <code>0 = unseen</code>, <code>1 = visiting/gray</code>, <code>2 = finished/black</code>. An edge to a gray node points into the active recursion stack, so it is a directed cycle.</p>
+      <div class="callout danger">An edge to a black node is not a cycle by itself. Finished nodes may be reached again without going back through the active path.</div>
+      <div class="complexity"><span>Time: O(V+E)</span><span>Space: O(V)</span></div>
+<pre><code>bool HasCycleDirected(List&lt;List&lt;int&gt;&gt; g) {
+    int[] state = new int[g.Count]; // 0 unseen, 1 visiting, 2 finished
+    bool Visit(int u) {
+        state[u] = 1;
+        foreach (int v in g[u]) {
+            if (state[v] == 1) return true;
+            if (state[v] == 0 &amp;&amp; Visit(v)) return true;
+        }
+        state[u] = 2;
+        return false;
+    }
+    for (int u = 0; u &lt; g.Count; u++)
+        if (state[u] == 0 &amp;&amp; Visit(u)) return true;
+    return false;
+}</code></pre>
+      <p>The same visited/gray algorithm is often used to detect whether a directed dependency graph can be topologically ordered.</p>
+    </div>
+  </details>
+
+  <details class="card" open>
+    <summary>Undirected graph: visited plus parent <span class="badge must">Parent tracking</span></summary>
+    <div class="inner">
+      <p>In a simple undirected graph, each traversed edge has a reverse edge. Ignoring the reverse would falsely report a cycle. Track the node's parent; an edge to a different visited node closes a cycle. For multigraphs, track parent edge IDs so a parallel edge to the parent is detected.</p>
+      <div class="complexity"><span>DFS: O(V+E)</span><span>BFS parent tracking: O(V+E), also valid</span></div>
+<pre><code>bool HasCycleUndirected(List&lt;List&lt;int&gt;&gt; g) {
+    bool[] seen = new bool[g.Count];
+    bool Visit(int u, int parent) {
+        seen[u] = true;
+        foreach (int v in g[u]) {
+            if (!seen[v]) {
+                if (Visit(v, u)) return true;
+            } else if (v != parent) {
+                return true;
+            }
+        }
+        return false;
+    }
+    for (int u = 0; u &lt; g.Count; u++)
+        if (!seen[u] &amp;&amp; Visit(u, -1)) return true;
+    return false;
+}</code></pre>
+      <p><strong>BFS alternative:</strong> enqueue <code>(node,parent)</code>, mark seen on enqueue, and report a cycle if another seen neighbor is not the parent.</p>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="components">
+  <h2>4. Components and connectivity</h2>
+  <p class="tldr">One traversal gives reachability and can count/label components. Union-Find is preferable for incremental edge additions and many connectivity queries.</p>
+
+  <details class="card">
+    <summary>Connected components <span class="badge tradeoff">Traversal pattern</span></summary>
+    <div class="inner">
+      <div class="complexity"><span>Time: O(V+E)</span><span>Space: O(V)</span></div>
+      <p>For an undirected graph: increment the component count for each unvisited start node, then run BFS or DFS.</p>
+<pre><code>int CountComponents(List&lt;List&lt;int&gt;&gt; g) {
+    bool[] seen = new bool[g.Count];
+    int count = 0;
+    for (int u = 0; u &lt; g.Count; u++)
+        if (!seen[u]) {
+            count++;
+            Dfs(g, u, seen); // stack or recursion
+        }
+    return count;
+}</code></pre>
+      <p>For a <strong>directed</strong> graph, weakly connected means ignoring direction; strongly connected means every pair reaches every other pair. Strong components usually use Tarjan/Kosaraju in O(V+E).</p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Union-Find / Disjoint Set Union <span class="badge tradeoff">Dynamic connectivity</span></summary>
+    <div class="inner">
+      <p>Use DSU when edges arrive incrementally and the question asks whether two nodes belong to the same component or whether adding an edge creates a cycle.</p>
+      <div class="complexity"><span>Near O(α(V)) per find/union</span><span>Build: O(E α(V))</span></div>
+      <div class="callout warn"><strong>Tradeoff:</strong> DSU answers offline or incremental connectivity fast, but it does not enumerate paths or expose components as BFS/DFS traversal does.</div>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="topological">
+  <h2>5. Topological sort</h2>
+  <p class="tldr">A topological order exists only for a directed acyclic graph (DAG). Kahn's algorithm is the clearest interview implementation.</p>
+
+  <details class="card" open>
+    <summary>Kahn: indegree queue <span class="badge must">Dependency pattern</span></summary>
+    <div class="inner">
+      <div class="complexity"><span>Time: O(V+E)</span><span>Space: O(V)</span></div>
+      <ol>
+        <li>Compute indegree of every node.</li>
+        <li>Enqueue nodes with indegree 0.</li>
+        <li>Pop a node, append it to the order, and decrement its outgoing neighbors.</li>
+        <li>If the order length is less than V, a cycle exists.</li>
+      </ol>
+<pre><code>List&lt;int&gt; TopologicalSort(List&lt;List&lt;int&gt;&gt; g) {
+    int[] indegree = new int[g.Count];
+    foreach (var neighbors in g)
+        foreach (int v in neighbors)
+            indegree[v]++;
+
+    var queue = new Queue&lt;int&gt;();
+    for (int u = 0; u &lt; g.Count; u++)
+        if (indegree[u] == 0) queue.Enqueue(u);
+
+    var order = new List&lt;int&gt;();
+    while (queue.Count &gt; 0) {
+        int u = queue.Dequeue();
+        order.Add(u);
+        foreach (int v in g[u])
+            if (--indegree[v] == 0) queue.Enqueue(v);
+    }
+    return order; // A cycle exists when order.Count != g.Count; empty graph is a valid empty order.
+}</code></pre>
+      <div class="callout"><strong>Interview signals:</strong> prerequisites, build systems, compile order, task scheduling, course completion, and "what can happen before X".</div>
+      <p>Use the returned list as a success indicator: a cycle exists exactly when <code>order.Count &lt; g.Count</code>; an empty graph legitimately returns an empty order.</p>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="shortest">
+  <h2>6. Shortest-path algorithm choice</h2>
+  <p class="tldr">First identify edge weights and graph shape. Distance in unweighted graphs means minimum hops; weighted graphs need a weight-aware relaxer.</p>
+
+  <details class="card" open>
+    <summary>Decision table <span class="badge path">Algorithm selection</span></summary>
+    <div class="inner">
+      <div class="tw">
+      <table class="mini">
+        <tr><th>Situation</th><th>Use</th><th>Time</th><th>Why / limitation</th></tr>
+        <tr><td>Unweighted, one source</td><td>BFS</td><td>O(V+E)</td><td>Queue visits nodes in minimum-hop layers</td></tr>
+        <tr><td>Nonnegative weights, one source</td><td>Dijkstra + min-heap</td><td>O(V + E log E)</td><td>Lazy heap entries; for simple graphs, O((V+E) log V)</td></tr>
+        <tr><td>Nonnegative weights, all pairs / small V</td><td>Floyd-Warshall</td><td>O(V³)</td><td>Simple matrix DP; can be memory O(V²)</td></tr>
+        <tr><td>Negative edges, one source</td><td>Bellman-Ford</td><td>O(VE)</td><td>Repeated edge relaxation</td></tr>
+        <tr><td>Negative cycle reachable</td><td>Bellman-Ford</td><td>O(VE)</td><td>A shortest simple path is undefined</td></tr>
+        <tr><td>DAG with weights</td><td>Topological sort + relax</td><td>O(V+E)</td><td>Process each node after all predecessors</td></tr>
+        <tr><td>Only 0/1 weights</td><td>0-1 BFS (deque)</td><td>O(V+E)</td><td>Specialized alternative</td></tr>
+      </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="card" open>
+    <summary>Dijkstra: nonnegative weights only <span class="badge must">Why it fails</span></summary>
+    <div class="inner">
+      <div class="complexity"><span>Time: O(V + E log E)</span><span>Space: O(V+E) with lazy heap entries</span></div>
+      <p>Dijkstra assumes the first finalized distance is final. It repeatedly removes the minimum tentative distance from a heap and relaxes outgoing edges. This works only when every edge weight is nonnegative and path sums fit in <code>long</code>. This lazy-duplicate implementation is O(V + E log E); for simple graphs, that is O((V+E) log V).</p>
+      <div class="callout danger"><strong>Why negative edges break Dijkstra:</strong> suppose <code>A</code> is finalized at 1, while <code>A → B → C</code> would yield <code>C = -100</code> via a negative edge. Dijkstra never revisits a finalized node, so it cannot discover that later lower-distance path.</div>
+<pre><code>// Precondition: every edge weight is nonnegative.
+var dist = Enumerable.Repeat(long.MaxValue, n).ToArray();
+var pq = new PriorityQueue&lt;(int node, long cost), long&gt;();
+dist[source] = 0;
+pq.Enqueue((source, 0), 0);
+
+while (pq.Count &gt; 0) {
+    var item = pq.Dequeue();
+    int u = item.node;
+    long du = item.cost;
+    if (du != dist[u]) continue; // stale heap entry
+
+    foreach (var edge in weightedGraph[u])
+        if (du + edge.weight &lt; dist[edge.to]) {
+            dist[edge.to] = du + edge.weight;
+            pq.Enqueue((edge.to, dist[edge.to]), dist[edge.to]);
+        }
+}</code></pre>
+      <p><strong>Pitfall:</strong> Dijkstra does not detect negative cycles and should not be run with negative edge weights. Use Bellman-Ford instead.</p>
+    </div>
+  </details>
+
+  <details class="card" open>
+    <summary>Bellman-Ford: negative edges and negative-cycle detection <span class="badge path">Fallback</span></summary>
+    <div class="inner">
+      <div class="complexity"><span>Time: O(VE)</span><span>Space: O(V)</span></div>
+      <p>Relax every directed edge V−1 times. Any successful relaxation after pass V means a reachable negative cycle exists, so no finite shortest simple path exists for vertices whose distance can decrease indefinitely.</p>
+      <div class="callout warn">Bellman-Ford is slower than Dijkstra; use it only when negative edges or negative-cycle detection are part of the problem.</div>
+<pre><code>bool BellmanFord(List&lt;(int u, int v, long w)&gt; edges,
+                 int n, int source, long[] dist) {
+    Array.Fill(dist, long.MaxValue);
+    dist[source] = 0;
+
+    for (int pass = 1; pass &lt; n; pass++)
+        foreach (var e in edges)
+            if (dist[e.u] != long.MaxValue &amp;&amp;
+                dist[e.u] + e.w &lt; dist[e.v])
+                dist[e.v] = dist[e.u] + e.w;
+
+    foreach (var e in edges)
+        if (dist[e.u] != long.MaxValue &amp;&amp;
+            dist[e.u] + e.w &lt; dist[e.v])
+            return true; // reachable negative cycle
+    return false;
+}</code></pre>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="pitfalls">
+  <h2>7. Complexity and common pitfalls</h2>
+  <details class="card" open>
+    <summary>Complexity quick sheet</summary>
+    <div class="inner">
+      <div class="tw">
+      <table class="mini">
+        <tr><th>Operation</th><th>Adjacency list</th><th>Adjacency matrix</th></tr>
+        <tr><td>BFS / DFS</td><td>O(V+E)</td><td>O(V²)</td></tr>
+        <tr><td>Build representation</td><td>O(V+E)</td><td>O(V²)</td></tr>
+        <tr><td>Check edge <code>u-v</code></td><td>O(degree(u))</td><td>O(1)</td></tr>
+        <tr><td>Enumerate neighbors</td><td>O(degree(u))</td><td>O(V)</td></tr>
+      </table>
+      </div>
+      <ul>
+        <li><strong>Directed edge duplicated?</strong> Only add both directions for an undirected graph.</li>
+        <li><strong>Self-loops:</strong> mark cycles under the problem's definition; parent-only undirected logic also needs special handling for parallel edges/self-loops.</li>
+        <li><strong>Grid:</strong> treat each cell as a vertex; neighbors are usually four or eight directions. Complexity is O(RC).</li>
+        <li><strong>Mark seen at enqueue:</strong> with BFS, prevents duplicate queue entries and guarantees minimum hops.</li>
+        <li><strong>Overflow:</strong> use <code>long</code> for weighted sums if input can exceed <code>int</code>.</li>
+        <li><strong>Disconnected graph:</strong> run the traversal from every unvisited node.</li>
+        <li><strong>Recursion depth:</strong> for 100k+ nodes, prefer an explicit stack or verify the language's recursion limits.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="signals">
+  <h2>8. Interview signals</h2>
+  <details class="card" open>
+    <summary>Fast algorithm selection</summary>
+    <div class="inner">
+      <div class="signal">
+        <span>minimum moves → BFS</span><span>network dependencies → topological sort</span>
+        <span>no path in weighted graph → Dijkstra/Bellman-Ford</span><span>regions → flood fill DFS/BFS</span>
+        <span>dynamic groups → DSU</span><span>directed cycle → gray nodes</span>
+        <span>undirected cycle → parent check</span>
+      </div>
+      <ol>
+        <li><strong>Clarify:</strong> directed/undirected, weighted/unweighted, cyclic/DAG, single-source/all-pairs.</li>
+        <li><strong>Choose representation:</strong> sparse adjacency list or dense matrix; note input order and duplicates.</li>
+        <li><strong>State complexity:</strong> include time and auxiliary space for the actual implementation.</li>
+        <li><strong>Explain tradeoffs:</strong> BFS shortest hops vs DFS path/postorder behavior; Dijkstra fast only with nonnegative weights.</li>
+        <li><strong>Handle edge cases:</strong> disconnected nodes, cycles, self-loops, zero-weight edges, and unreachable targets.</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<footer>Offline revision page · No external dependencies or scripts · C# examples are simplified for interview explanation.</footer>
+</main>
+</body>
+</html>

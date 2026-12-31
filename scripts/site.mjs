@@ -8,6 +8,13 @@ export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Deliberate allowlist: never crawl the checkout or copy configuration/private files.
 export const pages = ['index.html', 'C#/csharp.html', 'DSA/algorithms.html',
   'DSA/question-tracker.html', 'DSA/program.html', 'DSA/interview-questions.html',
+  'DSA/revision.html', 'DSA/revision-trees.html', 'DSA/revision-graphs.html',
+  'DSA/revision-linked-lists.html', 'DSA/revision-stacks-queues.html',
+  'DSA/revision-heaps.html', 'DSA/revision-recursion-backtracking.html',
+  'DSA/revision-greedy-intervals.html', 'DSA/revision-dynamic-programming.html',
+  'DSA/revision-tries.html', 'DSA/revision-union-find.html',
+  'DSA/revision-search-sort-selection.html', 'DSA/revision-bit-manipulation-math.html',
+  'DSA/revision-range-queries.html',
   'LLD/lld.html', 'HLD/hld.html'];
 export const scriptsIn = html => [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 export function readPage(page) {

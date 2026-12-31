@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greedy Algorithms &amp; Interval Problems — DSA Revision</title>
+<style>
+:root{
+  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
+  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;
+  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;
+  --code:#0f172a;--code-ink:#e2e8f0;--shadow:0 10px 30px rgba(18,31,54,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.shell{max-width:1120px;margin:0 auto;padding:24px 20px 80px}
+header{padding:18px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.subtitle{margin:0;color:var(--muted);max-width:860px}
+.howto{background:var(--soft-blue);border:1px solid #cddcff;border-radius:8px;padding:10px 14px;margin:14px 0 0;font-size:13.5px;color:#1e3a8a}
+nav.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+nav.chips a{font-size:12.5px;font-weight:650;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted)}
+nav.chips a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+section.topic{margin:26px 0;scroll-margin-top:16px}
+section.topic>h2{font-size:21px;margin:0 0 4px;padding-top:8px}
+section.topic>p.tldr{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.card>summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:13px 16px;cursor:pointer;font-weight:750;font-size:15.5px;list-style:none}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary::before{content:"▸";color:var(--muted);font-size:13px;transition:transform .15s}
+.card[open]>summary::before{transform:rotate(90deg)}
+.card .inner{padding:2px 16px 16px;border-top:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap}
+.badge.must{color:var(--red);background:var(--soft-red);border-color:#ffd1c9}
+.badge.tradeoff{color:var(--violet);background:var(--soft-violet);border-color:#e2d4ff}
+.badge.pattern{color:var(--green);background:var(--soft-green);border-color:#c5ead8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.two h3{font-size:14px;margin:10px 0 4px}
+.callout{border-left:4px solid var(--blue);background:var(--soft-blue);padding:9px 13px;border-radius:0 7px 7px 0;margin:10px 0;font-size:13.5px}
+.callout.warn{border-color:var(--orange);background:var(--soft-orange)}
+.callout.stop{border-color:var(--red);background:var(--soft-red)}
+.point{margin:8px 0}
+.point strong{color:#233554}
+details.fold{border:1px solid var(--line);border-radius:7px;margin:9px 0;background:#fff}
+details.fold>summary{padding:9px 13px;cursor:pointer;font-weight:700;font-size:13.5px;list-style:none;display:flex;gap:8px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"+";font-weight:800;color:var(--muted);width:12px}
+details.fold[open]>summary::before{content:"–"}
+details.fold>.fold-body{padding:2px 14px 12px;font-size:14px}
+details.fold.proof>summary{color:var(--green)}
+details.fold.solution>summary{color:var(--blue)}
+details.fold.cue>summary{color:var(--violet)}
+pre{background:var(--code);color:var(--code-ink);padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.55;margin:10px 0}
+code{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+p code,li code,td code{background:#eef2f8;color:#0f2f66;padding:1px 6px;border-radius:5px;font-size:12.8px}
+.complexity{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.complexity span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eef2f8;color:#33415c;border:1px solid var(--line)}
+.tw{overflow-x:auto}
+table.mini{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+table.mini th{background:#f1f5fb;font-size:12px;text-transform:uppercase;color:#41516a}
+.timeline{margin:12px 0 16px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.ruler{position:relative;height:32px;border-bottom:2px solid #9fb0c8;margin:0 8px 18px}
+.tick{position:absolute;bottom:-7px;width:2px;height:12px;background:#9fb0c8}
+.tick span{position:absolute;top:10px;left:-8px;font-size:10.5px;color:var(--muted)}
+.interval-line{position:relative;height:28px;margin:8px 0}
+.interval-line i{position:absolute;height:18px;border-radius:5px;border:2px solid;top:3px;display:flex;align-items:center;padding:0 6px;font-size:11px;font-style:normal;font-weight:750}
+.interval-line .a{left:4%;width:32%;background:var(--soft-blue);border-color:var(--blue);color:#1e3a8a}
+.interval-line .b{left:28%;width:38%;background:var(--soft-green);border-color:var(--green);color:#166534}
+.interval-line .c{left:68%;width:26%;background:var(--soft-violet);border-color:var(--violet);color:#4c1d95}
+.interval-line .chosen{left:72%;width:18%;background:var(--soft-orange);border-color:var(--orange);color:#7c2d12}
+.formula{background:#fbfcfe;border:1px dashed #cbd6e6;border-radius:7px;padding:8px 12px;margin:8px 0;font-size:13.5px}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.shell{padding:16px 12px 60px}.two{grid-template-columns:1fr}.card>summary{font-size:14.5px}}
+@media print{nav.chips{display:none}.card,details.fold{border:1px solid #bbb}details[open] summary~*{display:block}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+  <div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="interview-questions.html">Interview Questions</a> · <a href="program.html">Programs</a></div>
+  <h1>Greedy Algorithms &amp; Interval Problems</h1>
+  <p class="subtitle">A Big Tech DSA revision: choose each step carefully, prove it cannot be worse, and sort intervals with explicit endpoint rules.</p>
+  <div class="howto"><strong>Interview frame:</strong> State the greedy choice → explain why it is safe via exchange or stays-ahead → implement → name the worst tie and complexity.</div>
+</header>
+
+<nav class="chips">
+  <a href="#core">Core idea</a><a href="#proof">Proof</a><a href="#greedy-dp">Greedy vs DP</a>
+  <a href="#patterns">Interval patterns</a><a href="#endpoints">Endpoints</a><a href="#trades">Tradeoffs</a>
+  <a href="#timelines">Timeline</a><a href="#interview">Interview cues</a>
+</nav>
+
+<section class="topic" id="core">
+  <h2>1. What greedy changes</h2>
+  <p class="tldr">A greedy method commits to the most promising current choice. It never revisits or compares every future subproblem.</p>
+  <details class="card" open>
+    <summary>Local choice <span class="badge must">Must explain</span></summary>
+    <div class="inner">
+      <p class="point"><strong>Choose:</strong> one rule that is locally optimal in the current state, such as earliest finish, shortest unvisited edge, minimum distance, or maximum ratio.</p>
+      <p class="point"><strong>Commit:</strong> add that item/interval or discard it permanently.</p>
+      <p class="point"><strong>Reduce:</strong> update availability or state, then repeat.</p>
+      <p class="point"><strong>Stop:</strong> one pass or one heap extraction per candidate is often enough.</p>
+      <div class="callout warn"><strong>Common trap:</strong> “At this step I choose the best value” is not proof. Say <em>why no optimal solution is made worse</em> by replacing it with your choice.</div>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="proof">
+  <h2>2. The proof interviewers expect</h2>
+  <p class="tldr">You need one safety argument, not a complete dynamic-programming proof.</p>
+  <details class="card" open>
+    <summary>Exchange or stays-ahead <span class="badge must">Core tradeoff</span></summary>
+    <div class="inner">
+      <div class="two">
+        <div>
+          <h3>Exchange proof</h3>
+          <ol>
+            <li>Take an optimal solution <code>O</code>.</li>
+            <li>Compare its first choice with greedy choice <code>G</code>.</li>
+            <li>Replace or reorder <code>O</code> to include <code>G</code>.</li>
+            <li>Feasibility holds and objective does not decrease (or increase, for maximization).</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Stays-ahead proof</h3>
+          <ol>
+            <li>Define a measure of progress: earliest finish, smallest cost, longest prefix, or furthest reach.</li>
+            <li>Compare greedy and any solution after every step.</li>
+            <li>Show greedy is never behind.</li>
+            <li>If it finishes in a state solution needs, it can finish the task.</li>
+          </ol>
+        </div>
+      </div>
+      <details class="fold proof"><summary>Example — activity selection</summary><div class="fold-body">
+        <p>Sort by finish time and select the first interval. In any optimal solution, replace its first interval with the earliest-finishing interval. The replacement starts no later and finishes no later, so it leaves at least as much room for the remaining intervals.</p>
+        <p>For tie coverage, induction repeats: greedy starts with or stays no worse than an optimal solution after each accepted interval.</p>
+      </div></details>
+      <div class="formula"><strong>Invariant to state:</strong> “After k choices, greedy's prefix is feasible and has not worse progress than the best prefix of length k.”</div>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="greedy-dp">
+  <h2>3. When greedy works — and when it fails</h2>
+  <p class="tldr">A working local choice has no trapped-feeling future; a failure often means a local best leaves fewer or incompatible options.</p>
+  <details class="card" open>
+    <summary>Greedy vs dynamic programming <span class="badge tradeoff">Decision tradeoff</span></summary>
+    <div class="inner">
+      <div class="tw">
+        <table class="mini">
+          <tr><th>Signal for greedy</th><th>Signal for DP</th></tr>
+          <tr><td>One strong choice is safe without knowing the full future</td><td>Several choices affect a shared future state</td></tr>
+          <tr><td>Natural ordering dominates alternatives</td><td>Subproblems overlap and state matters</td></tr>
+          <tr><td>Exchange/stays-ahead argument is short</td><td>Optimal solution depends on exact remainder/remaining capacity</td></tr>
+          <tr><td>One pass or heap sorting is intended</td><td>Brute force has repeated states</td></tr>
+        </table>
+      </div>
+      <details class="fold proof"><summary>Counterexamples worth remembering</summary><div class="fold-body">
+        <ul>
+          <li><strong>Coin change [1,3,4], amount 6:</strong> greedy 4+1+1 uses 3 coins, but 3+3 uses 2. The large coin traps the remainder.</li>
+          <li><strong>0/1 knapsack:</strong> highest value/weight item can block more valuable combinations. Use DP states of (index, capacity).</li>
+          <li><strong>Longest common subsequence:</strong> each equal character is not automatically safe; later matching and skipping choices interact.</li>
+          <li><strong>Weighted interval scheduling:</strong> endpoints and weights create future choices that overlap. DP over sorted finish times is the usual answer.</li>
+        </ul>
+      </div></details>
+      <div class="callout stop"><strong>Do not guess:</strong> If a counterexample exists or you cannot prove optimal substructure, propose DP. If the constraints force only a weak correctness argument, state that greedy is not safe.</div>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="patterns">
+  <h2>4. Interval pattern toolkit</h2>
+  <p class="tldr">One sorting choice plus one invariant solves most interview variants.</p>
+  <details class="card" open>
+    <summary>Sort, sweep, or heap <span class="badge pattern">Pattern map</span></summary>
+    <div class="inner">
+      <div class="tw">
+        <table class="mini">
+          <tr><th>Problem</th><th>Sort / data structure</th><th>Invariant or choice</th><th>Complexity</th></tr>
+          <tr><td>Merge overlapping intervals</td><td>Start ascending</td><td>Extend the current end; otherwise emit it</td><td>O(n log n), O(n)</td></tr>
+          <tr><td>Insert interval</td><td>Existing array starts ascending</td><td>Add, merge, or two-phase scan</td><td>O(n)</td></tr>
+          <tr><td>Maximum non-overlapping intervals</td><td>Finish ascending</td><td>Choose earliest finish; skip intervals starting before it</td><td>O(n log n)</td></tr>
+          <tr><td>Minimum arrows / remove minimum</td><td>Finish or end ascending</td><td>One point at chosen end covers intervals ending there</td><td>O(n log n)</td></tr>
+          <tr><td>Meeting rooms</td><td>Maximum concurrent count; heap or sweep</td><td>Track end-before-start / active count</td><td>O(n log n)</td></tr>
+          <tr><td>Minimum rooms or CPU loads</td><td>Sort separate start/end times or min-heap</td><td>Peak active count</td><td>O(n log n)</td></tr>
+          <tr><td>Weighted intervals / maximize value</td><td>Finish ascending + binary predecessor</td><td>DP: <code>dp[i] = max(skip, take)</code></td><td>O(n log n)</td></tr>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Merge intervals <span class="badge">C# logic</span></summary>
+    <div class="inner">
+      <p>Sort ascending by start. This snippet uses closed intervals, so touching endpoints overlap; for half-open intervals, treat <code>next.Start &gt;= currentEnd</code> as disjoint instead.</p>
+<pre><code>// Closed intervals: touching endpoints merge.
+Array.Sort(intervals, (a,b) =&gt; a[0].CompareTo(b[0]));
+var merged = new List&lt;int[]&gt;();
+foreach (var next in intervals) {
+    if (merged.Count == 0 || next[0] &gt; merged[^1][1])
+        merged.Add(new[] { next[0], next[1] });
+    else
+        merged[^1][1] = Math.Max(merged[^1][1], next[1]);
+}</code></pre>
+      <div class="complexity"><span>Time: O(n log n)</span><span>Auxiliary: O(n)</span></div>
+      <p>Reading the output: touching <code>[1,2]</code> and <code>[2,3]</code> becomes <code>[1,3]</code> under inclusive conventions.</p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Maximum non-overlap / earliest finish <span class="badge">C# logic</span></summary>
+    <div class="inner">
+      <p>This snippet uses half-open intervals <code>[start,end)</code>, where one interval ending exactly when the next starts is compatible. For closed intervals, require <code>next.Start &gt; currentEnd</code> instead.</p>
+<pre><code>Array.Sort(intervals, (a,b) =&gt; a.End.CompareTo(b.End));
+int count = 0;
+int earliestFinish = int.MinValue;
+foreach (var x in intervals) {
+    if (x.Start &gt;= earliestFinish) { // [start,end) convention
+        count++;
+        earliestFinish = x.End;
+    }
+}</code></pre>
+      <div class="complexity"><span>Time: O(n log n)</span><span>Selection: O(1) extra; sort stack: O(log n)</span></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Minimum meeting rooms <span class="badge">C# logic</span></summary>
+    <div class="inner">
+      <p>For valid half-open intervals <code>[start,end)</code>, reject reversed endpoints, discard zero-duration intervals because they need no room, then process an end before a start at the same time.</p>
+<pre><code>if (intervals.Any(x =&gt; x.Start &gt; x.End))
+    throw new ArgumentException("Interval start must not exceed end.");
+var active = intervals.Where(x =&gt; x.Start &lt; x.End).ToArray();
+int[] starts = active.Select(x =&gt; x.Start).OrderBy(x =&gt; x).ToArray();
+int[] ends = active.Select(x =&gt; x.End).OrderBy(x =&gt; x).ToArray();
+int rooms = 0, peak = 0, i = 0, j = 0;
+while (i &lt; starts.Length) {
+    if (starts[i] &lt; ends[j]) { rooms++; peak = Math.Max(peak, rooms); i++; }
+    else { rooms--; j++; }
+}
+return peak;</code></pre>
+      <div class="complexity"><span>Time: O(n log n)</span><span>Auxiliary: O(n)</span></div>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="endpoints">
+  <h2>5. Endpoint and tie handling</h2>
+  <p class="tldr">Endpoint convention is a correctness choice: clarify it before coding when a question says “overlap” or “meeting rooms.”</p>
+  <details class="card" open>
+    <summary>Rules that prevent hidden failures <span class="badge must">Tie handling</span></summary>
+    <div class="inner">
+      <ul>
+        <li><strong>Choose a convention:</strong> closed intervals include both endpoints; half-open intervals <code>[start,end)</code> exclude end; conventional room-scheduling is [start,end).</li>
+        <li><strong>Closed merge:</strong> use <code>start &lt;= currentEnd</code>. <strong>Half-open merge:</strong> use <code>start &lt; currentEnd</code>.</li>
+        <li><strong>When sorting starts:</strong> for equal start, sort tie by end for merge? No universal rule; merge only needs start first and max end. Earliest-finish selection explicitly sorts end, not start.</li>
+        <li><strong>When sorting ends:</strong> equal ends leave adjacent intervals independent in the greedy choice, but their different starts may affect one-pass acceptance.</li>
+        <li><strong>Duplicate intervals:</strong> merging removes them; counting rooms does not.</li>
+        <li><strong>Degenerate intervals:</strong> [2,2] is no duration. In a room sweep, usually count it as zero or explicitly choose a rule.</li>
+        <li><strong>Overflow:</strong> use long values or compare without <code>start + length</code> when constraints are near integer limits.</li>
+      </ul>
+      <details class="fold cue"><summary>Interview phrase</summary><div class="fold-body">
+        “I’ll use half-open intervals: [start,end) means adjacent meetings do not overlap. If the judge defines closed intervals, I’ll change the comparison to ≤.”
+      </div></details>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="trades">
+  <h2>6. Big Tech tradeoffs</h2>
+  <p class="tldr">The strongest answer balances proof, complexity, and implementation risk.</p>
+  <details class="card" open>
+    <summary>Common variants and follow-ups <span class="badge tradeoff">Tradeoff map</span></summary>
+    <div class="inner">
+      <div class="tw">
+        <table class="mini">
+          <tr><th>Requirement</th><th>Tradeoff</th></tr>
+          <tr><td>Maximum count</td><td>Greedy earliest finish after proof.</td></tr>
+          <tr><td>Maximum duration/value</td><td>Weight destroys earliest-finish count property; use DP by finish time.</td></tr>
+          <tr><td>Maximum throughput under fixed capacity</td><td>Sort a ratio or size by the exact objective; validate a counterexample.</td></tr>
+          <tr><td>Online insertion</td><td>Balanced tree or ordered structure; no full sort needed for every insert.</td></tr>
+          <tr><td>Streaming overlap peak</td><td>Sweep difference array or heap; maintain only active interval count and peak.</td></tr>
+          <tr><td>Non-interval point coverage</td><td>Sort intervals, place the chosen point at rightmost end; it dominates overlapping intervals.</td></tr>
+        </table>
+      </div>
+      <details class="fold solution"><summary>Proof sketch — minimum arrows</summary><div class="fold-body">
+        <p>Sort by end. Put an arrow at the first interval's end. Any arrow covering the first interval must come within it, but the rightmost end is at least as useful: replacing a point to the left with this end preserves coverage of the first interval and cannot lose coverage of already known intervals. Then remove all intervals ending at or before the arrow.</p>
+      </div></details>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="timelines">
+  <h2>7. Tiny timeline</h2>
+  <p class="tldr">Visualize the invariant: keep the earliest finish or the furthest end selected on the line.</p>
+  <details class="card" open>
+    <summary>Earliest-finish sweep <span class="badge pattern">Offline diagram</span></summary>
+    <div class="inner">
+      <div class="timeline" aria-label="Timeline showing interval sorting and earliest finish selection">
+        <div class="ruler">
+          <span class="tick" style="left:0"><span>0</span></span>
+          <span class="tick" style="left:25%"><span>2</span></span>
+          <span class="tick" style="left:50%"><span>4</span></span>
+          <span class="tick" style="left:75%"><span>6</span></span>
+          <span class="tick" style="left:100%"><span>8</span></span>
+        </div>
+        <div class="interval-line"><i class="a">A [0,3)</i></div>
+        <div class="interval-line"><i class="b">B [2,5)</i></div>
+        <div class="interval-line"><i class="c">C [5,7)</i></div>
+        <div class="interval-line"><i class="chosen">Choose end 3</i></div>
+      </div>
+      <p><strong>Invariant:</strong> after accepting A, no choice can leave more room than finish at 3. B overlaps A and is skipped; C starts at 5, then becomes eligible under [start,end) logic.</p>
+      <p class="formula">Sort by <code>end</code> → accept if <code>start &gt;= currentEnd</code> → update <code>currentEnd = end</code>.</p>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="interview">
+  <h2>8. Interview checklist</h2>
+  <p class="tldr">A concise final response should expose the tradeoff and make hidden cases explicit.</p>
+  <details class="card" open>
+    <summary>Answer under pressure <span class="badge must">Final script</span></summary>
+    <div class="inner">
+      <ol>
+        <li><strong>Restate objective:</strong> maximum count, minimum count, maximum weight, or peak concurrency.</li>
+        <li><strong>State convention:</strong> half-open vs closed, and whether invalid/empty intervals exist.</li>
+        <li><strong>Choose ordering:</strong> sort by earliest finish, earliest start, latest end, or both for sweep.</li>
+        <li><strong>Define invariant:</strong> accepted intervals are disjoint and greedy endpoint is no worse.</li>
+        <li><strong>Give proof:</strong> exchange or stays-ahead in two sentences.</li>
+        <li><strong>Implement and tie-break:</strong> mention equal starts/ends and the exact comparison.</li>
+        <li><strong>Analyze:</strong> sorting dominates; otherwise heap/sweep cost and auxiliary memory.</li>
+        <li><strong>Offer alternative:</strong> if weights or capacity enter, switch to DP and identify the state.</li>
+      </ol>
+      <div class="callout"><strong>One-minute close:</strong> “Sort by finish time, commit to each earliest finish, and prove by exchange that replacing an optimal first interval cannot reduce feasibility or the count. This is O(n log n) time and O(n) output/sorting space.”</div>
+    </div>
+  </details>
+</section>
+
+<footer>Offline revision page — Greedy algorithms and interval interview patterns.</footer>
+</main>
+</body>
+</html>

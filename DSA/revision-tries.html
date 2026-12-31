@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trie / Prefix Tree — Interview Revision</title>
+<style>
+:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;--soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;--code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.shell{max-width:1120px;margin:0 auto;padding:24px 20px 80px}
+header{padding:18px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
+h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.subtitle{margin:0;color:var(--muted);max-width:900px;font-size:15px}
+.howto{background:var(--soft-blue);border:1px solid #cddcff;border-radius:8px;padding:10px 14px;margin:14px 0 0;font-size:13.5px;color:#1e3a8a}
+nav.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+nav.chips a{font-size:12.5px;font-weight:650;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted)}
+nav.chips a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+section.topic{margin:26px 0;scroll-margin-top:70px}
+section.topic>h2{font-size:21px;margin:0 0 4px}
+section.topic>p.tldr{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.card>summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:13px 16px;cursor:pointer;font-weight:750;font-size:15.5px;list-style:none}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary::before{content:"▸";color:var(--muted);font-size:13px;transition:transform .15s;margin-right:2px}
+.card[open]>summary::before{transform:rotate(90deg)}
+.card>summary:hover{background:#fafcff}
+.inner{padding:2px 16px 16px;border-top:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line);color:var(--muted);background:#fff}
+.badge.must{color:var(--red);background:var(--soft-red);border-color:#ffd1c9}
+.badge.pattern{color:var(--violet);background:var(--soft-violet);border-color:#e2d4ff}
+.badge.tradeoff{color:var(--orange);background:var(--soft-orange);border-color:#ffdca8}
+.point{margin:10px 0 6px;font-size:14.5px}
+.answer{background:var(--soft-green);border-left:4px solid var(--green);padding:8px 12px;border-radius:0 7px 7px 0;margin:10px 0}
+.note{background:var(--soft-blue);border-left:4px solid var(--blue);padding:8px 12px;border-radius:0 7px 7px 0;margin:10px 0;font-size:13.5px}
+.warn{background:var(--soft-orange);border-left:4px solid var(--orange);padding:8px 12px;border-radius:0 7px 7px 0;margin:10px 0;font-size:13.5px}
+.complexity{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.complexity span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eef2f8;color:#33415c;border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px}
+.box h3{font-size:14px;margin:0 0 5px}
+.box p{margin:5px 0;font-size:13.5px}
+details.fold{border:1px solid var(--line);border-radius:7px;margin:9px 0;background:#fff}
+details.fold>summary{padding:9px 13px;cursor:pointer;font-weight:700;font-size:13.5px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"+";color:var(--muted);margin-right:8px}
+details.fold[open]>summary::before{content:"–"}
+.fold-body{padding:2px 14px 12px;font-size:14px}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.55;margin:10px 0}
+code{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+p code,li code,td code{background:#eef2f8;color:#0f2f66;padding:1px 6px;border-radius:5px;font-size:12.8px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5fb;font-size:12px;text-transform:uppercase;color:#41516a}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.diagram{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px;margin:10px 0;overflow-x:auto}
+.diagram svg{display:block;max-width:760px;width:100%;min-width:520px;height:auto}
+.diagram .node circle{fill:#fff;stroke:#9fb0c8;stroke-width:2}
+.diagram .node.end circle{fill:#d3f2e2;stroke:#12805c;stroke-width:3}
+.diagram .node text{font-size:15px;font-weight:700;fill:#172033;text-anchor:middle;dominant-baseline:central}
+.diagram .edge{stroke:#9fb0c8;stroke-width:2}
+.diagram .label{font-size:12px;fill:#617086;text-anchor:middle}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.shell{padding:16px 12px 60px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+  <p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="interview-questions.html">Interview Questions</a></p>
+  <h1>Trie / Prefix Tree</h1>
+  <p class="subtitle">Prefix lookup, wildcard search, autocomplete, and the implementation tradeoffs interviewers probe.</p>
+  <div class="howto"><strong>Interview frame:</strong> define the operations, estimate key length and alphabet, then choose node representation. A trie wins when prefix structure matters—not merely as a faster exact lookup.</div>
+</header>
+
+<nav class="chips">
+  <a href="#model">Model</a><a href="#operations">Operations</a><a href="#applications">Applications</a><a href="#representation">Representation</a><a href="#tradeoffs">Tradeoffs</a><a href="#pitfalls">Pitfalls</a>
+</nav>
+
+<section class="topic" id="model">
+  <h2>1. Model the trie</h2>
+  <p class="tldr">One character per edge; nodes preserve shared prefixes. A terminal marker means “this prefix is a complete key.”</p>
+  <details class="card" open>
+    <summary>Core invariant <span class="badge must">Must know</span></summary>
+    <div class="inner">
+      <p class="point">Every node represents a prefix. The path root → node spells that prefix. Children represent the next character. <code>IsEnd</code> distinguishes a prefix from a stored word, so “app” can exist even if “apple” is the only word inserted.</p>
+      <div class="diagram" aria-label="Trie containing cat, car, and cap">
+        <svg viewBox="0 0 760 250" role="img">
+          <g class="edge"><path d="M355 42 L220 122"/><path d="M355 42 L355 122"/><path d="M355 42 L490 122"/><path d="M220 122 L155 205"/><path d="M355 122 L355 205"/><path d="M490 122 L555 205"/></g>
+          <text class="label" x="288" y="70">c</text><text class="label" x="355" y="82">a</text><text class="label" x="424" y="70">b</text>
+          <g class="node"><circle cx="355" cy="35" r="22"/><text x="355" y="35">root</text></g>
+          <g class="node"><circle cx="220" cy="122" r="20"/><text x="220" y="122">c</text></g>
+          <g class="node"><circle cx="355" cy="122" r="20"/><text x="355" y="122">a</text></g>
+          <g class="node"><circle cx="490" cy="122" r="20"/><text x="490" y="122">b</text></g>
+          <g class="node end"><circle cx="155" cy="205" r="20"/><text x="155" y="205">t</text></g>
+          <g class="node end"><circle cx="355" cy="205" r="20"/><text x="355" y="205">r</text></g>
+          <g class="node end"><circle cx="555" cy="205" r="20"/><text x="555" y="205">p</text></g>
+          <text class="label" x="155" y="235">cat</text><text class="label" x="355" y="235">car</text><text class="label" x="555" y="235">cap</text>
+        </svg>
+      </div>
+      <div class="answer"><strong>For “cat”:</strong> root → c → a → t; mark t as terminal. A green node is a complete stored key. It can also have children.</div>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="operations">
+  <h2>2. Insert, search, prefix, and delete</h2>
+  <p class="tldr">All traversal-based operations run in <code>O(L)</code> and do not search every dictionary entry.</p>
+  <details class="card" open>
+    <summary>Node and public operations <span class="badge pattern">C# pattern</span></summary>
+    <div class="inner">
+      <div class="complexity"><span>Insert/search/prefix: O(L)</span><span>Delete: O(L)</span><span>Extra space: O(total characters)</span></div>
+      <pre><code>public sealed class Trie {
+    private sealed class Node {
+        public Dictionary&lt;char, Node&gt; Next = new();
+        public bool IsEnd;
+    }
+
+    private readonly Node root = new();
+
+    public void Insert(string word) {
+        Node node = root;
+        foreach (char c in word) {
+            if (!node.Next.TryGetValue(c, out Node next))
+                node.Next[c] = next = new Node();
+            node = next;
+        }
+        node.IsEnd = true;
+    }
+
+    public bool Search(string word) {
+        Node node = Find(word);
+        return node is not null &amp;&amp; node.IsEnd;
+    }
+
+    public bool StartsWith(string prefix) =&gt; Find(prefix) is not null;
+
+    private Node Find(string key) {
+        Node node = root;
+        foreach (char c in key) {
+            if (!node.Next.TryGetValue(c, out node))
+                return null;
+        }
+        return node;
+    }
+}</code></pre>
+      <p class="point"><strong>Delete:</strong> find the terminal node, clear <code>IsEnd</code>, then remove bottom-up only nodes with no children and no terminal marker. If a sibling remains, stop. This preserves prefixes of other words.</p>
+      <details class="fold"><summary>C# recursive delete</summary><div class="fold-body">
+<pre><code>private bool Delete(Node node, string word, int i) {
+    if (i == word.Length) {
+        if (!node.IsEnd) return false; // key does not exist
+        node.IsEnd = false;
+        return node.Next.Count == 0;
+    }
+
+    char c = word[i];
+    if (!node.Next.TryGetValue(c, out Node child))
+        return false;
+
+    bool removeChild = Delete(child, word, i + 1);
+    if (removeChild)
+        node.Next.Remove(c);
+
+    return !node.IsEnd &amp;&amp; node.Next.Count == 0;
+}</code></pre>
+      </div></details>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="applications">
+  <h2>3. Interview applications</h2>
+  <p class="tldr">Use a trie when work is keyed by prefix, character-by-character state, or shared-word structure.</p>
+  <details class="card">
+    <summary>Autocomplete / prefix enumeration <span class="badge pattern">DFS</span></summary>
+    <div class="inner">
+      <p class="point">After following the prefix in <code>O(L)</code>, run DFS to collect candidate words. Dictionary child iteration is not lexicographic; sort children at each node if ordered output is required. The character buffer must fit the longest traversed key. Add ranking metadata (<code>Frequency</code>, tie-breaking key) or keep only top-k at each node if large response lists are limited.</p>
+      <div class="complexity"><span>Search prefix: O(L)</span><span>DFS: O(V + C); sorted children add Σ d log d</span></div>
+      <pre><code>public void Collect(Node node, char[] chars, int depth,
+                    int limit, List&lt;string&gt; output) {
+    if (output.Count == limit) return;
+    if (node.IsEnd)
+        output.Add(new string(chars, 0, depth));
+
+    var keys = new List&lt;char&gt;(node.Next.Keys);
+    keys.Sort();
+    foreach (char c in keys) {
+        chars[depth] = c;
+        Collect(node.Next[c], chars, depth + 1, limit, output);
+    }
+}</code></pre>
+    </div>
+  </details>
+  <details class="card">
+    <summary>Wildcard search: <code>.</code> matches any character <span class="badge pattern">Backtracking</span></summary>
+    <div class="inner">
+      <p class="point">Branch on a wildcard; on a literal, follow one edge. Cache state <code>(node, index)</code> only if the interviewer asks for a memoized or dynamic variant.</p>
+      <pre><code>public bool Match(Node node, string pattern, int i) {
+    if (i == pattern.Length) return node.IsEnd;
+
+    char c = pattern[i];
+    if (c == '.') {
+        foreach (Node child in node.Next.Values)
+            if (Match(child, pattern, i + 1))
+                return true;
+        return false;
+    }
+
+    return node.Next.TryGetValue(c, out Node next)
+        &amp;&amp; Match(next, pattern, i + 1);
+}</code></pre>
+      <div class="warn"><strong>Complexity warning:</strong> a wildcard pattern can branch heavily. Worst case is exponential in pattern characters, even though a regular insertion/search is O(L). Pruning and memoization depend on repeated states.</div>
+    </div>
+  </details>
+  <details class="card">
+    <summary>More real interview shapes</summary>
+    <div class="inner">
+      <ul>
+        <li><strong>Replace words:</strong> root-to-prefix traversal per token finds the shortest dictionary prefix.</li>
+        <li><strong>Maximum XOR of two numbers:</strong> a binary trie (0/1 nodes) greedily selects the opposite bit.</li>
+        <li><strong>Board word search:</strong> trie prunes dead-prefix DFS while a board DFS explores neighbors.</li>
+        <li><strong>Longest common prefix:</strong> shared root path; stop at first branch or first terminal.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="representation">
+  <h2>4. Alphabet representation choices</h2>
+  <p class="tldr">Fixed arrays are faster but sparse; dictionaries are flexible but carry object and hashing cost.</p>
+  <details class="card" open>
+    <summary>Choose fixed array or dictionary <span class="badge tradeoff">Tradeoff</span></summary>
+    <div class="inner">
+      <table>
+        <tr><th>Representation</th><th>Lookup</th><th>Memory</th><th>Best fit</th></tr>
+        <tr><td><code>Node[]</code>, 26 letters</td><td>O(1), index fast</td><td>O(nodes × 26) references</td><td>Lowercase English, many dense nodes</td></tr>
+        <tr><td><code>Dictionary&lt;char, Node&gt;</code></td><td>Expected O(1)</td><td>O(out-degree) per node</td><td>Unicode, case data, uneven alphabets</td></tr>
+        <tr><td>Sorted <code>(char,Node)</code> edges</td><td>O(log degree)</td><td>Compact</td><td>Low branching; deterministic scans</td></tr>
+      </table>
+      <pre><code>// Fixed lowercase array
+private sealed class ArrayNode {
+    public ArrayNode[] Next = new ArrayNode[26];
+    public bool IsEnd;
+}</code></pre>
+      <div class="note"><strong>Interview decision:</strong> state assumptions explicitly. For lowercase English, the array is a defensible constant factor. For Unicode or mixed alphabets, a dictionary avoids an unrealistic 65536-element node.</div>
+    </div>
+  </details>
+  <details class="card">
+    <summary>Compression and terminal storage</summary>
+    <div class="inner">
+      <ul>
+        <li><strong>Radix/compressed trie:</strong> collapse one-child chains into substrings. Useful when memory dominates, but each edge can span multiple characters.</li>
+        <li><strong>Terminal marker:</strong> store <code>bool</code> or a count. A count also supports duplicate inserts and separate decrement/delete operations.</li>
+        <li><strong>Terminal payload:</strong> store object, ID, frequency, or top-k matches in the terminal node rather than a parallel map.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="tradeoffs">
+  <h2>5. Complexity and alternatives</h2>
+  <p class="tldr">Trie complexity is measured in key length, not number of dictionary entries. For exact lookup only, a hash set is often simpler.</p>
+  <details class="card" open>
+    <summary>Time/space comparison <span class="badge tradeoff">Big Tech discussion</span></summary>
+    <div class="inner">
+      <table>
+        <tr><th>Approach</th><th>Insert / exact lookup</th><th>Prefix lookup</th><th>Extra space</th></tr>
+        <tr><td>Trie</td><td>O(L)</td><td>O(L + matches)</td><td>O(total character nodes; alphabet-dependent)</td></tr>
+        <tr><td>HashSet&lt;string&gt;</td><td>Expected O(L)</td><td>Usually O(n) or requires a secondary structure</td><td>O(n·L) references / string data</td></tr>
+        <tr><td>Sorted array/list</td><td>Build O(n log n), lookup O(L log n)</td><td>O(L log n + matches) via bound search</td><td>O(n) pointers/strings</td></tr>
+      </table>
+      <div class="two">
+        <div class="box"><h3>Choose a trie</h3><p>Many shared prefixes, longest-prefix/shortest-prefix queries, wildcard search, autocomplete, or character-by-character pruning.</p></div>
+        <div class="box"><h3>Choose a hash set</h3><p>The workload is exact membership only, keys are long or unrelated, and prefix/wildcard operations are absent.</p></div>
+      </div>
+      <div class="two" style="margin-top:12px">
+        <div class="box"><h3>Choose sorting</h3><p>The dictionary is static and prefix ranges can be handled with binary search; lower memory may matter.</p></div>
+        <div class="box"><h3>Choose suffix structure</h3><p>The pattern is reversed prefixes, substrings, or suffix queries across multiple strings: consider a suffix trie/array or reversed trie.</p></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="topic" id="pitfalls">
+  <h2>6. Pitfalls and follow-up answers</h2>
+  <p class="tldr">Most wrong solutions confuse “prefix exists” with “word exists,” or ignore normalization and deletion edges.</p>
+  <details class="card" open>
+    <summary>Interview checklist <span class="badge must">Review</span></summary>
+    <div class="inner">
+      <ul>
+        <li><strong>Terminal marker:</strong> <code>Search("app")</code> must fail if only “apple” was inserted.</li>
+        <li><strong>Prefix API:</strong> <code>StartsWith("app")</code> succeeds if “apple” or “app” exists.</li>
+        <li><strong>Delete:</strong> clear the terminal marker first; do not delete a node that is still a prefix of another word.</li>
+        <li><strong>Empty key:</strong> decide whether <code>""</code> is valid. The root terminal marker represents it.</li>
+        <li><strong>Normalization:</strong> align case, Unicode normalization, accents, and locale rules before inserting or comparing.</li>
+        <li><strong>Character unit:</strong> C# <code>char</code> is UTF-16 code unit; surrogate pairs need care if full Unicode semantics are required.</li>
+        <li><strong>Null input:</strong> reject or treat consistently; do not insert <code>null</code> into a character traversal.</li>
+        <li><strong>Streaming results:</strong> autocomplete should be bounded by limits and rank data, not an unbounded DFS of every match.</li>
+        <li><strong>Memory:</strong> fixed 26-array nodes can be very expensive for sparse tries; report sparse-node memory, not only the theoretical O(total chars).</li>
+      </ul>
+      <div class="warn"><strong>Common complexity trap:</strong> do not say “search is O(1)” for a string trie just because each child lookup is a hash lookup. Length L is the number of transitions and therefore part of the operation.</div>
+    </div>
+  </details>
+</section>
+
+<footer>Offline revision page · Trie / prefix-tree patterns · C# examples</footer>
+</main>
+</body>
+</html>

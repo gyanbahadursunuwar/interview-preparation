@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacks &amp; Queues — Interview Revision</title>
+<style>
+:root{
+  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
+  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--violet:#6d28d9;
+  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
+  --code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.shell{max-width:1050px;margin:0 auto;padding:24px 20px 72px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
+header{padding:10px 0 16px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 7px;font-size:clamp(27px,4vw,38px);line-height:1.1}
+.subtitle{max-width:850px;margin:0;color:var(--muted);font-size:15px}
+.lead,.callout{padding:10px 14px;border:1px solid #cddcff;border-left:4px solid var(--blue);border-radius:7px;background:var(--soft-blue);margin:14px 0;font-size:14px}
+.callout.warn{border-color:#ffdca8;border-left-color:var(--orange);background:var(--soft-orange)}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 22px}
+nav a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:12.5px;font-weight:650}
+section{margin:27px 0;scroll-margin-top:16px}
+h2{font-size:21px;margin:0 0 5px}
+h3{font-size:16px;margin:16px 0 5px}
+p{margin:7px 0}
+.tldr{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:14px 17px;margin:11px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid>.card{margin:0}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--soft-violet);color:#4c1d95;font-size:11.5px;font-weight:750;vertical-align:2px}
+.diagram{overflow-x:auto;margin:10px 0;padding:12px 14px;border:1px dashed #cbd6e6;border-radius:7px;background:#fbfcfe;color:#33415c;font:13px/1.7 Consolas,"Cascadia Code",Menlo,monospace;white-space:pre}
+.diagram-label{font:700 11px "Segoe UI",Roboto,Arial,sans-serif;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.callout strong,.lead strong{color:#183b87}
+.callout.warn strong{color:#884300}
+ul{margin:7px 0;padding-left:21px}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;background:#fff;margin:10px 0;font-size:13.5px}
+th,td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f5fb;color:#41516a;font-size:12px;text-transform:uppercase}
+code{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+p code,li code,td code{padding:1px 5px;border-radius:4px;background:#eef2f8;color:#0f2f66;font-size:.94em}
+pre{margin:10px 0;padding:13px 15px;border-radius:8px;background:var(--code);color:#e2e8f0;overflow:auto;font:12.8px/1.55 Consolas,"Cascadia Code",Menlo,monospace}
+.complexity{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.complexity span{padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:#eef2f8;color:#33415c;font-size:12px;font-weight:700}
+.cue{padding:9px 12px;margin:10px 0;border-left:4px solid var(--green);border-radius:0 7px 7px 0;background:var(--soft-green);font-size:13.5px}
+footer{margin-top:36px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:680px){.shell{padding:16px 12px 56px}.grid{grid-template-columns:1fr}pre{font-size:12px}}
+@media print{body{background:#fff}.shell{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+<p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="program.html">DSA practice</a></p>
+<header>
+  <h1>Stacks &amp; Queues: Interview Revision</h1>
+  <p class="subtitle">A pattern-first guide to choosing the right end of the data structure, maintaining useful order, and stating the tradeoff clearly in a Big Tech DSA interview.</p>
+  <div class="lead"><strong>Fast cue:</strong> Need the most recent unfinished item? Use a stack. Need fair first-in-first-out work or shortest unweighted distance? Use a queue. Need nearest greater/smaller or a window extreme? Keep a monotonic stack or deque of candidates.</div>
+  <p class="tldr">Snippets use standard .NET collections; assume <code>using System;</code>, <code>using System.Collections.Generic;</code>, and <code>using System.Linq;</code> where needed.</p>
+</header>
+
+<nav aria-label="Page sections">
+  <a href="#choose">Choose</a><a href="#monotonic">Monotonic structures</a><a href="#next">Next greater / smaller</a>
+  <a href="#histogram">Histogram</a><a href="#window">Window extrema</a><a href="#bfs">BFS</a><a href="#two-stacks">Queue via stacks</a><a href="#pitfalls">Pitfalls</a>
+</nav>
+
+<section id="choose">
+  <h2>1. Stack or queue?</h2>
+  <p class="tldr">Both support constant-time operations at a chosen end; select based on the order the problem requires.</p>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">LIFO</span> <strong>Stack: last in, first out</strong>
+      <div class="diagram" role="img" aria-label="Stack: push and pop at the top">push / pop
+    ↓
+  ┌─────┐
+  │  C  │  top (newest)
+  ├─────┤
+  │  B  │
+  ├─────┤
+  │  A  │  bottom (oldest)
+  └─────┘</div>
+      <p>Use when the newest unresolved item should be handled first: nested delimiters, undo/backtracking, DFS, expression parsing, or a monotonic candidate scan.</p>
+      <p><strong>C#:</strong> <code>Stack&lt;T&gt;</code> with <code>Push</code>, <code>Peek</code>, <code>Pop</code>.</p>
+    </article>
+    <article class="card">
+      <span class="tag">FIFO</span> <strong>Queue: first in, first out</strong>
+      <div class="diagram" role="img" aria-label="Queue: remove at front and add at back">dequeue                                      enqueue
+   &lt;--                                           &lt;--
+front  [ A ]  [ B ]  [ C ]  [ D ]  back
+        oldest                    newest</div>
+      <p>Use when arrival order matters: BFS by distance/level, task processing, buffering, and simulations.</p>
+      <p><strong>C#:</strong> <code>Queue&lt;T&gt;</code> with <code>Enqueue</code>, <code>Peek</code>, <code>Dequeue</code>.</p>
+    </article>
+  </div>
+  <div class="complexity"><span>Push / enqueue: amortized O(1)</span><span>Pop / dequeue: O(1)</span><span>Storage: O(n)</span></div>
+  <div class="cue"><strong>Say this in an interview:</strong> “The operation order is ___, so I need LIFO/FIFO. I’ll use each item once, giving O(n) time and up to O(n) auxiliary space.”</div>
+</section>
+
+<section id="monotonic">
+  <h2>2. Monotonic stack vs monotonic deque</h2>
+  <p class="tldr">Monotonic means values stay sorted from bottom/front to top/back. Remove candidates that can no longer be an answer.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Monotonic stack <span class="tag">one-directional scan</span></h3>
+      <p>Keep indices of unresolved elements. For each new value, pop every top candidate it answers or makes useless; then push the new index.</p>
+      <div class="diagram" role="img" aria-label="An increasing stack keeps candidates in increasing value order">Increasing stack (bottom → top)
+values:       2,  5,  7
+                ↑ current 3 arrives
+remove:       7,  5  (both are > 3)
+remaining:    2; then push 3
+new stack:    2,  3</div>
+      <p>After the scan, any indices left unresolved have no qualifying value to their right. A decreasing stack is the mirror pattern.</p>
+    </article>
+    <article class="card">
+      <h3>Monotonic deque <span class="tag">sliding range</span></h3>
+      <p>Keep candidate indices in a deque. Remove expired indices at the front; remove dominated values at the back. The front is the current minimum or maximum.</p>
+      <div class="diagram" role="img" aria-label="A decreasing deque keeps the largest live window candidate at its front">Decreasing deque for window maximum
+front [ 9 ] [ 6 ] [ 4 ] back
+       best   backup  backup
+incoming 7: remove 4 and 6; append 7
+front [ 9 ] [ 7 ] back</div>
+      <p>Use a deque rather than a plain queue because it may discard candidates from either end.</p>
+    </article>
+  </div>
+  <div class="callout"><strong>Why O(n)?</strong> Each index is added once and removed at most once. There can be nested <code>while</code> loops, but their total work across the scan is linear: O(n) time, O(n) worst-case space.</div>
+</section>
+
+<section id="next">
+  <h2>3. Next greater / next smaller</h2>
+  <p class="tldr">Scan left to right and let the current value resolve earlier indices that were waiting for a qualifying value.</p>
+  <div class="card">
+    <div class="diagram" role="img" aria-label="For values 2, 1, 4, the 4 resolves the waiting 2 and 1">values:       2      1      4
+stack before: [2]   [2,1]   [ ]
+current 4 resolves 1 → 4, then 2 → 4
+answer:        4      4      -1</div>
+    <p>To find <strong>next strictly greater</strong>, maintain decreasing values in the stack. To find <strong>next strictly smaller</strong>, maintain increasing values. Store indices so answers can be written to the correct position and distances can be computed.</p>
+    <pre><code>// Next strictly greater value to the right; -1 if absent.
+int[] NextGreater(int[] nums) {
+    int n = nums.Length;
+    int[] answer = Enumerable.Repeat(-1, n).ToArray();
+    var waiting = new Stack&lt;int&gt;(); // indices; values decrease bottom → top
+
+    for (int i = 0; i &lt; n; i++) {
+        while (waiting.Count &gt; 0 &amp;&amp; nums[waiting.Peek()] &lt; nums[i])
+            answer[waiting.Pop()] = nums[i];
+        waiting.Push(i);
+    }
+    return answer;
+}</code></pre>
+    <div class="complexity"><span>Time: O(n)</span><span>Extra space: O(n)</span></div>
+    <div class="callout warn"><strong>Strict vs non-strict:</strong> The code uses <code>&lt;</code>, so equal values do not count as greater. Change it to <code>&lt;=</code> for next greater-or-equal. For next strictly smaller, pop while the waiting value is <code>&gt; current</code>; use <code>&gt;=</code> for smaller-or-equal.</div>
+    <p><strong>Decision cue:</strong> A question asks for the nearest qualifying element on one side, and brute force checks every later/earlier position? Try a monotonic stack.</p>
+  </div>
+</section>
+
+<section id="histogram">
+  <h2>4. Histogram: largest rectangle</h2>
+  <p class="tldr">For nonnegative bar heights, find how far each bar can extend before a shorter bar blocks it on either side.</p>
+  <div class="card">
+    <div class="diagram" role="img" aria-label="Histogram bars with the middle height limiting rectangle width">heights:       2   1   5   6   2   3
+                      ┌───┐
+                  ┌───┐│   │
+                  │   ││   │        height 5 extends across
+                  │   ││   │        bars 5 and 6 (width 2)
+              ┌───┐│   ││   │┌───┐
+          ┌───┐│   ││   ││   ││   │
+          └───┴───┴───┴───┴───┴───┘
+                         area = 5 × 2 = 10</div>
+    <p>Maintain increasing-height bar indices. When a shorter bar arrives, popped bar <code>h</code> is the limiting height; the new top after popping is its left boundary, and the current index is its right boundary.</p>
+    <pre><code>long LargestRectangle(int[] heights) {
+    var increasing = new Stack&lt;int&gt;();
+    long best = 0;
+
+    // The final zero flushes bars that reach the end.
+    for (int i = 0; i &lt;= heights.Length; i++) {
+        int current = i == heights.Length ? 0 : heights[i];
+        while (increasing.Count &gt; 0 &amp;&amp; heights[increasing.Peek()] &gt; current) {
+            int height = heights[increasing.Pop()];
+            int leftBoundary = increasing.Count == 0 ? -1 : increasing.Peek();
+            long width = i - leftBoundary - 1;
+            best = Math.Max(best, (long)height * width);
+        }
+        if (i &lt; heights.Length) increasing.Push(i);
+    }
+    return best;
+}</code></pre>
+    <div class="complexity"><span>Time: O(n)</span><span>Extra space: O(n)</span></div>
+    <p><strong>Boundary check:</strong> width is <code>right - left - 1</code>; both boundary bars are shorter and excluded. Use <code>long</code> for area if heights and widths can make the product exceed <code>int</code>.</p>
+  </div>
+</section>
+
+<section id="window">
+  <h2>5. Sliding-window maximum / minimum</h2>
+  <p class="tldr">Keep only indices that are inside the window and could still become its extreme.</p>
+  <div class="card">
+    <p>For a maximum, keep values decreasing front to back. A new value removes smaller (or equal) values at the back: the new index is newer and at least as large, so the old candidates can never win again. For a minimum, reverse the comparisons.</p>
+    <pre><code>// Maximum for every contiguous window of size k.
+int[] WindowMax(int[] nums, int k) {
+    if (k &lt;= 0 || k &gt; nums.Length)
+        throw new ArgumentOutOfRangeException(nameof(k));
+
+    var candidates = new LinkedList&lt;int&gt;(); // indices, decreasing values
+    var result = new List&lt;int&gt;();
+    for (int i = 0; i &lt; nums.Length; i++) {
+        while (candidates.Count &gt; 0 &amp;&amp; candidates.First!.Value &lt;= i - k)
+            candidates.RemoveFirst(); // expired from the window
+        while (candidates.Count &gt; 0 &amp;&amp; nums[candidates.Last!.Value] &lt;= nums[i])
+            candidates.RemoveLast(); // dominated by this newer value
+        candidates.AddLast(i);
+
+        if (i &gt;= k - 1)
+            result.Add(nums[candidates.First!.Value]);
+    }
+    return result.ToArray();
+}</code></pre>
+    <div class="complexity"><span>Time: O(n)</span><span>Extra space: O(k)</span></div>
+    <div class="callout warn"><strong>Equal values:</strong> <code>&lt;=</code> discards the older equal maximum, keeping the newer index longer. Use <code>&lt;</code> to retain equals. Both return the same maximum value; retaining equals may change which index is selected.</div>
+    <p><strong>Pitfall:</strong> Store indices, not just values, so the front can be expired when it leaves the window. Remove stale front entries before reading the answer.</p>
+  </div>
+</section>
+
+<section id="bfs">
+  <h2>6. BFS: the queue is the shortest-path guarantee</h2>
+  <p class="tldr">In an unweighted graph, a FIFO queue visits nodes in nondecreasing number of edges from the start. The first discovery is a shortest path.</p>
+  <div class="card">
+    <div class="diagram" role="img" aria-label="BFS expands graph nodes in distance layers">start (distance 0)
+          |
+      distance 1
+       /     \
+   distance 2  distance 2
+
+Queue order: [all distance 1] → [all distance 2] → ...</div>
+    <pre><code>int[] Distances(List&lt;int&gt;[] graph, int source) {
+    int[] distance = Enumerable.Repeat(-1, graph.Length).ToArray();
+    var queue = new Queue&lt;int&gt;();
+    distance[source] = 0;
+    queue.Enqueue(source); // mark when enqueued, not when dequeued
+
+    while (queue.Count &gt; 0) {
+        int node = queue.Dequeue();
+        foreach (int neighbor in graph[node]) {
+            if (distance[neighbor] != -1) continue;
+            distance[neighbor] = distance[node] + 1;
+            queue.Enqueue(neighbor);
+        }
+    }
+    return distance;
+}</code></pre>
+    <div class="complexity"><span>Time: O(V + E)</span><span>Space: O(V)</span></div>
+    <p>For a grid, enqueue valid neighboring cells; mark visited at enqueue time to prevent duplicates. For level-by-level output, capture <code>queue.Count</code> before processing that level.</p>
+    <div class="callout warn"><strong>Tradeoff:</strong> BFS gives shortest paths when every edge has equal cost. With nonnegative but different edge weights, use Dijkstra; FIFO order alone no longer guarantees the shortest route.</div>
+  </div>
+</section>
+
+<section id="two-stacks">
+  <h2>7. Queue implemented with two stacks</h2>
+  <p class="tldr">Useful when asked to build FIFO behavior from LIFO primitives; explain amortized rather than claiming every operation is worst-case constant.</p>
+  <div class="card">
+    <pre><code>class QueueFromStacks&lt;T&gt; {
+    private readonly Stack&lt;T&gt; incoming = new();
+    private readonly Stack&lt;T&gt; outgoing = new();
+
+    public void Enqueue(T item) =&gt; incoming.Push(item);
+
+    public T Dequeue() {
+        if (outgoing.Count == 0)
+            while (incoming.Count &gt; 0)
+                outgoing.Push(incoming.Pop());
+        if (outgoing.Count == 0)
+            throw new InvalidOperationException("Queue is empty.");
+        return outgoing.Pop();
+    }
+}</code></pre>
+    <div class="diagram" role="img" aria-label="Transfer reverses arrival order so the oldest item is on top">enqueue A, B, C: incoming [A, B, C] (C on top)
+transfer once:  outgoing [C, B, A] (A on top)
+dequeue: A, then B, then C</div>
+    <div class="complexity"><span>Enqueue: O(1)</span><span>Dequeue: O(1) amortized; O(n) for a transfer</span><span>Each item transfers at most once</span></div>
+  </div>
+</section>
+
+<section id="pitfalls">
+  <h2>8. Interview pitfalls &amp; quick decision cues</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Signal or pitfall</th><th>What to say / do</th></tr></thead>
+      <tbody>
+        <tr><td>“Nearest greater/smaller to the left/right”</td><td>Monotonic stack; state scan direction and strict comparison.</td></tr>
+        <tr><td>“Maximum/minimum of every size-k range”</td><td>Monotonic deque with indices; expire from the front and remove dominated values from the back.</td></tr>
+        <tr><td>“Fewest moves” with equal-cost edges</td><td>BFS with a queue; mark visited when enqueuing.</td></tr>
+        <tr><td>Nested or most-recent unfinished work</td><td>Stack; each opening/unresolved item is matched or removed at most once.</td></tr>
+        <tr><td>Duplicates / equal values</td><td>Choose <code>&lt;</code> vs <code>&lt;=</code> (or <code>&gt;</code> vs <code>&gt;=</code>) based on strictness and whether you prefer older or newer equal indices.</td></tr>
+        <tr><td>Window indices still outside the range</td><td>Remove stale front indices before using the deque front.</td></tr>
+        <tr><td>Nested pop loops seem quadratic</td><td>Use aggregate accounting: every index is pushed once and popped at most once → O(n) total.</td></tr>
+        <tr><td>Area / accumulated result may be large</td><td>Widen before multiplication, e.g. <code>(long)height * width</code>.</td></tr>
+      </tbody>
+    </table>
+    <div class="cue"><strong>Answer template:</strong> “I’ll keep [what] in [stack/queue/deque]. The invariant is [order/expiry rule]. Each item enters once and leaves at most once, so time is O(n); space is O(n) / O(k). Equal values use [strict/non-strict] comparison because [reason].”</div>
+  </div>
+</section>
+
+<footer>Offline revision notes · No external assets, dependencies, or scripts.</footer>
+</main>
+</body>
+</html>

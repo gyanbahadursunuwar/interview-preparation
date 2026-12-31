@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Dynamic Programming — Interview Revision</title>
+<style>
+:root{
+  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
+  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--violet:#6d28d9;
+  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
+  --code-bg:#0f172a;--code-ink:#e2e8f0;--shadow:0 10px 30px rgba(18,31,54,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.shell{max-width:1000px;margin:0 auto;padding:24px 20px 72px}
+.crumbs{margin:0 0 10px;color:var(--muted);font-size:13px}
+header{padding:14px 0 18px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 7px;font-size:clamp(27px,4vw,38px);line-height:1.12}
+.subtitle{max-width:800px;margin:0;color:var(--muted);font-size:15px}
+.callout{margin:14px 0;padding:10px 14px;border:1px solid #cddcff;border-left:4px solid var(--blue);border-radius:7px;background:var(--soft-blue);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 22px}
+nav a{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:12.5px;font-weight:650}
+nav a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+section{margin:26px 0;scroll-margin-top:16px}
+h2{margin:0 0 5px;font-size:21px}
+h3{margin:14px 0 5px;font-size:16px}
+p{margin:7px 0}
+.lead{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{margin:10px 0;padding:13px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+.tag{display:inline-block;padding:2px 8px;border:1px solid #e2d4ff;border-radius:999px;background:var(--soft-violet);color:#4c1d95;font-size:11.5px;font-weight:700}
+.good{border-left:4px solid var(--green);background:var(--soft-green)}
+.warn{border-left:4px solid var(--orange);background:var(--soft-orange)}
+ol,ul{margin:7px 0;padding-left:22px}
+li{margin:4px 0}
+code{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+p code,li code,td code{padding:1px 5px;border-radius:4px;background:#eef2f8;color:#0f2f66;font-size:.92em}
+pre{overflow:auto;margin:9px 0;padding:12px 14px;border-radius:7px;background:var(--code-bg);color:var(--code-ink);font-size:12.8px;line-height:1.55}
+.diagram{margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fcfdff;text-align:center}
+.diagram svg{display:block;width:min(100%,650px);height:auto;margin:auto}
+.diagram figcaption{margin-top:4px;color:var(--muted);font-size:12.5px}
+.node{fill:#fff;stroke:#2563eb;stroke-width:2}
+.node-text{fill:#172033;font:700 14px "Segoe UI",Arial,sans-serif;text-anchor:middle}
+.edge{stroke:#617086;stroke-width:2;fill:none}
+.edge-text{fill:#4b5b73;font:12px "Segoe UI",Arial,sans-serif}
+table{width:100%;border-collapse:collapse;margin:10px 0;background:#fff;font-size:13.5px}
+th,td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef3fb;color:#41516a;font-size:12px;text-transform:uppercase}
+.table-wrap{overflow-x:auto}
+.formula{display:block;margin:8px 0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:Consolas,"Cascadia Code",Menlo,monospace;font-size:13px}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:640px){.shell{padding:16px 12px 54px}.grid{grid-template-columns:1fr}.card{padding:11px 12px}}
+@media print{body{background:#fff}.shell{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}nav{display:none}a{color:inherit}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a></p>
+<header>
+  <h1>Dynamic Programming</h1>
+  <p class="subtitle">An interview revision sheet for turning repeated choices into a precise state, a recurrence, and a provably efficient evaluation order.</p>
+  <div class="callout"><strong>Interview framing:</strong> State the brute-force choices first, identify repeated subproblems, define exactly what one DP entry means, then explain transitions, order, complexity, and any space tradeoff.</div>
+</header>
+
+<nav aria-label="Page sections">
+  <a href="#recognize">Recognize</a><a href="#recipe">Build a recurrence</a><a href="#approaches">Memo vs tabulation</a>
+  <a href="#families">State families</a><a href="#reconstruct">Reconstruct</a><a href="#space">Space</a><a href="#pitfalls">Pitfalls</a>
+</nav>
+
+<section id="recognize">
+  <h2>1. Is this a DP problem?</h2>
+  <p class="lead">DP is most useful when a problem has both of these properties:</p>
+  <div class="grid">
+    <article class="card"><span class="tag">Overlapping subproblems</span>
+      <p>Different choices lead back to the same smaller question. A recursion tree repeats work, such as asking for <code>F(5)</code> through several paths.</p>
+    </article>
+    <article class="card"><span class="tag">Optimal substructure</span>
+      <p>An optimal answer can be assembled from optimal answers to smaller states. For example, a best path to a cell must end with a best path to one of its predecessor cells.</p>
+    </article>
+  </div>
+  <div class="card warn"><strong>Not a keyword match:</strong> “Minimum,” “maximum,” or “number of ways” is not enough by itself. If subproblems do not repeat, or the state cannot capture everything future choices need, DP may not fit.</div>
+</section>
+
+<section id="recipe">
+  <h2>2. Build the recurrence: five interview steps</h2>
+  <ol>
+    <li><strong>Define the state.</strong> Say in one sentence what <code>dp[...]</code> represents. Include every detail that changes future choices (position, remaining capacity, previous choice, etc.).</li>
+    <li><strong>Choose the final decision.</strong> What are the possible last moves or choices? Each should lead to a smaller state.</li>
+    <li><strong>Write the transition.</strong> Combine predecessor states with <code>min</code>, <code>max</code>, sum, or a feasibility test. Account for the cost/value of the choice.</li>
+    <li><strong>Set base cases.</strong> Handle the smallest valid states and impossible states explicitly. Match the identity to the operation: zero for sums, a suitable infinity for minima, and negative infinity for impossible maxima.</li>
+    <li><strong>Pick an order and answer.</strong> Evaluate a state only after all states it depends on. Identify which entry (or combination of entries) is the requested result.</li>
+  </ol>
+  <figure class="diagram">
+    <svg viewBox="0 0 620 145" role="img" aria-labelledby="diagram-title diagram-desc">
+      <title id="diagram-title">A one-dimensional DP transition</title>
+      <desc id="diagram-desc">The state at i depends on completed states at i minus one and i minus two.</desc>
+      <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#617086"></path></marker></defs>
+      <path class="edge" marker-end="url(#arrow)" d="M155 57 C235 32 300 32 380 57"></path>
+      <path class="edge" marker-end="url(#arrow)" d="M155 105 C235 130 300 130 380 105"></path>
+      <rect class="node" x="35" y="35" width="120" height="44" rx="8"></rect>
+      <rect class="node" x="35" y="83" width="120" height="44" rx="8"></rect>
+      <rect class="node" x="380" y="59" width="120" height="44" rx="8"></rect>
+      <text class="node-text" x="95" y="62">dp[i − 1]</text>
+      <text class="node-text" x="95" y="110">dp[i − 2]</text>
+      <text class="node-text" x="440" y="86">dp[i]</text>
+      <text class="edge-text" x="263" y="34">option A</text>
+      <text class="edge-text" x="263" y="126">option B</text>
+      <text class="edge-text" x="530" y="83">combine choices</text>
+    </svg>
+    <figcaption>Example shape: <code>dp[i] = best(dp[i − 1] + costA, dp[i − 2] + costB)</code>. The exact recurrence depends on the problem.</figcaption>
+  </figure>
+</section>
+
+<section id="approaches">
+  <h2>3. Memoization vs tabulation</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Approach</th><th>How it runs</th><th>Tradeoff</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Memoization</strong> (top-down)</td><td>Write the natural recurrence recursively; cache each state the first time it is solved.</td><td>Often easiest to derive; visits only reachable states. Uses call-stack space and can overflow on deep recursion.</td></tr>
+        <tr><td><strong>Tabulation</strong> (bottom-up)</td><td>Initialize base cases; fill a table in dependency order, usually with loops.</td><td>Predictable stack use and often easier to optimize space; may fill states the answer never reaches.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>Memoized Fibonacci</h3>
+      <pre><code>// Precondition: n is nonnegative and memo has at least n + 1 entries.
+int Fib(int n, int[] memo) {
+    if (n &lt;= 1) return n;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = Fib(n - 1, memo)
+                   + Fib(n - 2, memo);
+}
+
+// Caller: Array.Fill(memo, -1); Fib(n, memo)</code></pre>
+    </article>
+    <article class="card">
+      <h3>Tabulated Fibonacci</h3>
+      <pre><code>int Fib(int n) {
+    int[] dp = new int[n + 1];
+    if (n &gt;= 1) dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++)
+        dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}</code></pre>
+    </article>
+  </div>
+  <p class="lead">Both are <strong>O(n) time</strong>; these versions use <strong>O(n) space</strong>. Assume <code>n ≥ 0</code>; in production code, consider integer overflow if the input can be large.</p>
+</section>
+
+<section id="families">
+  <h2>4. Common state families</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Family / examples</th><th>Typical state</th><th>Transition idea</th><th>Interview tradeoff</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1D sequence</strong><br>Climbing stairs, house robber</td><td><code>dp[i]</code>: best/count through index <code>i</code>, or starting at <code>i</code>.</td><td>Skip, take, or extend from a small set of earlier indices.</td><td>Clarify whether <code>i</code> means a prefix or an element; those often shift base cases by one.</td></tr>
+        <tr><td><strong>2D / two sequences</strong><br>LCS, edit distance</td><td><code>dp[i,j]</code>: answer for prefixes of lengths <code>i</code> and <code>j</code>.</td><td>Match characters or choose among insert/delete/replace transitions.</td><td>Usually <code>O(nm)</code> time; sometimes reduce space to one or two rows.</td></tr>
+        <tr><td><strong>Grid</strong><br>Unique paths, minimum path cost</td><td><code>dp[r,c]</code>: ways or best cost to reach cell <code>(r,c)</code>.</td><td>Combine legal predecessor cells; walls remove transitions.</td><td>State what direction “to” means; reverse the recurrence for problems asking “from.”</td></tr>
+        <tr><td><strong>Knapsack / subset</strong><br>0/1 knapsack, subset sum</td><td><code>dp[i,c]</code>: best value using first <code>i</code> items with capacity <code>c</code>.</td><td>Skip item <code>i</code> or take it if it fits.</td><td><code>O(nC)</code> is pseudo-polynomial: depends on numeric capacity <code>C</code>, not its bit length.</td></tr>
+        <tr><td><strong>LIS</strong><br>Longest increasing subsequence</td><td>Classic: <code>dp[i]</code> is LIS ending at <code>i</code>.</td><td>Extend from earlier <code>j</code> where <code>a[j] &lt; a[i]</code>.</td><td>Classic DP is <code>O(n²)</code>; a tails array with binary search gets length in <code>O(n log n)</code>, but does not directly store the subsequence.</td></tr>
+        <tr><td><strong>Tree DP</strong><br>Independent set, rob houses</td><td>Return a small summary per node, e.g. best if node is taken vs skipped.</td><td>Combine child summaries; forbid incompatible parent/child choices.</td><td>Usually <code>O(n)</code> time. Explain what each returned value means; recursion space is <code>O(h)</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <article class="card">
+    <h3>0/1 knapsack: loop direction matters</h3>
+    <pre><code>// Each item can be used at most once; weights are non-negative.
+int[] best = new int[capacity + 1];
+for (int i = 0; i &lt; weights.Length; i++) {
+    for (int c = capacity; c &gt;= weights[i]; c--) {
+        best[c] = Math.Max(best[c],
+                           values[i] + best[c - weights[i]]);
+    }
+}</code></pre>
+    <p>Descending capacity keeps the previous item layer intact, so the current item cannot be reused. For <strong>unbounded</strong> knapsack, iterate capacity upward instead; the current item may then feed a later capacity in the same pass.</p>
+  </article>
+</section>
+
+<section id="reconstruct">
+  <h2>5. Return the actual choices, not just the score</h2>
+  <div class="card">
+    <p>A value table may tell you the optimum but not which choices produced it. Save a parent/choice for each state, or walk backward through the table and test which transition could have produced the current value. Reverse the collected choices when walking backward.</p>
+    <h3>Example: rebuild an LCS from its completed table</h3>
+    <pre><code>// dp[i, j] is the LCS length for prefixes a[0..i), b[0..j).
+var chars = new List&lt;char&gt;();
+int i = a.Length, j = b.Length;
+while (i &gt; 0 &amp;&amp; j &gt; 0) {
+    if (a[i - 1] == b[j - 1]) {
+        chars.Add(a[i - 1]);
+        i--; j--;
+    } else if (dp[i - 1, j] &gt;= dp[i, j - 1]) {
+        i--;
+    } else {
+        j--;
+    }
+}
+chars.Reverse();
+string lcs = new string(chars.ToArray());</code></pre>
+    <p>Either direction on a tie gives a valid LCS, though it may choose a different one. If the table is space-optimized away, retain enough parent information separately—or accept that reconstruction is no longer available.</p>
+  </div>
+</section>
+
+<section id="space">
+  <h2>6. Space optimization: only when dependencies allow it</h2>
+  <div class="card good">
+    <p><strong>Safe when:</strong> the next layer depends only on a fixed number of previous layers, and discarded values are never needed later. Fibonacci needs only two previous values; grid DP can often keep the previous row and the current row.</p>
+    <p><strong>For in-place 1D updates:</strong> choose loop direction to preserve the values the recurrence still needs. Descending capacity is required for 0/1 knapsack; ascending capacity intentionally enables reuse for unbounded knapsack.</p>
+  </div>
+  <div class="card warn"><strong>Tradeoff:</strong> Space compression can make reconstruction impossible and can introduce subtle overwrite bugs. First get the full-table recurrence correct; optimize only after stating the dependency invariant.</div>
+</section>
+
+<section id="complexity">
+  <h2>7. Complexity: count states and work per transition</h2>
+  <span class="formula">Time = number of reachable states × work to compute one state</span>
+  <ul>
+    <li>One-dimensional DP with constant work per state: <code>O(n)</code>.</li>
+    <li>Two dimensions with constant work: <code>O(nm)</code>.</li>
+    <li>Knapsack: <code>O(nC)</code> time, typically <code>O(C)</code> compressed space.</li>
+    <li>LIS classic recurrence checks earlier indices: <code>O(n²)</code>; optimized tails + binary search: <code>O(n log n)</code>.</li>
+  </ul>
+  <p>Also state space separately: include stored states and recursion stack. If a transition scans many candidates, include that work—e.g. <code>O(n²)</code> states/checks rather than claiming <code>O(n)</code>.</p>
+</section>
+
+<section id="pitfalls">
+  <h2>8. Common interview pitfalls</h2>
+  <div class="grid">
+    <article class="card">
+      <ul>
+        <li><strong>Vague state:</strong> define whether the index is a prefix, a position, or “ending at” an element.</li>
+        <li><strong>Missing information:</strong> if future decisions depend on a choice or resource, include it in the state.</li>
+        <li><strong>Bad base cases:</strong> test the smallest input by hand, including empty inputs and impossible states.</li>
+        <li><strong>Wrong iteration order:</strong> can silently turn 0/1 selection into unlimited reuse.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <ul>
+        <li><strong>Uncomputed vs impossible:</strong> use a separate visited flag or a sentinel that cannot be a valid answer.</li>
+        <li><strong>Overflow:</strong> large sums, products, or “infinity + cost” may overflow; choose types and guards deliberately.</li>
+        <li><strong>Memory/reconstruction:</strong> compressed values alone may not preserve the choices needed for output.</li>
+        <li><strong>Unjustified greedy step:</strong> taking the locally best option is not generally safe; DP compares choices unless a greedy proof applies.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="card good"><strong>Thirty-second recap:</strong> “<code>dp[state]</code> means __. The base states are __. From each state, I consider __ transitions. I evaluate in __ order because __. There are __ states and __ work per state, so time is __ and space is __. To return the actual answer, I __.”</div>
+</section>
+
+<footer>Keep the state definition and recurrence visible in your explanation; they are the core of the solution, not just the code.</footer>
+</main>
+</body>
+</html>

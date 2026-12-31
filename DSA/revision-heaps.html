@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heaps &amp; Priority Queues — DSA Revision</title>
+<style>
+:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}
+.shell{max-width:1050px;margin:0 auto;padding:24px 20px 72px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(27px,4vw,38px)}
+.sub{color:var(--muted);margin:0;max-width:820px}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 22px}
+nav a{font-size:12.5px;font-weight:650;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted)}
+section{margin:25px 0;scroll-margin-top:16px}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:16px;margin:15px 0 5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:14px 17px;margin:10px 0}
+.card p:first-child{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.points{margin:6px 0;padding-left:22px}
+.points li{margin:5px 0}
+.callout{background:var(--soft-blue);border-left:4px solid var(--blue);padding:9px 12px;border-radius:4px;margin:11px 0}
+.trade{background:var(--soft-orange);border-left:4px solid var(--orange);padding:9px 12px;border-radius:4px;margin:11px 0}
+.good{background:var(--soft-green);border-left:4px solid var(--green);padding:9px 12px;border-radius:4px;margin:11px 0}
+.diagram{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+pre{background:var(--code);color:#e2e8f0;padding:12px 14px;border-radius:7px;overflow:auto;font-size:13px;line-height:1.5;margin:9px 0}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:.93em}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef3fb}
+.muted{color:var(--muted);font-size:13.5px}
+@media(max-width:640px){.diagram{grid-template-columns:1fr}.shell{padding:20px 14px 56px}table{font-size:12.5px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="program.html">DSA prep</a></div>
+<h1>Heaps &amp; Priority Queues</h1>
+<p class="sub">Interview lens: use a heap when you repeatedly need the next smallest/largest item, not when you need everything fully sorted. State the invariant, the operation mix, and whether ties matter.</p>
+<nav aria-label="Page sections">
+<a href="#model">Heap model</a><a href="#cost">Complexities</a><a href="#patterns">Patterns</a><a href="#dotnet">C# / .NET</a><a href="#tradeoffs">Tradeoffs</a>
+</nav>
+
+<section id="model">
+<h2>1. Heap invariant and representation</h2>
+<div class="card">
+<ul class="points">
+<li><strong>Shape:</strong> a complete binary tree (levels full except possibly the last, filled left to right), stored compactly in an array.</li>
+<li><strong>Min-heap:</strong> each parent is no greater than either child, so the root is the minimum. <strong>Max-heap:</strong> each parent is no less than either child, so the root is the maximum.</li>
+<li><strong>Not a sorted array:</strong> the invariant only orders parent versus children; siblings and distant subtrees need not be ordered.</li>
+<li>For zero-based index <code>i</code>: parent <code>(i-1)/2</code>; left child <code>2i+1</code>; right child <code>2i+2</code>.</li>
+</ul>
+<div class="diagram">
+<div><strong>Min-heap tree</strong><pre>          2
+        /   \
+       5     3
+      / \   /
+     9   7  8</pre></div>
+<div><strong>Same heap in array order</strong><pre>index:  0  1  2  3  4  5
+value: [2, 5, 3, 9, 7, 8]</pre><p class="muted">Each parent is ≤ its children; array order is level order, not sorted order.</p></div>
+</div>
+</div>
+</section>
+
+<section id="cost">
+<h2>2. Operation costs</h2>
+<div class="card">
+<table>
+<thead><tr><th>Operation</th><th>Cost</th><th>Interview explanation</th></tr></thead>
+<tbody>
+<tr><td>Peek min / max</td><td>O(1)</td><td>The requested extreme is at the root.</td></tr>
+<tr><td>Push</td><td>O(log n)</td><td>Append at the next leaf, then sift up at most the tree height.</td></tr>
+<tr><td>Pop min / max</td><td>O(log n)</td><td>Move the last item to the root, then sift down at most the height.</td></tr>
+<tr><td>Build heap from n items</td><td>O(n)</td><td>Bottom-up sift-down; most nodes are near the leaves and move only a short distance.</td></tr>
+<tr><td>Find an arbitrary value</td><td>O(n)</td><td>Heap order does not support binary search through the array.</td></tr>
+<tr><td>Space</td><td>O(n)</td><td>The heap stores its elements.</td></tr>
+</tbody>
+</table>
+<p class="callout"><strong>Common trap:</strong> inserting n items one by one costs O(n log n). If all items are already available, bottom-up heap construction costs O(n).</p>
+</div>
+</section>
+
+<section id="patterns">
+<h2>3. High-yield interview patterns</h2>
+<div class="card">
+<h3>Top-K from a batch or stream</h3>
+<ul class="points">
+<li>To keep the <strong>K largest</strong>, maintain a min-heap of size K: its root is the weakest retained candidate. Replace it only when a new value is larger. Processing n values costs O(n log K) time and O(K) space.</li>
+<li>Time O(n log K), space O(K); streaming works because each new value is processed once. For K smallest, reverse the heap direction.</li>
+</ul>
+<pre><code>static List&lt;int&gt; KLargest(IEnumerable&lt;int&gt; values, int k)
+{
+    if (k &lt;= 0) throw new ArgumentOutOfRangeException(nameof(k));
+    var heap = new PriorityQueue&lt;int, int&gt;(); // min-priority
+    foreach (int x in values)
+    {
+        heap.Enqueue(x, x);
+        if (heap.Count &gt; k) heap.Dequeue();
+    }
+    var result = new List&lt;int&gt;(heap.Count);
+    while (heap.Count &gt; 0) result.Add(heap.Dequeue());
+    return result;
+}</code></pre>
+<p class="muted">Returns up to K largest values in ascending order; if fewer than K values arrive, returns all of them. Snippets assume <code>using System;</code> and <code>using System.Collections.Generic;</code>.</p>
+
+<h3>Merge K sorted lists / streams</h3>
+<ul class="points">
+<li>Put the current head from each non-empty list in a min-heap. Repeatedly emit the root and add that item’s successor.</li>
+<li>For N total values and K lists: O(N log K) time, O(K) heap space. It avoids concatenating and sorting all N values.</li>
+</ul>
+<pre><code>static List&lt;int&gt; Merge(int[][] lists)
+{
+    var pq = new PriorityQueue&lt;(int list, int index), (int value, int list)&gt;();
+    for (int i = 0; i &lt; lists.Length; i++)
+        if (lists[i].Length &gt; 0)
+            pq.Enqueue((i, 0), (lists[i][0], i));
+
+    var result = new List&lt;int&gt;();
+    while (pq.TryDequeue(out var item, out _))
+    {
+        result.Add(lists[item.list][item.index]);
+        int next = item.index + 1;
+        if (next &lt; lists[item.list].Length)
+            pq.Enqueue((item.list, next), (lists[item.list][next], item.list));
+    }
+    return result;
+}</code></pre>
+<p class="muted">Assumes each input array is sorted ascending. The tuple priority compares value first, then list index as an explicit deterministic tie-break.</p>
+
+<h3>Running median: two heaps</h3>
+<ul class="points">
+<li>Keep the lower half in a max-heap and the upper half in a min-heap. Maintain <code>lower.Count == upper.Count</code> or <code>lower.Count == upper.Count + 1</code>.</li>
+<li>The median is the lower root when sizes differ; otherwise it is the mean of both roots. Insert O(log n), read median O(1), storage O(n).</li>
+</ul>
+<pre><code>var lower = new PriorityQueue&lt;int, int&gt;(
+    Comparer&lt;int&gt;.Create((a, b) =&gt; b.CompareTo(a))); // max-heap
+var upper = new PriorityQueue&lt;int, int&gt;();          // min-heap
+
+void Add(int x)
+{
+    if (lower.Count == 0 || x &lt;= lower.Peek()) lower.Enqueue(x, x);
+    else upper.Enqueue(x, x);
+
+    if (lower.Count &gt; upper.Count + 1)
+    {
+        int moved = lower.Dequeue();
+        upper.Enqueue(moved, moved);
+    }
+    else if (upper.Count &gt; lower.Count)
+    {
+        int moved = upper.Dequeue();
+        lower.Enqueue(moved, moved);
+    }
+}
+
+double Median() =&gt; lower.Count != upper.Count
+    ? lower.Peek()
+    : ((double)lower.Peek() + upper.Peek()) / 2;</code></pre>
+<p class="muted">Call <code>Median</code> only after adding at least one value. <code>CompareTo</code> avoids overflow-prone subtraction in the reversed comparer.</p>
+</div>
+</section>
+
+<section id="dotnet">
+<h2>4. .NET PriorityQueue details</h2>
+<div class="card">
+<ul class="points">
+<li><code>PriorityQueue&lt;TElement, TPriority&gt;</code> is a min-priority queue: <code>Dequeue</code>/<code>Peek</code> returns the element with the <strong>lowest priority value</strong>. The element and priority are separate.</li>
+<li>For a max-heap, provide a reversed <code>IComparer&lt;TPriority&gt;</code> (as in the median example). Avoid negating signed values unless the range is safe.</li>
+<li>Equal priorities are <strong>not guaranteed FIFO</strong>. If stable or deterministic ordering matters, include a secondary key (such as an insertion sequence number) in the priority tuple.</li>
+<li>Built in to .NET 6+. <code>UnorderedItems</code> is not sorted; dequeue repeatedly if ordered output is required.</li>
+</ul>
+</div>
+</section>
+
+<section id="tradeoffs">
+<h2>5. Heap, sort, or ordered set?</h2>
+<div class="card">
+<table>
+<thead><tr><th>Choose</th><th>When it fits</th><th>Tradeoff</th></tr></thead>
+<tbody>
+<tr><td><strong>Heap / priority queue</strong></td><td>Need only the next extreme repeatedly; top-K, scheduler, Dijkstra frontier, merge-K, online median.</td><td>O(1) peek, O(log n) push/pop; arbitrary search/removal is not efficient.</td></tr>
+<tr><td><strong>Sort once</strong></td><td>Need all items in order, many ordered scans, or only one/few extreme queries after input is known.</td><td>O(n log n) upfront; then traversal is simple and sequential.</td></tr>
+<tr><td><strong>Ordered set</strong></td><td>Need ordered iteration plus add/remove arbitrary known keys or predecessor/successor queries.</td><td>Typically O(log n) updates and O(log n) extremes; .NET <code>SortedSet&lt;T&gt;</code> stores unique keys, so represent duplicates with a count or composite key.</td></tr>
+</tbody>
+</table>
+<p class="good"><strong>Interview answer:</strong> name the exact queried extreme and update pattern first. A heap is usually the compact choice for repeated extreme extraction; a sort is better for full order, and an ordered set when updates or searching beyond the root matter.</p>
+</div>
+</section>
+</main>
+</body>
+</html>
