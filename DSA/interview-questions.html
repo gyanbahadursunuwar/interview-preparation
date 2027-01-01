@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KfE3PkCFomTbAMRXtxAYTC7Tsrq2iocb0eV+vbax9D4='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d17zYrJ9ZbfhwWHSZd6zgUJBC0QhrPJ4JwtDysXItW8='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scenario-Based Interview Questions — Trees, Graphs & Algorithms</title>
 <style>
-:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)}
+:root{--bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;--blue:#5140bc;--green:#067056;--orange:#995007;--soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--code:#1b1b33;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}
@@ -39,13 +39,46 @@ table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px;backgroun
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:#eef3fb}
 .hidden{display:none}
+
+/* Study layout */
+:root{--tint:#c6f2e7;--accent:#006b59}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
+
+.shell>section{scroll-margin-top:76px}
+.shell>.toolbar{gap:8px;border:0;margin:0 0 8px}
+.toolbar :is(input[type=search],button){border-radius:10px;min-height:40px}
+.toolbar button:hover{color:white;background:var(--accent);border-color:var(--accent)}
+.toolbar .progress{color:var(--accent);padding:6px 11px;background:var(--tint);border-radius:8px}
+@media(max-width:640px){.shell>.toolbar{position:static}.toolbar input[type=search]{flex-basis:100%}.toolbar button{padding:5px 8px}.toolbar .progress{font-size:12px;padding:4px}.shell>section{scroll-margin-top:12px}}
 </style>
 </head>
 <body>
 <div class="shell">
-<div class="crumbs"><a href="algorithms.html">Algorithms</a> · <a href="program.html">Programs</a> · <a href="question-tracker.html">Tracker</a></div>
+<div class="crumbs"><a href="../index.html">← All guides</a> <a href="algorithms.html">Algorithms</a> <a href="program.html">Programs</a> <a href="question-tracker.html">Tracker</a></div>
 <h1>Scenario-Based Interview Questions</h1>
-<p class="sub">Trees, Graphs &amp; Algorithm selection — the "given this situation, which approach and what complexity?" questions used in software engineering interviews. Each answer: <b>pick → why → complexity</b>.</p>
+<p class="sub">Choose an approach, explain why it works and estimate its cost. Open a question to compare your reasoning.</p>
 
 <div class="toolbar">
 <input id="s" type="search" placeholder="Search questions (e.g. shortest path, BST, cycle)…">
@@ -57,7 +90,7 @@ th{background:#eef3fb}
 </nav>
 
 <section id="cheat">
-<h2>1. Quick "which algorithm?" cheat sheet</h2>
+<details><summary>1. Algorithm cheat sheet</summary>
 <table>
 <tr><th>Situation</th><th>Pick</th><th>Time</th></tr>
 <tr><td>Shortest path, unweighted graph / grid</td><td>BFS</td><td>O(V+E)</td></tr>
@@ -67,24 +100,26 @@ th{background:#eef3fb}
 <tr><td>All-pairs shortest path, small V (≤ ~400)</td><td>Floyd-Warshall</td><td>O(V³)</td></tr>
 <tr><td>Shortest path in DAG</td><td>Topological order + relax</td><td>O(V+E)</td></tr>
 <tr><td>Task ordering with dependencies</td><td>Topological sort (Kahn / DFS)</td><td>O(V+E)</td></tr>
-<tr><td>Dynamic connectivity / groups / cycle in undirected graph</td><td>Union-Find (DSU)</td><td>~O(α(n)) per op</td></tr>
+<tr><td>Incremental connectivity or undirected cycle detection</td><td>Union-Find (DSU)</td><td>O(α(n)) amortized per operation</td></tr>
 <tr><td>Minimum cost to connect all nodes</td><td>Kruskal / Prim (MST)</td><td>O(E log E)</td></tr>
-<tr><td>Top-K / streaming median / merge K lists</td><td>Heap</td><td>O(n log k)</td></tr>
-<tr><td>Prefix search / autocomplete</td><td>Trie</td><td>O(L) per word</td></tr>
-<tr><td>Range sum / min with updates</td><td>Segment tree / Fenwick (BIT)</td><td>O(log n)</td></tr>
-<tr><td>Sorted array, find value / boundary / "min X such that…"</td><td>Binary search (on index or answer)</td><td>O(log n)</td></tr>
-<tr><td>Subarray/substring with constraint, all positives</td><td>Sliding window</td><td>O(n)</td></tr>
+<tr><td>Top K / merge K nonempty lists</td><td>Heap</td><td>O(n log(k + 1))</td></tr>
+<tr><td>Streaming median</td><td>Two heaps</td><td>O(log n) insert, O(1) median</td></tr>
+<tr><td>Prefix search / autocomplete</td><td>Trie</td><td>O(L) to find the prefix, plus enumeration</td></tr>
+<tr><td>Range sum or minimum with point updates</td><td>Segment tree, or Fenwick for sums</td><td>O(log n)</td></tr>
+<tr><td>Sorted array, find value / boundary / "min X such that…"</td><td>Binary search (on index or answer)</td><td>O(log n) tests over n candidates</td></tr>
+<tr><td>Shortest subarray with sum ≥ target, nonnegative values</td><td>Sliding window</td><td>O(n)</td></tr>
 <tr><td>Pair/triplet in sorted data</td><td>Two pointers</td><td>O(n) / O(n²)</td></tr>
 <tr><td>Overlapping subproblems + optimal substructure</td><td>Dynamic programming</td><td>states × transitions</td></tr>
 <tr><td>Generate all combos / permutations / constraint puzzles</td><td>Backtracking + pruning</td><td>exponential</td></tr>
 </table>
+</details>
 </section>
 
 <section id="trees">
 <h2>2. Trees</h2>
 
 <details class="q"><summary>Given a BST, you must find the k-th smallest element many times. How do you do it efficiently?</summary><div class="body">
-<div class="ans">One-time: inorder traversal O(k) per query. Repeated queries: augment each node with subtree size → O(h) per query.</div>
+<div class="ans">One query takes O(h + k) with early inorder exit. A skewed tree can require h steps to reach the minimum. Repeated queries: augment each node with subtree size → O(h) per query.</div>
 <div class="why">Inorder of a BST is sorted. Storing <code>size</code> in each node lets you decide: if k ≤ left.size go left; if k == left.size+1 it's the node; else go right with k−left.size−1. With a balanced BST h = log n.</div>
 <div class="tip">Follow-up: "BST is being modified often" → keep size updated on insert/delete; use a balanced tree (AVL/Red-Black).</div>
 </div></details>
@@ -115,7 +150,7 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Reconstruct a tree from two traversals. Which combos work?</summary><div class="body">
-<div class="ans">Inorder + preorder or inorder + postorder work. Preorder + postorder alone is ambiguous (unless the tree is full). Use a hash map of inorder indices → O(n).</div>
+<div class="ans">For distinct keys, pair inorder with preorder or postorder. Preorder + postorder alone is ambiguous (unless the tree is full). Use a hash map of inorder indices → O(n).</div>
 <div class="why">Preorder gives root first; inorder tells how many nodes go left/right of that root.</div>
 </div></details>
 
@@ -130,7 +165,7 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Autocomplete / dictionary prefix lookup / word search for millions of words.</summary><div class="body">
-<div class="ans">Trie: insert/search O(L). Prefix queries independent of dictionary size. Space O(total chars).</div>
+<div class="ans">A trie locates the prefix in O(L). Returning matches also costs traversal and output time. Storage is O(total characters) for a fixed alphabet.</div>
 <div class="why">Hash map can't answer "all words starting with 'pre'" without scanning. For top-K suggestions store a top-K list or frequency in nodes. Compress with radix tree if memory matters.</div>
 </div></details>
 
@@ -154,7 +189,7 @@ th{background:#eef3fb}
 
 <details class="q"><summary>BFS or DFS — how do you choose?</summary><div class="body">
 <div class="ans">BFS: shortest path in unweighted graph, nearest/level-based answers. DFS: cycle detection, topological sort, connected components, path existence, backtracking, bridges/articulation points.</div>
-<div class="why">Both are O(V+E). BFS memory is O(width), DFS O(depth). On a grid, BFS for min steps; DFS/flood fill for counting islands.</div>
+<div class="why">Both are O(V+E). The BFS queue scales with width and the recursive DFS stack with depth. Include O(V) visited space for either. On a grid, BFS for min steps; DFS/flood fill for counting islands.</div>
 </div></details>
 
 <details class="q"><summary>Count number of islands / connected components. Fastest approach?</summary><div class="body">
@@ -168,7 +203,7 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Detect a cycle: undirected vs directed graph.</summary><div class="body">
-<div class="ans">Undirected: DSU or DFS tracking parent. Directed: DFS with 3 colors (white/gray/black — gray revisit = cycle) or Kahn's algorithm. All O(V+E).</div>
+<div class="ans">Undirected: DSU or DFS tracking parent. Directed: DFS with 3 colors (white/gray/black — gray revisit = cycle) or Kahn's algorithm. Traversal costs O(V+E). DSU takes O(V + E α(V)) amortized.</div>
 <div class="why">In undirected graph the edge back to the parent is not a cycle; in directed graph you need the "currently on stack" state.</div>
 </div></details>
 
@@ -184,7 +219,7 @@ th{background:#eef3fb}
 
 <details class="q"><summary>Find critical connections (bridges) / single points of failure in a network.</summary><div class="body">
 <div class="ans">Tarjan's algorithm with discovery time and low-link values. O(V+E). Same technique gives articulation points; SCC via Tarjan/Kosaraju.</div>
-<div class="why">Edge (u,v) is a bridge if low[v] &gt; disc[u] — v's subtree can't reach back above u.</div>
+<div class="why">For an undirected DFS tree edge (u,v), <code>low[v] &gt; disc[u]</code> means v’s subtree has no other route to u or an ancestor. Removing that edge disconnects it.</div>
 </div></details>
 
 <details class="q"><summary>Social network: find friends-of-friends within distance k, or degrees of separation.</summary><div class="body">
@@ -196,9 +231,9 @@ th{background:#eef3fb}
 <div class="ans">Kosaraju (two DFS passes, one on the transposed graph) or Tarjan (one pass). O(V+E).</div>
 </div></details>
 
-<details class="q"><summary>Is there a path in a graph with edges added over time (online)?</summary><div class="body">
+<details class="q"><summary>Are two vertices connected as undirected edges arrive?</summary><div class="body">
 <div class="ans">Union-Find with path compression + union by rank. Nearly O(1) per union/find.</div>
-<div class="why">Re-running BFS after each edge costs O(V+E) each time. DSU handles only additions; deletions need offline tricks (reverse time) or link-cut trees.</div>
+<div class="why">Re-running BFS after each edge costs O(V+E) each time. For a known deletion-only sequence, process it backward as additions. Link-cut trees support online cuts in a forest.</div>
 </div></details>
 </section>
 
@@ -216,12 +251,12 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Cheapest flight within at most K stops.</summary><div class="body">
-<div class="ans">Bellman-Ford limited to K+1 rounds: O(K·E). Or BFS/Dijkstra with state (node, stops).</div>
-<div class="why">Constraint on number of edges → state must include edges used. Plain Dijkstra ignores that constraint.</div>
+<div class="ans">Use K + 1 Bellman-Ford rounds. Copy distances each round and relax only from the previous copy. This costs O((K + 1)(V + E)) time and O(V) space.</div>
+<div class="why">K stops allow K + 1 flights. In-place relaxation could chain several flights in one round. Dijkstra with nonnegative fares also works if its state includes flights used.</div>
 </div></details>
 
 <details class="q"><summary>Shortest path in a maze with some walls you can break (at most k).</summary><div class="body">
-<div class="ans">BFS on state (row, col, breaks_used). O(R·C·k).</div>
+<div class="ans">BFS on state (row, col, breaks_used). O(R·C·(k + 1)) time and space.</div>
 <div class="why">When extra resource limits matter, expand the state space; BFS still works because each move costs 1.</div>
 </div></details>
 
@@ -230,11 +265,11 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Need distance between every pair of cities (V = 300).</summary><div class="body">
-<div class="ans">Floyd-Warshall O(V³) = 27M ops, simple and fine. For large sparse graphs: run Dijkstra from each node, O(V·(V+E) log V).</div>
+<div class="ans">Floyd-Warshall O(V³) = 27M ops, simple and fine. For large sparse graphs with nonnegative weights, run Dijkstra from each node, O(V·(V+E) log V).</div>
 </div></details>
 
 <details class="q"><summary>Connect all offices with minimum total cable cost.</summary><div class="body">
-<div class="ans">MST. Kruskal (sort edges + DSU) O(E log E), best for sparse graphs. Prim (heap) O(E log V), good for dense graphs.</div>
+<div class="ans">For a connected undirected graph, use Kruskal with a sorted edge list and DSU in O(E log E), or Prim with a heap in O(E log V). For dense matrices, Prim takes O(V²) without a heap.</div>
 <div class="why">MST minimizes total edge weight, <i>not</i> path distance between two nodes — don't confuse it with shortest path.</div>
 </div></details>
 
@@ -243,12 +278,12 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Path with minimum effort / maximize the minimum edge on a path (bottleneck).</summary><div class="body">
-<div class="ans">Modified Dijkstra (cost = max edge so far) or binary search on answer + BFS, or Kruskal/DSU adding edges until source and target connect.</div>
+<div class="ans">Minimum effort minimizes the largest edge. Extend a path with max(cost, weight) and extract the smallest cost. Widest path maximizes the smallest edge. Extend with min(capacity, weight) and extract the largest capacity. For undirected edges, DSU processes weights ascending for effort and descending for capacity. Either threshold can also be tested by BFS.</div>
 </div></details>
 
 <details class="q"><summary>Map routing on a huge road network. What improves on Dijkstra?</summary><div class="body">
 <div class="ans">A* with a good heuristic (straight-line distance), bidirectional Dijkstra, and preprocessing like contraction hierarchies.</div>
-<div class="why">A* is Dijkstra guided toward the goal; heuristic must be admissible (never overestimates) to stay optimal.</div>
+<div class="why">Use a lower bound in the same units as the cost. With an admissible but inconsistent heuristic, reopen nodes when a cheaper path appears.</div>
 </div></details>
 </section>
 
@@ -279,8 +314,8 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Longest substring without repeating characters / subarray with sum ≥ target.</summary><div class="body">
-<div class="ans">Sliding window with hash map/set: O(n). Works when expanding/shrinking the window moves the condition monotonically (all positives).</div>
-<div class="why">With negative numbers sliding window breaks: use prefix sums + hash map (sum = k) or monotonic deque.</div>
+<div class="ans">For distinct characters, shrink until the duplicate leaves. For the shortest sum ≥ target with nonnegative numbers, shrink while the sum qualifies. Both take O(n).</div>
+<div class="why">Negative values break the sum rule. Use a monotonic deque of prefix indices for the shortest sum ≥ target, or prefix frequencies for counting sums equal to k.</div>
 </div></details>
 
 <details class="q"><summary>Sliding window maximum.</summary><div class="body">
@@ -301,7 +336,7 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Find duplicates / missing number with O(1) extra space.</summary><div class="body">
-<div class="ans">Values in 1..n: use index-as-hash (negate at index), cyclic sort, or Floyd's cycle method. Missing: sum formula or XOR. O(n) time, O(1) space.</div>
+<div class="ans">For mutable values in 1..n, mark index abs(x) − 1 by negating its value, or use cyclic sort. Floyd applies to n + 1 entries in 1..n with one repeated value. For one missing value in 0..n, XOR the indices, values and n. Each takes O(n) time and O(1) extra space.</div>
 </div></details>
 
 <details class="q"><summary>Merge overlapping intervals / minimum meeting rooms.</summary><div class="body">
@@ -330,13 +365,13 @@ th{background:#eef3fb}
 <tr><td>General purpose</td><td>Quick / Merge / Timsort</td><td>O(n log n); quick is cache-friendly, in-place</td></tr>
 <tr><td>Need stable sort</td><td>Merge sort / Timsort</td><td>Equal keys keep order</td></tr>
 <tr><td>Nearly sorted</td><td>Insertion sort / Timsort</td><td>O(n) best case</td></tr>
-<tr><td>Small integer range</td><td>Counting / Radix sort</td><td>O(n + k) beats comparison bound</td></tr>
+<tr><td>Small integer range</td><td>Counting / Radix sort</td><td>Counting takes O(n + k). Radix repeats that cost per digit.</td></tr>
 <tr><td>Data larger than RAM</td><td>External merge sort</td><td>Sort chunks, then k-way merge</td></tr>
 <tr><td>Guaranteed O(n log n), O(1) space</td><td>Heap sort</td><td>No bad worst case</td></tr>
-<tr><td>Linked list</td><td>Merge sort</td><td>No random access needed, O(1) extra space</td></tr>
+<tr><td>Linked list</td><td>Merge sort</td><td>Bottom-up merging relinks nodes with O(1) extra space</td></tr>
 <tr><td>Only need top K</td><td>Heap / Quickselect</td><td>Avoids full sort</td></tr>
 </table>
-<div class="why">Comparison sorts have an Ω(n log n) lower bound. Quicksort worst case O(n²) is avoided with random pivot.</div>
+<div class="why">Comparison sorts have an Ω(n log n) lower bound. A random pivot gives expected O(n log n) quicksort time. The O(n²) worst case remains.</div>
 </div></details>
 
 <details class="q"><summary>Search in a rotated sorted array / find the peak element.</summary><div class="body">
@@ -358,7 +393,7 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Sort 1 TB of numbers on a machine with 8 GB RAM.</summary><div class="body">
-<div class="ans">External merge sort: sort ~8 GB chunks and write them out, then k-way merge with a min-heap.</div>
+<div class="ans">External merge sort: sort chunks smaller than 8 GB to leave room for buffers and write sorted runs, then k-way merge with a min-heap.</div>
 </div></details>
 </section>
 
@@ -366,12 +401,12 @@ th{background:#eef3fb}
 <h2>7. Dynamic programming, greedy, backtracking</h2>
 
 <details class="q"><summary>How do you decide between greedy and DP?</summary><div class="body">
-<div class="ans">Greedy if a locally optimal choice is provably globally optimal (exchange argument). Otherwise DP — try all choices and cache results.</div>
+<div class="ans">Greedy if a locally optimal choice is provably globally optimal (exchange argument). Use DP when choices lead to overlapping states with reusable answers.</div>
 <div class="why">Coin change with coins {1,3,4}, amount 6: greedy gives 4+1+1 (3 coins), optimal is 3+3 (2 coins) → DP. With canonical coins (1,5,10,25) greedy works.</div>
 </div></details>
 
 <details class="q"><summary>Activity selection / max meetings in one room / minimum arrows to burst balloons.</summary><div class="body">
-<div class="ans">Greedy: sort by end time, pick the earliest finishing compatible one. O(n log n).</div>
+<div class="ans">Sort by end time in O(n log n). Accept the next half-open meeting when start ≥ last end. For closed balloons, shoot at the earliest end and skip every balloon whose start ≤ the arrow position.</div>
 </div></details>
 
 <details class="q"><summary>0/1 knapsack vs fractional knapsack.</summary><div class="body">
@@ -392,7 +427,7 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Generate all subsets / permutations / N-Queens / Sudoku.</summary><div class="body">
-<div class="ans">Backtracking: choose → explore → un-choose, with pruning. Subsets O(2ⁿ), permutations O(n!).</div>
+<div class="ans">Backtracking: choose → explore → un-choose, with pruning. For n distinct values, copying all subsets takes Θ(n·2ⁿ) and copying all permutations takes Θ(n·n!).</div>
 <div class="tip">Duplicates: sort first and skip equal siblings at the same depth.</div>
 </div></details>
 
@@ -401,7 +436,7 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Matrix chain, burst balloons, palindrome partitioning — what type?</summary><div class="body">
-<div class="ans">Interval DP: dp[i][j] over ranges, usually O(n³).</div>
+<div class="ans">Matrix chain and burst balloons try each split in each range, O(n³). Minimum palindrome cuts can use a palindrome table and prefix DP in O(n²).</div>
 </div></details>
 </section>
 
@@ -409,11 +444,11 @@ th{background:#eef3fb}
 <h2>8. Design-flavoured scenarios</h2>
 
 <details class="q"><summary>Nearest K drivers/restaurants to a location.</summary><div class="body">
-<div class="ans">Spatial index: geohash / quadtree / k-d tree / R-tree, then a heap to keep the top K. Lookup ≈ O(log n + K).</div>
+<div class="ans">Spatial index: geohash / quadtree / k-d tree / R-tree, then a heap to keep the top K. Costs depend on how well the index prunes. Scanning m candidates costs O(m log(K + 1)), and m can reach n.</div>
 </div></details>
 
 <details class="q"><summary>Rate limiter: max N requests per user per minute.</summary><div class="body">
-<div class="ans">Sliding window log (queue of timestamps, exact, O(N) memory), or counter-based fixed window/token bucket (O(1) memory).</div>
+<div class="ans">For any rolling minute, expire timestamps before checking a per-user queue of up to N accepted requests. Fixed windows and token buckets use O(1) state per user but permit different bursts.</div>
 </div></details>
 
 <details class="q"><summary>Recommend "people you may know".</summary><div class="body">
@@ -421,7 +456,7 @@ th{background:#eef3fb}
 </div></details>
 
 <details class="q"><summary>Detect a deadlock among processes/resources.</summary><div class="body">
-<div class="ans">Build a wait-for graph and detect a cycle (DFS). O(V+E).</div>
+<div class="ans">For single-instance resources, draw an edge from each blocked process to the holder it needs. A directed cycle signals deadlock. DFS costs O(V+E).</div>
 </div></details>
 
 <details class="q"><summary>Resolve package/build dependencies in the right order and detect circular dependencies.</summary><div class="body">
@@ -447,7 +482,7 @@ th{background:#eef3fb}
 <li><b>State time and space</b>, then walk through an example and edge cases (empty, single node, cycles, disconnected graph).</li>
 <li><b>Discuss trade-offs</b> and follow-ups (what if data doesn't fit in memory? what if it's updated frequently?).</li>
 </ol></div>
-<div class="tip"><b>Constraint → complexity hint:</b> n ≤ 20 → O(2ⁿ); n ≤ 500 → O(n³); n ≤ 5000 → O(n²); n ≤ 10⁵–10⁶ → O(n log n) / O(n); n ≤ 10⁹ → O(log n) / math.</div>
+<div class="tip">Estimate the work for the actual input size. At n = 100,000, n² is ten billion comparisons, while n log₂ n is about 1.7 million.</div>
 </section>
 </div>
 
@@ -456,6 +491,12 @@ const qs=[...document.querySelectorAll('details.q')];
 const cnt=document.getElementById('cnt');
 function update(){const v=document.getElementById('s').value.trim().toLowerCase();let n=0;
 qs.forEach(q=>{const m=!v||q.textContent.toLowerCase().includes(v);q.classList.toggle('hidden',!m);if(m)n++;});
+document.querySelectorAll('section').forEach(section=>{
+  section.classList.toggle('hidden',!!v && !section.querySelector('details.q:not(.hidden)'));
+});
+document.querySelectorAll('nav.chips a').forEach(link=>{
+  link.classList.toggle('hidden',document.querySelector(link.hash).classList.contains('hidden'));
+});
 cnt.textContent=n+' / '+qs.length+' questions';}
 document.getElementById('s').addEventListener('input',update);
 document.getElementById('open').onclick=()=>qs.forEach(q=>{if(!q.classList.contains('hidden'))q.open=true});

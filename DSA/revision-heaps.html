@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heaps &amp; Priority Queues — DSA Revision</title>
 <style>
-:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)}
+:root{--bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;--blue:#5140bc;--green:#067056;--orange:#995007;--soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--code:#1b1b33;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}
@@ -35,13 +35,36 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 th{background:#eef3fb}
 .muted{color:var(--muted);font-size:13.5px}
 @media(max-width:640px){.diagram{grid-template-columns:1fr}.shell{padding:20px 14px 56px}table{font-size:12.5px}th,td{padding:6px}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
-<div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="program.html">DSA prep</a></div>
+<div class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="algorithms.html">Algorithms</a> <a href="program.html">DSA prep</a></div>
 <h1>Heaps &amp; Priority Queues</h1>
-<p class="sub">Interview lens: use a heap when you repeatedly need the next smallest/largest item, not when you need everything fully sorted. State the invariant, the operation mix, and whether ties matter.</p>
+<p class="sub">A heap keeps one extreme at the root. Choose the root you need to read or evict next.</p>
 <nav aria-label="Page sections">
 <a href="#model">Heap model</a><a href="#cost">Complexities</a><a href="#patterns">Patterns</a><a href="#dotnet">C# / .NET</a><a href="#tradeoffs">Tradeoffs</a>
 </nav>
@@ -86,12 +109,12 @@ value: [2, 5, 3, 9, 7, 8]</pre><p class="muted">Each parent is ≤ its children;
 </section>
 
 <section id="patterns">
-<h2>3. High-yield interview patterns</h2>
+<h2>3. Top K, merging and medians</h2>
 <div class="card">
 <h3>Top-K from a batch or stream</h3>
 <ul class="points">
 <li>To keep the <strong>K largest</strong>, maintain a min-heap of size K: its root is the weakest retained candidate. Replace it only when a new value is larger. Processing n values costs O(n log K) time and O(K) space.</li>
-<li>Time O(n log K), space O(K); streaming works because each new value is processed once. For K smallest, reverse the heap direction.</li>
+<li>For K smallest, use a max-heap so the largest retained value is the first to go.</li>
 </ul>
 <pre><code>static List&lt;int&gt; KLargest(IEnumerable&lt;int&gt; values, int k)
 {
@@ -99,8 +122,8 @@ value: [2, 5, 3, 9, 7, 8]</pre><p class="muted">Each parent is ≤ its children;
     var heap = new PriorityQueue&lt;int, int&gt;(); // min-priority
     foreach (int x in values)
     {
-        heap.Enqueue(x, x);
-        if (heap.Count &gt; k) heap.Dequeue();
+        if (heap.Count &lt; k) heap.Enqueue(x, x);
+        else if (x &gt; heap.Peek()) heap.EnqueueDequeue(x, x);
     }
     var result = new List&lt;int&gt;(heap.Count);
     while (heap.Count &gt; 0) result.Add(heap.Dequeue());
@@ -184,11 +207,10 @@ double Median() =&gt; lower.Count != upper.Count
 <thead><tr><th>Choose</th><th>When it fits</th><th>Tradeoff</th></tr></thead>
 <tbody>
 <tr><td><strong>Heap / priority queue</strong></td><td>Need only the next extreme repeatedly; top-K, scheduler, Dijkstra frontier, merge-K, online median.</td><td>O(1) peek, O(log n) push/pop; arbitrary search/removal is not efficient.</td></tr>
-<tr><td><strong>Sort once</strong></td><td>Need all items in order, many ordered scans, or only one/few extreme queries after input is known.</td><td>O(n log n) upfront; then traversal is simple and sequential.</td></tr>
+<tr><td><strong>Sort once</strong></td><td>Need all items in order or repeated ordered scans. A single minimum only needs a linear scan.</td><td>O(n log n) upfront; then traversal is simple and sequential.</td></tr>
 <tr><td><strong>Ordered set</strong></td><td>Need ordered iteration plus add/remove arbitrary known keys or predecessor/successor queries.</td><td>Typically O(log n) updates and O(log n) extremes; .NET <code>SortedSet&lt;T&gt;</code> stores unique keys, so represent duplicates with a count or composite key.</td></tr>
 </tbody>
 </table>
-<p class="good"><strong>Interview answer:</strong> name the exact queried extreme and update pattern first. A heap is usually the compact choice for repeated extreme extraction; a sort is better for full order, and an ordered set when updates or searching beyond the root matter.</p>
 </div>
 </section>
 </main>

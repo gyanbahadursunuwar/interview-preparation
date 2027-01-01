@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linked Lists — Big Tech DSA Revision</title>
+<title>Linked Lists — DSA Revision</title>
 <style>
-:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;--teal:#0f766e;--soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;--code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)}
+:root{--bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;--blue:#5140bc;--green:#067056;--orange:#995007;--red:#b42318;--violet:#6d28d9;--teal:#0f766e;--soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;--code:#1b1b33;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
@@ -71,15 +71,41 @@ details.fold>.fold-body{padding:2px 14px 12px;font-size:14px}
 footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:640px){.shell{padding:16px 12px 60px}.two{grid-template-columns:1fr}.card>summary{font-size:14.5px}}
 @media print{nav.chips{display:none}.card{break-inside:avoid}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="top">
-  <div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="program.html">Programs</a></div>
-  <h1>Linked Lists — Big Tech DSA Revision</h1>
-  <p class="subtitle">Pointer discipline, invariant-based reasoning, and the tradeoffs behind the patterns interviewers repeatedly test.</p>
-  <div class="howto"><strong>Interview rule:</strong> preserve the invariant: <code>head</code> identifies the first node, <code>next</code> is saved before mutation, and every pointer update leaves the list safely reachable.</div>
+  <div class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="algorithms.html">Algorithms</a> <a href="program.html">Programs</a></div>
+  <h1>Linked Lists</h1>
+  <p class="subtitle">Before changing a link, save the rest of the list. After each change, check which node owns the new head.</p>
 </header>
 
 <nav class="chips">
@@ -113,7 +139,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
 <section class="topic" id="fundamentals">
   <h2>2. Pointer invariants and node definition</h2>
   <p class="tldr">Write the state after each line, not just the current pointer.</p>
-  <details class="card" open><summary>Node model and invariant checklist <span class="badge must">Must know</span></summary><div class="inner">
+  <details class="card"><summary>Node model and invariant checklist</summary><div class="inner">
 <pre><code>public class ListNode {
     public int val;
     public ListNode next;
@@ -129,18 +155,19 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
       <div><b>next/temp</b><br>Saved link that prevents losing the remaining suffix.</div>
     </div>
     <div class="callout"><strong>Before mutation, answer:</strong> is <code>curr</code> null? is <code>curr.next</code> null? does <code>head</code> need to change? can <code>prev</code> be null?</div>
-    <pre><code>// Delete by pointer when only current node's successor is known
+    <pre><code>// Only when copying values is allowed and node identity is irrelevant.
+if (curr == null || curr.next == null) throw new ArgumentException();
 ListNode temp = curr.next;
 curr.val = temp.val;
-curr.next = temp.next; // not valid for tail-only deletion when curr is tail</code></pre>
-    <p>For tail deletion or knowledge of only the node, retain the actual predecessor or use a sentinel/dummy where allowed.</p>
+curr.next = temp.next;</code></pre>
+    <p>This removes the successor and overwrites the current value. To unlink the actual tail, find its predecessor or update the head for a one-node list.</p>
   </div></details>
 </section>
 
 <section class="topic" id="fastslow">
   <h2>3. Fast/slow pointers</h2>
   <p class="tldr">One pointer moves 1; the other moves 2. Use a second invariant to convert meeting information into a result.</p>
-  <details class="card" open><summary>Middle of a linked list <span class="badge pattern">Pattern</span></summary><div class="inner">
+  <details class="card"><summary>Middle of a linked list</summary><div class="inner">
     <div class="diagram" aria-label="fast and slow pointer middle example">
       <span class="label">slow</span><span class="node small">A</span><span class="arrow"></span><span class="node small">B</span><span class="arrow"></span><span class="node small green">C</span><span class="arrow"></span><span class="node small">D</span><span class="arrow"></span><span class="node small">E</span>
     </div>
@@ -155,7 +182,7 @@ curr.next = temp.next; // not valid for tail-only deletion when curr is tail</co
     <div class="complexity"><span>Time O(n)</span><span>Space O(1)</span></div>
     <p><strong>Variants:</strong> this loop returns the second middle for even lengths. To return the first middle, loop while <code>fast != null &amp;&amp; fast.next != null &amp;&amp; fast.next.next != null</code>.</p>
   </div></details>
-  <details class="card"><summary>Fast/slow invariants and pause points <span class="badge pattern">Pattern</span></summary><div class="inner">
+  <details class="card"><summary>Fast/slow invariants and pause points</summary><div class="inner">
     <ul>
       <li>At each step, <code>slow</code> covers half the distance of <code>fast</code>.</li>
       <li>If <code>fast.next == null</code>, <code>slow</code> is in the second-half/later-middle region.</li>
@@ -168,7 +195,7 @@ curr.next = temp.next; // not valid for tail-only deletion when curr is tail</co
 <section class="topic" id="reversal">
   <h2>4. Reversal</h2>
   <p class="tldr">Save <code>next</code>, redirect <code>curr.next</code>, advance <code>prev</code> and <code>curr</code>.</p>
-  <details class="card" open><summary>Reverse entire list <span class="badge must">Core</span></summary><div class="inner">
+  <details class="card"><summary>Reverse entire list <span class="badge must">Core</span></summary><div class="inner">
     <div class="diagram" aria-label="pointer reversal steps">
       <span class="node small">A</span><span class="arrow"></span><span class="node small violet">B</span><span class="arrow"></span><span class="node small orange">C</span><span class="arrow"></span><span class="node small">null</span>
     </div>
@@ -184,7 +211,7 @@ curr.next = temp.next; // not valid for tail-only deletion when curr is tail</co
 }</code></pre>
     <div class="complexity"><span>Time O(n)</span><span>Space O(1)</span></div>
   </div></details>
-  <details class="card"><summary>Reverse first k / in-place groups <span class="badge pattern">Pattern</span></summary><div class="inner">
+  <details class="card"><summary>Reverse first k / in-place groups</summary><div class="inner">
     <p>State the boundaries first: <code>before</code>, <code>tail</code>, <code>after</code>, and the exact remaining count.</p>
 <pre><code>public ListNode ReverseK(ListNode head, int k) {
     if (k &lt;= 0) throw new ArgumentOutOfRangeException(nameof(k));
@@ -216,7 +243,7 @@ curr.next = temp.next; // not valid for tail-only deletion when curr is tail</co
 <section class="topic" id="cycles">
   <h2>5. Cycle detection: Floyd</h2>
   <p class="tldr">Meeting proves a cycle; a reset to head plus equal-speed walking finds its entrance.</p>
-  <details class="card" open><summary>Detect and locate the entrance <span class="badge must">Core</span></summary><div class="inner">
+  <details class="card"><summary>Detect and locate the entrance <span class="badge must">Core</span></summary><div class="inner">
     <div class="diagram" aria-label="cycle entrance diagram">
       <span class="node small">head</span><span class="arrow"></span><span class="node small green">a</span><span class="arrow"></span><span class="node small violet">b</span><span class="arrow"></span><span class="node small orange">c</span><span class="arrow"></span><span class="node small violet">b</span>
     </div>
@@ -249,15 +276,16 @@ public ListNode DetectCycle(ListNode head) {
     <div class="complexity"><span>Detect O(n)</span><span>Entrance O(n)</span><span>Space O(1)</span></div>
   </div></details>
   <details class="card"><summary>Why intersection length logic works <span class="badge tradeoff">Explain</span></summary><div class="inner">
-    <p>Let <code>a</code> be nodes before the cycle, <code>b</code> the distance from entrance to meeting point, and <code>c</code> the remaining cycle length. Meeting yields a relationship on multiples of <code>c</code>. Resetting one pointer to head and moving both 1 step makes them meet at distance <code>a</code> from the entrance.</p>
+    <p>At the meeting, slow has walked t steps and fast has walked 2t. Their difference t is a multiple of the cycle length. If the entrance is a steps from the head, walking a more steps from the meeting lands at the entrance too. Reset one pointer to the head and walk both together.to meeting point, and <code>c</code> the remaining cycle length. Meeting yields a relationship on multiples of <code>c</code>. Resetting one pointer to head and moving both 1 step makes them meet at distance <code>a</code> from the entrance.</p>
   </div></details>
 </section>
 
 <section class="topic" id="merge">
   <h2>6. Merge and partition patterns</h2>
   <p class="tldr">Use two sorted inputs or a partition tail; never lose the current node's successor.</p>
-  <details class="card" open><summary>Merge two sorted lists <span class="badge pattern">Pattern</span></summary><div class="inner">
-<pre><code>public ListNode MergeTwo(ListNode l1, ListNode l2) {
+  <details class="card"><summary>Merge two sorted lists</summary><div class="inner">
+<pre><code>// Both lists must be sorted, acyclic and share no nodes.
+public ListNode MergeTwo(ListNode l1, ListNode l2) {
     ListNode dummy = new ListNode(0);
     ListNode tail = dummy;
     while (l1 != null &amp;&amp; l2 != null) {
@@ -282,7 +310,7 @@ public ListNode DetectCycle(ListNode head) {
       <li>Heap is more predictable for incremental inputs; D&amp;C rewires nodes and minimizes extra heap state.</li>
     </ul>
   </div></details>
-  <details class="card"><summary>Partition around a value <span class="badge pattern">Pattern</span></summary><div class="inner">
+  <details class="card"><summary>Partition around a value</summary><div class="inner">
 <pre><code>public ListNode Partition(ListNode head, int x) {
     ListNode small = new ListNode(0), large = new ListNode(0);
     ListNode s = small, l = large;
@@ -302,7 +330,7 @@ public ListNode DetectCycle(ListNode head) {
 <section class="topic" id="sentinel">
   <h2>7. Dummy/sentinel nodes</h2>
   <p class="tldr">A dummy removes the “head may change” branch without hiding return correctness.</p>
-  <details class="card" open><summary>When sentinels help <span class="badge pattern">Pattern</span></summary><div class="inner">
+  <details class="card"><summary>When sentinels help</summary><div class="inner">
     <div class="diagram" aria-label="dummy node diagram">
       <span class="node orange small">dummy</span><span class="arrow"></span><span class="node small">head</span><span class="arrow"></span><span class="node small">node 2</span><span class="arrow"></span><span class="node small">null</span>
     </div>
@@ -327,9 +355,9 @@ public ListNode DetectCycle(ListNode head) {
 </section>
 
 <section class="topic" id="pitfalls">
-  <h2>8. Pitfalls interviewers probe</h2>
+  <h2>8. Pointer checks</h2>
   <p class="tldr">The bug is usually a missing state update, not the headline algorithm.</p>
-  <details class="card" open><summary>Checklist before you submit <span class="badge must">Must check</span></summary><div class="inner">
+  <details class="card"><summary>Checklist before you submit</summary><div class="inner">
     <div class="tw"><table class="mini">
       <tr><th>Pitfall</th><th>Correct defensive check</th></tr>
       <tr><td>Losing the next pointer</td><td>Save <code>next</code> before changing <code>curr.next</code>.</td></tr>
@@ -349,7 +377,7 @@ public ListNode DetectCycle(ListNode head) {
 <section class="topic" id="complexity">
   <h2>9. Complexity and 30-second answer plan</h2>
   <p class="tldr">Narrate invariant, time, auxiliary space, and the one risky edge case.</p>
-  <details class="card" open><summary>Complexity reference <span class="badge tradeoff">Reference</span></summary><div class="inner">
+  <details class="card"><summary>Complexity reference</summary><div class="inner">
     <table class="mini"><tr><th>Operation / pattern</th><th>Time</th><th>Auxiliary space</th></tr>
       <tr><td>Traversal</td><td>O(n)</td><td>O(1)</td></tr>
       <tr><td>Find at index / search</td><td>O(n)</td><td>O(1)</td></tr>
@@ -370,7 +398,7 @@ public ListNode DetectCycle(ListNode head) {
   </div></details>
 </section>
 
-<footer>Offline linked-list revision sheet · C# snippets use class-based node pointers; no external resources or runtime scripts.</footer>
+<footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </main>
 </body>
 </html>

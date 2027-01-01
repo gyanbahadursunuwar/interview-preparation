@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T1l5Lzj52YOb+0zD1yZR0ccVIh8Z2ja0yNIt8hCsC6A='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ozR53srmXovsfEl1IxOhl9qy2jvK2/r3Q+kdhWgvX+U='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLD / Object-Oriented Design — Software Engineering Prep</title>
 <style>
 :root{
-  --bg:#f7f9fc; --panel:#ffffff; --ink:#172033; --muted:#617086; --line:#dbe3ef;
-  --blue:#2563eb; --green:#12805c; --orange:#b95d05; --red:#b42318; --violet:#6d28d9;
-  --soft-blue:#e8f0ff; --soft-green:#e8f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
-  --code-bg:#0f172a; --code-ink:#e2e8f0; --shadow:0 10px 30px rgba(18,31,54,.07);
+  --bg:#f8f8fc; --panel:#ffffff; --ink:#191932; --muted:#596078; --line:#dfdfeb;
+  --blue:#5140bc; --green:#067056; --orange:#995007; --red:#b42318; --violet:#6d28d9;
+  --soft-blue:#eeedff; --soft-green:#e1f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
+  --code-bg:#1b1b33; --code-ink:#e2e8f0; --shadow:none;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
@@ -73,14 +73,55 @@ li{margin:4px 0}
 footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
 @media (max-width:640px){.shell{padding:16px 12px 60px}.card>summary{font-size:14.5px}}
 @media print{.toolbar,nav.chips{display:none}.card,details.fold{border:1px solid #bbb}details[open] summary~*{display:block}}
+
+/* Study layout */
+[hidden]{display:none!important}
+:root{--tint:#ffd9df;--accent:#a12b56}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+details.card>summary:hover{color:var(--accent)}
+details.fold{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+details.fold>summary{padding:11px 2px}
+details.fold>.fold-body{padding:0 4px 12px;font-size:15px}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
+
+.shell>section{scroll-margin-top:76px}
+.shell>.toolbar{gap:8px;border:0;margin:0 0 8px}
+.toolbar :is(input[type=search],button){border-radius:10px;min-height:40px}
+.toolbar button:hover{color:white;background:var(--accent);border-color:var(--accent)}
+.toolbar .progress{color:var(--accent);padding:6px 11px;background:var(--tint);border-radius:8px}
+details.card:has(input.done:checked)>summary{box-shadow:inset 4px 0 #12805c}
+.done-box{cursor:pointer}
+@media(max-width:640px){.shell>.toolbar{position:static}.toolbar input[type=search]{flex-basis:100%}.toolbar button{padding:5px 8px}.toolbar .progress{font-size:12px;padding:4px}.shell>section{scroll-margin-top:12px}}
 </style>
 </head>
 <body data-progress-key="interview-lld-v1">
 <main class="shell">
+<div class="crumbs"><a href="../index.html">← All guides</a></div>
 <header class="top">
-  <h1>LLD / Object-Oriented Design — Software Engineering Prep</h1>
-  <p class="subtitle">Low-Level Design and machine coding in C#: how to run the interview, SOLID and the design patterns that actually come up, then the 13 classic design problems worked twice — a plain working model and an interview-grade version.</p>
-  <div class="howto"><strong>How to use:</strong> Try each problem yourself first — say the requirements out loud, sketch entities on paper, then compare. Open the <em>Hints</em> only when stuck, then the <em>Design walkthrough</em>, then the solutions. Tick <em>Done</em> to track progress (saved in your browser).</div>
+  <h1>Low-level design in C#</h1>
+  <p class="subtitle">Sketch the objects, name the rule they must protect, then compare two designs for each of 13 problems.</p>
+  <div class="howto">Examples use C# 13 and .NET 9 or later. Each alternative reuses unchanged types from the baseline. Treat the snippets as design sketches.</div>
 </header>
 
 <div class="toolbar">
@@ -90,6 +131,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <span class="progress" id="progress">0 done</span>
 </div>
 
+<p id="noResults" role="status" hidden>No matches. Try a shorter search or clear the filter.</p>
 <nav class="chips" id="chips">
   <a href="#sec-foundations">Foundations</a>
   <a href="#sec-patterns">Design patterns</a>
@@ -98,17 +140,16 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
 
 <section class="topic" id="sec-foundations">
   <h2>1. Foundations</h2>
-  <p class="tldr">The process and vocabulary you are graded on — learn these once, then reuse them in every problem below.</p>
   <details class="card" data-id="found-process">
     <summary>
       How to run a 45-minute LLD interview
       <span class="badge pattern">Interview process</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">In an LLD / machine-coding round you get a small system (parking lot, expense sharing, ticket booking) and 40–60 minutes. You are graded on how you structure the problem and how your design absorbs the follow-up requirement — not on finishing every method.</p>
+      <p class="statement">How would you turn a 45-minute parking lot prompt into one working flow and a test for the next requirement?</p>
 
-      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+      <details class="fold hint"><summary>Questions to consider</summary><div class="fold-body">
         <ul>
           <li>Do you agree on scope before coding?</li>
           <li>Can you name entities with one clear responsibility each?</li>
@@ -119,17 +160,16 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
       </div></details>
 
       <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
-        <p>Run the same seven steps every time and say their names out loud.</p>
+        <p>Use the first few minutes to agree on the core flow.</p>
         <ol>
           <li><strong>Clarify requirements</strong> (≈5 min). Ask questions, write down 5–8 agreed <strong>use cases</strong>, park what is out of scope.</li>
-          <li>Identify <strong>entities</strong>. Nouns in the requirements become classes, verbs become methods.</li>
+          <li>Identify <strong>entities</strong>. Group state with the operations that protect it.</li>
           <li>Decide <strong>relationships</strong>: has-a or is-a for each pair. Default to has-a (composition). Sketch a quick <strong>class diagram</strong>.</li>
           <li>Define <strong>interfaces</strong> first. Write the public API (<code>ParkVehicle</code>, <code>UnparkVehicle</code>) before any body; the interviewer judges the design through this surface.</li>
           <li>Pick <strong>patterns</strong> only where variation is expected (pricing rules, allocation rules). One justified pattern beats five decorative ones.</li>
           <li>Code the core flow. One happy path working end to end beats ten half-written classes.</li>
           <li>Walk one extension. Show exactly where the next requirement plugs in.</li>
         </ol>
-        <div class="callout"><strong>What SDE-2 is graded on:</strong> <strong>extensibility</strong> (new requirement = new class, not edits everywhere), SOLID usage (SRP, OCP, DIP), <strong>testability</strong> (interfaces and injected dependencies, no hidden statics) and concurrency awareness (name the shared state and how you protect it).</div>
       </div></details>
 
       <details class="fold sol"><summary>C# example</summary><div class="fold-body">
@@ -157,10 +197,9 @@ public sealed class ParkingLot(ISpotAllocationStrategy allocator, IPricingStrate
         throw new NotImplementedException();
     }
 }</code></pre>
-        <p>Before writing any logic you have shown DIP, two Strategy seams and a testable class. That is the first-ten-minutes impression you want.</p>
       </div></details>
 
-      <details class="fold sol2"><summary>Common mistakes &amp; senior points</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Pitfalls and trade-offs</summary><div class="fold-body">
         <p><strong>Common mistakes:</strong></p>
         <ul>
           <li>Coding with zero written requirements, then discovering the interviewer wanted something else.</li>
@@ -169,7 +208,7 @@ public sealed class ParkingLot(ISpotAllocationStrategy allocator, IPricingStrate
           <li>A god class (<code>ParkingLotManager</code> doing allocation, pricing, persistence, printing).</li>
           <li>Staying silent about concurrency where it is the point (booking, rate limiter).</li>
         </ul>
-        <p><strong>Senior points that stand out:</strong></p>
+        <p><strong>Design checks</strong></p>
         <ul>
           <li>Speak trade-offs aloud: "pricing goes behind an interface because it changes per lot; the ticket stays concrete because it is stable."</li>
           <li>Apply YAGNI: name the extension points you deliberately skipped and why.</li>
@@ -182,12 +221,12 @@ public sealed class ParkingLot(ISpotAllocationStrategy allocator, IPricingStrate
     <summary>
       SOLID in C# — violation → fix for each letter
       <span class="badge pattern">SOLID</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">SOLID is the vocabulary interviewers use to score your design. Know each letter as one plain sentence, and be able to show a tiny violation and its fix in a few lines of C#.</p>
+      <p class="statement">For each principle, identify what would force a class to change. Which dependency or responsibility would you move?</p>
 
-      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+      <details class="fold hint"><summary>Questions to consider</summary><div class="fold-body">
         <ul>
           <li>Can you show OCP in code, not just recite it?</li>
           <li>Can you spot an LSP break (the Square/Rectangle trap)?</li>
@@ -272,7 +311,7 @@ public class CheckoutService(IOrderRepo repo)   // SQL, in-memory, or fake
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Common mistakes &amp; senior points</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Pitfalls and trade-offs</summary><div class="fold-body">
         <p><strong>Common mistakes:</strong></p>
         <ul>
           <li>Reciting definitions, then writing a god class two minutes later.</li>
@@ -280,7 +319,7 @@ public class CheckoutService(IOrderRepo repo)   // SQL, in-memory, or fake
           <li>Inheriting for code reuse (how LSP breaks sneak in). Inherit for substitutability, compose for reuse.</li>
           <li>Interface-per-class dogma. Add an interface only where a second implementation or a test fake is plausible.</li>
         </ul>
-        <p><strong>Senior points:</strong></p>
+        <p><strong>Design checks</strong></p>
         <ul>
           <li>SOLID is a lens, not a law: "for this problem size I'd keep one class; if requirements grow, here is the split."</li>
           <li>Sell DIP through testing: "with <code>IOrderRepo</code> injected, my unit test runs in milliseconds with a fake."</li>
@@ -293,7 +332,7 @@ public class CheckoutService(IOrderRepo repo)   // SQL, in-memory, or fake
     <summary>
       Abstract Factory
       <span class="badge pattern">Creational</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark Abstract Factory done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark Abstract Factory done">Done</label>
     </summary>
     <div class="inner">
       <p class="statement">An Abstract Factory creates a family of related objects through one contract. It keeps products that need to match, such as a button and a text box from the same theme, together.</p>
@@ -314,7 +353,7 @@ public class LightUiFactory : IUiFactory { public IButton MakeButton() =&gt; new
     <summary>
       State, Command, and Chain of Responsibility
       <span class="badge pattern">Behavioral</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark State, Command, and Chain of Responsibility done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark State, Command, and Chain of Responsibility done">Done</label>
     </summary>
     <div class="inner">
       <p class="statement">State delegates behavior to the current lifecycle phase. Command packages an action so it can be queued or undone. Chain of Responsibility passes a request through handlers until one accepts it.</p>
@@ -368,7 +407,7 @@ public class Manager : Approver
     <summary>
       Facade, Composite, Proxy, and composition
       <span class="badge pattern">Structural</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark Facade, Composite, Proxy, and composition done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark Facade, Composite, Proxy, and composition done">Done</label>
     </summary>
     <div class="inner">
       <p class="statement">Facade gives callers one entry point to a subsystem. Composite exposes a common interface for individual objects and groups. Proxy controls access to an object. Composition lets you assemble behavior from collaborators.</p>
@@ -421,12 +460,12 @@ public class Car(IEngine engine)                       // turbo/electric chosen 
     <summary>
       Concurrency in LLD — locks, thread-safe singletons, optimistic vs pessimistic
       <span class="badge pattern">Concurrency</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Almost every machine-coding problem has a "two users at the same time" follow-up: two riders book the last seat, two threads hit the rate limiter, two requests increment a counter. You are graded on naming the shared state and protecting it with the smallest correct tool.</p>
+      <p class="statement">Two buyers request the last seat. Which check and update must happen together, and where should the lock live?</p>
 
-      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+      <details class="fold hint"><summary>Questions to consider</summary><div class="fold-body">
         <ul>
           <li>Can you point at the exact <strong>shared mutable state</strong> (the seat map, the token count, the inventory row)?</li>
           <li>Do you know <code>lock</code> vs <code>Interlocked</code> vs <code>ConcurrentDictionary</code> vs <code>SemaphoreSlim</code> — and that <code>lock</code> cannot span an <code>await</code>?</li>
@@ -450,8 +489,10 @@ public class Car(IEngine engine)                       // turbo/electric chosen 
       </div></details>
 
       <details class="fold sol"><summary>C# example</summary><div class="fold-body">
-        <p>The booking follow-up, three ways — say which one you would pick and why:</p>
-        <pre><code>public enum SeatState { Free, Held, Booked }
+        <p>Choose the protection that matches the shared state.</p>
+        <pre><code>using System.Runtime.CompilerServices; // StrongBox&lt;T&gt;
+
+public enum SeatState { Free, Held, Booked }
 
 // 1. In-memory, per-seat lock: fine for a single process (interview model)
 public sealed class Seat(int id)
@@ -471,7 +512,7 @@ public sealed class Seat(int id)
     }
 }
 
-// 2. Per-key state without a global lock: a token bucket per user
+// 2. Per-key state without a global lock: a counter per user
 public sealed class PerUserCounter
 {
     private readonly ConcurrentDictionary&lt;string, StrongBox&lt;int&gt;&gt; _counts = new();
@@ -507,7 +548,7 @@ public sealed class IdGenerator
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Common mistakes &amp; senior points</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Pitfalls and trade-offs</summary><div class="fold-body">
         <p><strong>Common mistakes:</strong></p>
         <ul>
           <li>Check-then-act without a lock: <code>if (seat.IsFree) seat.Book();</code> — two threads both pass the check.</li>
@@ -515,7 +556,7 @@ public sealed class IdGenerator
           <li>Holding a lock across <code>await</code> (compile error) or across a database call (slow, deadlock-prone).</li>
           <li>One global <code>lock</code> around the whole service — correct but serializes everything.</li>
         </ul>
-        <p><strong>Senior points that stand out:</strong></p>
+        <p><strong>Design checks</strong></p>
         <ul>
           <li>"In memory I'd lock per seat; in the real system the database row with a version column is the lock, and a hold has a TTL so abandoned carts free the seat."</li>
           <li>"Across multiple instances an in-process lock is useless — I'd use the DB, or a Redis lock with expiry for short critical sections."</li>
@@ -529,12 +570,12 @@ public sealed class IdGenerator
     <summary>
       Relationships &amp; class diagrams — is-a, has-a, composition vs aggregation, enums vs classes
       <span class="badge pattern">Modeling</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Before any code, the interviewer wants a quick sketch: boxes, arrows, multiplicities. Getting the <em>kind</em> of relationship right (and saying its name) is a cheap, strong signal.</p>
+      <p class="statement">Sketch the objects and their relationships. Which objects own others, and how many can exist at each end?</p>
 
-      <details class="fold hint"><summary>What interviewers probe</summary><div class="fold-body">
+      <details class="fold hint"><summary>Questions to consider</summary><div class="fold-body">
         <ul>
           <li>Inheritance vs composition: do you default to has-a and justify every is-a?</li>
           <li>Composition vs aggregation: does the part die with the whole (<code>Order</code> → <code>OrderLine</code>) or outlive it (<code>Course</code> → <code>Student</code>)?</li>
@@ -617,7 +658,7 @@ public sealed class FlatLateFee : ILateFeePolicy { public decimal FeeFor(int d) 
 public sealed class CappedLateFee : ILateFeePolicy { public decimal FeeFor(int d) =&gt; Math.Min(d * 2m, 50m); }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Common mistakes &amp; senior points</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Pitfalls and trade-offs</summary><div class="fold-body">
         <p><strong>Common mistakes:</strong></p>
         <ul>
           <li>Inheritance for code reuse only (<code>Manager : Employee</code> that breaks when an employee becomes a manager): roles are has-a.</li>
@@ -625,7 +666,7 @@ public sealed class CappedLateFee : ILateFeePolicy { public decimal FeeFor(int d
           <li>A <code>switch</code> on an enum in five places: the enum should have been a type with polymorphic behaviour (or a strategy map).</li>
           <li>Drawing 15 boxes before agreeing the 5 core entities.</li>
         </ul>
-        <p><strong>Senior points that stand out:</strong></p>
+        <p><strong>Design checks</strong></p>
         <ul>
           <li>Say multiplicities while drawing: "one book, many copies; a copy has at most one active loan".</li>
           <li>Name the aggregate root: "all changes to copies go through <code>Book</code>; <code>Library.Lend</code> is the transaction boundary".</li>
@@ -638,18 +679,17 @@ public sealed class CappedLateFee : ILateFeePolicy { public decimal FeeFor(int d
 
 <section class="topic" id="sec-patterns">
   <h2>2. Design patterns</h2>
-  <p class="tldr">Each card defines the pattern, describes the problem it solves, and sketches the C# structure. Use the interview explanation to practice describing how the pieces work together.</p>
 
   <details class="card" data-id="pattern-repository">
     <summary>
       Repository Pattern
       <span class="badge pattern">Data access</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark repository done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark repository done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> A repository exposes domain-oriented methods for loading and saving entities. The implementation owns the storage details.</p>
-      <p class="statement"><strong>Problem it solves.</strong> Queries and persistence code can clutter business logic and make tests depend on a database. A repository gives the service a small contract and lets tests supply an in-memory implementation.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">A repository exposes domain-oriented methods for loading and saving entities. The implementation owns the storage details.</p>
+      <p class="statement">Queries and persistence code can clutter business logic and make tests depend on a database. A repository gives the service a small contract and lets tests supply an in-memory implementation.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public record Order(int Id, decimal Total);
 
 public interface IOrderRepository
@@ -672,7 +712,8 @@ public sealed class OrderService(IOrderRepository orders)
         orders.Find(id)?.Total
         ?? throw new KeyNotFoundException($"Order {id} was not found.");
 }</code></pre>
-      <p class="callout"><strong>In an interview.</strong> <code>OrderService</code> depends on <code>IOrderRepository</code>. A database-backed repository and the in-memory test implementation can both satisfy that contract.</p>
+      <p class="callout"><code>OrderService</code> depends on <code>IOrderRepository</code>. A database-backed repository and the in-memory test implementation can both satisfy that contract.</p>
+      </div></details>
     </div>
   </details>
 
@@ -680,12 +721,12 @@ public sealed class OrderService(IOrderRepository orders)
     <summary>
       Factory Pattern
       <span class="badge pattern">Creational</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark factory done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark factory done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> A factory centralizes object creation and returns a shared abstraction. This example uses a simple factory to choose the concrete provider at runtime.</p>
-      <p class="statement"><strong>Problem it solves.</strong> When several callers choose and construct providers themselves, adding a provider can scatter changes across the application. The factory localizes the selection and setup.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">A factory centralizes object creation and returns a shared abstraction. This example uses a simple factory to choose the concrete provider at runtime.</p>
+      <p class="statement">When several callers choose and construct providers themselves, adding a provider can scatter changes across the application. The factory localizes the selection and setup.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public enum Channel { Email, Sms }
 
 public interface INotifier
@@ -714,7 +755,8 @@ public static class NotifierFactory
 }
 
 // NotifierFactory.Create(Channel.Sms).Send("Order shipped");</code></pre>
-      <p class="callout"><strong>In an interview.</strong> The caller selects a channel and works with <code>INotifier</code>. The factory decides which concrete class to create.</p>
+      <p class="callout">The caller selects a channel and works with <code>INotifier</code>. The factory decides which concrete class to create.</p>
+      </div></details>
     </div>
   </details>
 
@@ -722,12 +764,12 @@ public static class NotifierFactory
     <summary>
       Singleton Pattern
       <span class="badge pattern">Creational</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark singleton done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark singleton done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> A Singleton restricts construction to one instance within the application process and provides a shared access point.</p>
-      <p class="statement"><strong>Problem it solves.</strong> Repeatedly building an expensive shared resource wastes work and memory. For example, one immutable configuration snapshot can serve all callers in the process.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">A Singleton restricts construction to one instance within the application process and provides a shared access point.</p>
+      <p class="statement">Repeatedly building an expensive shared resource wastes work and memory. For example, one immutable configuration snapshot can serve all callers in the process.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public sealed class AppConfig
 {
     private static readonly Lazy&lt;AppConfig&gt; Shared = new(() =&gt; new AppConfig());
@@ -739,7 +781,8 @@ public static class NotifierFactory
 }
 
 // var config = AppConfig.Instance;</code></pre>
-      <p class="callout"><strong>In an interview.</strong> The private constructor controls creation, and <code>Lazy&lt;T&gt;</code> initializes the instance safely on first access. A DI singleton lifetime is another way to share one instance per container while keeping dependencies explicit.</p>
+      <p class="callout">The private constructor controls creation, and <code>Lazy&lt;T&gt;</code> initializes the instance safely on first access. A DI singleton lifetime is another way to share one instance per container while keeping dependencies explicit.</p>
+      </div></details>
     </div>
   </details>
 
@@ -747,12 +790,12 @@ public static class NotifierFactory
     <summary>
       Strategy Pattern
       <span class="badge pattern">Behavioral</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark strategy done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark strategy done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> Strategy puts interchangeable algorithms behind one interface. A caller or composition root supplies a concrete algorithm to the object that uses it.</p>
-      <p class="statement"><strong>Problem it solves.</strong> A growing set of pricing, ranking, or routing rules can turn one method into a long chain of conditionals. Separate strategies let each algorithm evolve and be tested independently.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">Strategy puts interchangeable algorithms behind one interface. A caller or composition root supplies a concrete algorithm to the object that uses it.</p>
+      <p class="statement">A growing set of pricing, ranking, or routing rules can turn one method into a long chain of conditionals. Separate strategies let each algorithm evolve and be tested independently.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public interface IParkingPricing
 {
     decimal Calculate(TimeSpan duration);
@@ -775,7 +818,8 @@ public sealed class Checkout(IParkingPricing pricing)
 }
 
 // var checkout = new Checkout(new HourlyPricing());</code></pre>
-      <p class="callout"><strong>In an interview.</strong> <code>Checkout</code> delegates the calculation to <code>IParkingPricing</code>. Swapping in <code>FlatRatePricing</code> changes the rule without editing checkout.</p>
+      <p class="callout"><code>Checkout</code> delegates the calculation to <code>IParkingPricing</code>. Swapping in <code>FlatRatePricing</code> changes the rule without editing checkout.</p>
+      </div></details>
     </div>
   </details>
 
@@ -783,12 +827,12 @@ public sealed class Checkout(IParkingPricing pricing)
     <summary>
       Observer Pattern
       <span class="badge pattern">Behavioral</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark observer done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark observer done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> Observer lets subscribers register with a publisher and receive a notification when an event occurs. C# events provide an in-process implementation.</p>
-      <p class="statement"><strong>Problem it solves.</strong> If shipping code calls email, metrics, and audit services directly, adding another reaction requires editing shipping. An event lets each subscriber add its own reaction.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">Observer lets subscribers register with a publisher and receive a notification when an event occurs. C# events provide an in-process implementation.</p>
+      <p class="statement">If shipping code calls email, metrics, and audit services directly, adding another reaction requires editing shipping. An event lets each subscriber add its own reaction.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public sealed class OrderService
 {
     public event Action&lt;int&gt;? OrderShipped;
@@ -810,7 +854,8 @@ public static class ShippingExample
         orders.Ship(42);
     }
 }</code></pre>
-      <p class="callout"><strong>In an interview.</strong> <code>OrderService</code> publishes once, and both handlers respond. C# event handlers run synchronously. Short-lived subscribers should unsubscribe from long-lived publishers when they are done.</p>
+      <p class="callout"><code>OrderService</code> publishes once, and both handlers respond. C# event handlers run synchronously. Short-lived subscribers should unsubscribe from long-lived publishers when they are done.</p>
+      </div></details>
     </div>
   </details>
 
@@ -818,12 +863,12 @@ public static class ShippingExample
     <summary>
       Builder Pattern
       <span class="badge pattern">Creational</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark builder done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark builder done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> A builder assembles an object in named steps. <code>Build()</code> validates the accumulated options and returns the finished object.</p>
-      <p class="statement"><strong>Problem it solves.</strong> Constructors with many optional parameters or repeated overloads make call sites difficult to read. Named steps show which options matter and give construction rules one home.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">A builder assembles an object in named steps. <code>Build()</code> validates the accumulated options and returns the finished object.</p>
+      <p class="statement">Constructors with many optional parameters or repeated overloads make call sites difficult to read. Named steps show which options matter and give construction rules one home.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public record Report(string Title, string Format, bool IncludeCharts);
 
 public sealed class ReportBuilder
@@ -860,7 +905,8 @@ public sealed class ReportBuilder
 }
 
 // var report = new ReportBuilder().WithTitle("Sales").IncludeCharts().Build();</code></pre>
-      <p class="callout"><strong>In an interview.</strong> The builder holds the options while the caller configures the report. <code>Build()</code> checks the required title and produces a separate report.</p>
+      <p class="callout">The builder holds the options while the caller configures the report. <code>Build()</code> checks the required title and produces a separate report.</p>
+      </div></details>
     </div>
   </details>
 
@@ -868,12 +914,12 @@ public sealed class ReportBuilder
     <summary>
       Adapter Pattern
       <span class="badge pattern">Structural</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark adapter done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark adapter done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> An adapter implements the interface your application expects and translates calls and results to and from an incompatible API.</p>
-      <p class="statement"><strong>Problem it solves.</strong> External systems often use different method names, data formats, or status codes. Keeping the translation in one adapter prevents those details from spreading through application code.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">An adapter implements the interface your application expects and translates calls and results to and from an incompatible API.</p>
+      <p class="statement">External systems often use different method names, data formats, or status codes. Keeping the translation in one adapter prevents those details from spreading through application code.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public record TrackingStatus(bool Delivered);
 
 public interface IShipmentTracker
@@ -896,7 +942,8 @@ public sealed class LegacyCarrierApi
 {
     public string Lookup(string shipmentNumber) =&gt; "DLV";
 }</code></pre>
-      <p class="callout"><strong>In an interview.</strong> The application calls <code>IShipmentTracker</code> and receives its own <code>TrackingStatus</code>. The adapter understands the carrier’s <code>DLV</code> code.</p>
+      <p class="callout">The application calls <code>IShipmentTracker</code> and receives its own <code>TrackingStatus</code>. The adapter understands the carrier’s <code>DLV</code> code.</p>
+      </div></details>
     </div>
   </details>
 
@@ -904,12 +951,12 @@ public sealed class LegacyCarrierApi
     <summary>
       Decorator Pattern
       <span class="badge pattern">Structural</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark decorator done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark decorator done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> A decorator wraps an object and implements the same interface. It delegates to the wrapped object and adds behavior around the call.</p>
-      <p class="statement"><strong>Problem it solves.</strong> Logging, caching, or other optional behavior can clutter the core class or lead to a subclass for every combination. Wrappers let callers compose those behaviors independently.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">A decorator wraps an object and implements the same interface. It delegates to the wrapped object and adds behavior around the call.</p>
+      <p class="statement">Logging, caching, or other optional behavior can clutter the core class or lead to a subclass for every combination. Wrappers let callers compose those behaviors independently.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public interface IReportExporter
 {
     void Export(string report);
@@ -931,7 +978,8 @@ public sealed class LoggingReportExporter(IReportExporter inner) : IReportExport
 }
 
 // IReportExporter exporter = new LoggingReportExporter(new ConsoleReportExporter());</code></pre>
-      <p class="callout"><strong>In an interview.</strong> The caller still uses <code>IReportExporter</code>. The wrapper adds logging and delegates the export to whichever implementation it wraps.</p>
+      <p class="callout">The caller still uses <code>IReportExporter</code>. The wrapper adds logging and delegates the export to whichever implementation it wraps.</p>
+      </div></details>
     </div>
   </details>
 
@@ -939,12 +987,12 @@ public sealed class LoggingReportExporter(IReportExporter inner) : IReportExport
     <summary>
       CQRS (Command Query Responsibility Segregation)
       <span class="badge pattern">Architecture</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark cqrs done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark cqrs done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> CQRS separates operations that change state (commands) from operations that retrieve data (queries), with a model tailored to each side.</p>
-      <p class="statement"><strong>Problem it solves.</strong> A single model can struggle to serve both write-side business rules and efficient reads. Separating them lets the write side enforce rules and the read side return purpose-built views. Each side can be tuned and, when deployed separately, scaled independently.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">CQRS separates operations that change state (commands) from operations that retrieve data (queries), with a model tailored to each side.</p>
+      <p class="statement">A single model can struggle to serve both write-side business rules and efficient reads. Separating them lets the write side enforce rules and the read side return purpose-built views. Each side can be tuned and, when deployed separately, scaled independently.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>public record RenameOrder(int OrderId, string Title);
 public record GetOrderSummary(int OrderId);
 public record OrderSummary(int Id, string Title);
@@ -973,7 +1021,8 @@ public sealed class GetOrderSummaryHandler(Dictionary&lt;int, Order&gt; store)
     public OrderSummary Handle(GetOrderSummary query) =&gt;
         new(query.OrderId, store[query.OrderId].Title);
 }</code></pre>
-      <p class="callout"><strong>In an interview.</strong> The command goes through the domain model to enforce a rule. The query returns a read DTO. Both handlers can share a store, as they do here. An asynchronously updated read store can lag behind writes. <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs">Microsoft’s CQRS pattern</a>.</p>
+      <p class="callout">The command goes through the domain model to enforce a rule. The query returns a read DTO. Both handlers can share a store, as they do here. An asynchronously updated read store can lag behind writes. <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs">Microsoft’s CQRS pattern</a>.</p>
+      </div></details>
     </div>
   </details>
 
@@ -981,12 +1030,12 @@ public sealed class GetOrderSummaryHandler(Dictionary&lt;int, Order&gt; store)
     <summary>
       Circuit Breaker Pattern
       <span class="badge pattern">Resilience</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="Mark circuit breaker done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="Mark circuit breaker done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement"><strong>What it is.</strong> A circuit breaker monitors calls to a dependency. It opens when failures cross a threshold, fails fast during a cooldown, then allows a probe to test recovery.</p>
-      <p class="statement"><strong>Problem it solves.</strong> Repeated calls to an unhealthy service can build up latency and tie up resources, spreading the failure to healthy parts of the system. Failing fast limits that impact and gives the dependency time to recover.</p>
-      <p class="statement"><strong>C# structure</strong></p>
+      <p class="statement">A circuit breaker monitors calls to a dependency. It opens when failures cross a threshold, fails fast during a cooldown, then allows a probe to test recovery.</p>
+      <p class="statement">Repeated calls to an unhealthy service can build up latency and tie up resources, spreading the failure to healthy parts of the system. Failing fast limits that impact and gives the dependency time to recover.</p>
+      <details class="fold sol"><summary>C# example</summary><div class="fold-body">
       <pre><code>using Polly;
 using Polly.CircuitBreaker;
 
@@ -1012,24 +1061,24 @@ public sealed class InventoryClient(HttpClient http)
             async ct =&gt; await http.GetAsync("/inventory", ct),
             cancellationToken);
 }</code></pre>
-      <p class="callout"><strong>In an interview.</strong> In the closed state, calls go through. The open state rejects calls immediately. In the half-open state, a successful probe closes the circuit and a failed probe reopens it. This Polly v8 example wraps a client configured with the inventory service’s base address. <a href="https://www.pollydocs.org/strategies/circuit-breaker.html">Polly circuit breaker documentation</a>.</p>
+      <p class="callout">In the closed state, calls go through. The open state rejects calls immediately. In the half-open state, a successful probe closes the circuit and a failed probe reopens it. This Polly v8 example wraps a client configured with the inventory service’s base address. <a href="https://www.pollydocs.org/strategies/circuit-breaker.html">Polly circuit breaker documentation</a>.</p>
+      </div></details>
     </div>
   </details>
 </section>
 
 <section class="topic" id="sec-problems">
   <h2>3. Design problems</h2>
-  <p class="tldr">The classic machine-coding questions. Each card gives agreed requirements, a design walkthrough, a straightforward working model, and the refined version interviewers reward.</p>
   <details class="card" data-id="prob-parking-lot">
     <summary>
       Parking Lot
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Strategy</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design a multi-floor parking lot that parks bikes, cars and trucks, issues a ticket at entry, and charges at exit. The interviewer wants clean entities plus two swappable rules: which spot to give, and what to charge.</p>
+      <p class="statement">Assign spots across floors, issue tickets and charge at exit. How can allocation and pricing vary independently?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>Vehicle types: bike, car, truck; spot sizes: small, medium, large</li>
@@ -1042,7 +1091,7 @@ public sealed class InventoryClient(HttpClient http)
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Several gates at once? (Decides whether allocation needs a lock.)</li>
           <li>Can a bike take a large spot, or only its own size?</li>
@@ -1052,7 +1101,7 @@ public sealed class InventoryClient(HttpClient http)
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Entities: <code>Vehicle</code>, <code>ParkingSpot</code>, <code>ParkingFloor</code>, <code>Ticket</code>, <code>ParkingLot</code>. Allocation and pricing change most, so each gets a Strategy interface. Active tickets in a dictionary by id; one lock across gates.</p>
       </div></details>
 
@@ -1069,8 +1118,8 @@ Vehicle : plate + VehicleType (enum, not subclasses)
 Ticket  : Vehicle + Spot + EntryTime  (facts needed at exit)</code></pre>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
-        <p>Flat list of spots, first-fit allocation, hard-coded hourly rates. Meets every requirement except "rules replaceable"; say so, then refine.</p>
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
+        <p>Start with one gate and a flat list of spots. First-fit allocation and hourly rates are fixed here.</p>
         <pre><code>public enum VehicleType { Bike, Car, Truck }
 public enum SpotSize    { Small, Medium, Large }
 
@@ -1082,8 +1131,18 @@ public class ParkingSpot(string id, SpotSize size)
     public SpotSize Size { get; } = size;
     public Vehicle? Parked { get; private set; }
     public bool IsFree =&gt; Parked is null;
-    public void Assign(Vehicle v) =&gt; Parked = v;
-    public void Release()         =&gt; Parked = null;
+    public bool Fits(VehicleType type) =&gt; Size &gt;= (type switch
+    {
+        VehicleType.Bike =&gt; SpotSize.Small,
+        VehicleType.Car =&gt; SpotSize.Medium,
+        _ =&gt; SpotSize.Large
+    });
+    internal void Assign(Vehicle v)
+    {
+        if (!IsFree || !Fits(v.Type)) throw new InvalidOperationException("Unavailable spot");
+        Parked = v;
+    }
+    internal void Release() =&gt; Parked = null;
 }
 
 public class Ticket
@@ -1099,17 +1158,11 @@ public class ParkingLot(IEnumerable&lt;ParkingSpot&gt; spots)
     private readonly List&lt;ParkingSpot&gt; _spots = [.. spots];
     private readonly Dictionary&lt;string, Ticket&gt; _active = new();
 
-    private static SpotSize MinSizeFor(VehicleType t) =&gt; t switch
-    {
-        VehicleType.Bike =&gt; SpotSize.Small,
-        VehicleType.Car  =&gt; SpotSize.Medium,
-        _                =&gt; SpotSize.Large
-    };
 
     public Ticket ParkVehicle(Vehicle v)
     {
         // first free spot big enough (enum order Small..Large makes &gt;= work)
-        var spot = _spots.FirstOrDefault(s =&gt; s.IsFree &amp;&amp; s.Size &gt;= MinSizeFor(v.Type))
+        var spot = _spots.FirstOrDefault(s =&gt; s.IsFree &amp;&amp; s.Fits(v.Type))
                    ?? throw new InvalidOperationException("Lot full");
         spot.Assign(v);
         var ticket = new Ticket { Vehicle = v, Spot = spot, EntryTimeUtc = DateTime.UtcNow };
@@ -1134,16 +1187,13 @@ public class ParkingLot(IEnumerable&lt;ParkingSpot&gt; spots)
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
-        <p>The two rules move behind interfaces, floors become first-class, a <code>Lock</code> makes two gates safe, and active tickets live in a <code>ConcurrentDictionary</code>.</p>
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
+        <p>One lock protects both ticket and spot changes. Keep pricing fast and local. If it fails, the ticket remains active.</p>
         <pre><code>public class ParkingFloor(int level, IReadOnlyList&lt;ParkingSpot&gt; spots)
 {
     public int Level { get; } = level;
     public IReadOnlyList&lt;ParkingSpot&gt; Spots { get; } = spots;
 }
-// ParkingSpot gains:
-//   public bool Fits(VehicleType t) =&gt; Size &gt;= (t switch
-//   { VehicleType.Bike =&gt; SpotSize.Small, VehicleType.Car =&gt; SpotSize.Medium, _ =&gt; SpotSize.Large });
 
 // ---- The two Strategy seams: the rules the business actually changes ----
 public interface ISpotAllocationStrategy
@@ -1175,7 +1225,7 @@ public class HourlyPricing : IPricingStrategy
 public class ParkingLot(IReadOnlyList&lt;ParkingFloor&gt; floors,
                         ISpotAllocationStrategy allocator, IPricingStrategy pricing)
 {
-    private readonly ConcurrentDictionary&lt;string, Ticket&gt; _active = new();
+    private readonly Dictionary&lt;string, Ticket&gt; _active = new();
     private readonly Lock _gate = new();   // serializes find-spot + assign
 
     public Ticket ParkVehicle(Vehicle v)
@@ -1193,14 +1243,18 @@ public class ParkingLot(IReadOnlyList&lt;ParkingFloor&gt; floors,
 
     public decimal UnparkVehicle(string ticketId)
     {
-        if (!_active.TryRemove(ticketId, out var t))     // atomic claim of the ticket
-            throw new KeyNotFoundException("Unknown or already-closed ticket");
-        var fee = pricing.Calculate(t, DateTime.UtcNow);
-        t.Spot.Release();
-        return fee;
+        lock (_gate)
+        {
+            if (!_active.TryGetValue(ticketId, out var t))
+                throw new KeyNotFoundException("Unknown or closed ticket");
+            var fee = pricing.Calculate(t, DateTime.UtcNow);
+            t.Spot.Release();
+            _active.Remove(ticketId);
+            return fee;
+        }
     }
 }</code></pre>
-        <p><strong>Interview tip:</strong> "EV spots" = spot data + a filtering allocation strategy; "slab pricing" = a new <code>IPricingStrategy</code>. Either way: new class, zero edits to <code>ParkingLot</code>.</p>
+        <p><strong>Follow-up</strong> "EV spots" = spot data + a filtering allocation strategy; "slab pricing" = a new <code>IPricingStrategy</code>. Either way: new class, zero edits to <code>ParkingLot</code>.</p>
       </div></details>
     </div>
   </details>
@@ -1209,10 +1263,10 @@ public class ParkingLot(IReadOnlyList&lt;ParkingFloor&gt; floors,
       Elevator System
       <span class="badge hard">Hard</span>
       <span class="badge pattern">State + Strategy</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design the control system for a building with several elevators: hall calls (up/down buttons on each floor), cabin calls (buttons inside the car), and a dispatcher that decides which car serves a call. The graded parts are the car's state machine and the scheduling algorithm.</p>
+      <p class="statement">Choose a car for each hall call, then serve its stops. Which decisions belong to the dispatcher and which belong to a car?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>N elevators, M floors; hall call = (floor, direction); cabin call = target floor</li>
@@ -1224,7 +1278,7 @@ public class ParkingLot(IReadOnlyList&lt;ParkingFloor&gt; floors,
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Simulated ticks or real time? (Ticks.)</li>
           <li>"Best car": nearest? least loaded? Does starvation matter?</li>
@@ -1234,7 +1288,7 @@ public class ParkingLot(IReadOnlyList&lt;ParkingFloor&gt; floors,
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Entities: <code>Elevator</code> (state machine owning its stops), <code>ElevatorController</code> (dispatches calls), <code>ISchedulingStrategy</code> (the "best car" policy). Two sorted sets per car, up-stops ascending and down-stops descending, <em>are</em> the SCAN/LOOK algorithm.</p>
       </div></details>
 
@@ -1251,7 +1305,7 @@ Elevator : Floor, State {Idle, MovingUp, MovingDown, DoorsOpen}
            SortedSet downStops (served max-&gt;min)</code></pre>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <p>One stop set per car, "serve the closest stop", nearest-car dispatch. It works, but cars yo-yo between distant requests; name that weakness yourself.</p>
         <pre><code>public enum Direction { Up, Down, Idle }
 
@@ -1287,8 +1341,8 @@ public class ElevatorController(int n)
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
-        <p>SCAN via two sorted sets, explicit states, pluggable dispatch, and a <code>Lock</code> so calls from many threads are safe.</p>
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
+        <p>LOOK keeps moving in the same direction past intermediate stops. This dispatch policy ranks cars by pending stops and distance, ignoring the requested direction.</p>
         <pre><code>public enum ElevatorState { Idle, MovingUp, MovingDown, DoorsOpen }
 
 public class Elevator(int id)
@@ -1303,28 +1357,22 @@ public class Elevator(int id)
 
     public void AddStop(int floor)
     {
-        if (floor == Floor) return;                      // already here
+        if (floor == Floor) { State = ElevatorState.DoorsOpen; return; }
         if (floor &gt; Floor) _upStops.Add(floor); else _downStops.Add(floor);
     }
 
-    public void Step()   // SCAN/LOOK: keep direction while work remains ahead, then reverse
+    private bool _goingUp = true; // keep direction while the doors are open
+
+    public void Step()
     {
-        if (State == ElevatorState.DoorsOpen) State = ElevatorState.Idle; // doors close
+        if (PendingCount == 0) { State = ElevatorState.Idle; return; }
+        if (_upStops.Count == 0) _goingUp = false;
+        if (_downStops.Count == 0) _goingUp = true;
 
-        bool continueUp = State == ElevatorState.MovingUp &amp;&amp; _upStops.Count &gt; 0;
-        bool startUp    = State == ElevatorState.Idle     &amp;&amp; _upStops.Count &gt; 0;
-
-        if (continueUp || startUp)
-        {
-            State = ElevatorState.MovingUp; Floor++;
-            if (_upStops.Remove(Floor)) State = ElevatorState.DoorsOpen;  // arrived
-        }
-        else if (_downStops.Count &gt; 0)                   // reverse or keep going down
-        {
-            State = ElevatorState.MovingDown; Floor--;
-            if (_downStops.Remove(Floor)) State = ElevatorState.DoorsOpen;
-        }
-        else State = ElevatorState.Idle;
+        State = _goingUp ? ElevatorState.MovingUp : ElevatorState.MovingDown;
+        Floor += _goingUp ? 1 : -1;
+        var stops = _goingUp ? _upStops : _downStops;
+        if (stops.Remove(Floor)) State = ElevatorState.DoorsOpen;
     }
 }
 
@@ -1359,7 +1407,7 @@ public class ElevatorController(IReadOnlyList&lt;Elevator&gt; cars, ISchedulingS
         lock (_gate) { foreach (var c in cars) c.Step(); }
     }
 }</code></pre>
-        <p><strong>Interview tip:</strong> "prevent starvation?" = wait-time aging in the score, a new <code>ISchedulingStrategy</code>; "destination dispatch" = riders enter the target floor at the hall panel, so the strategy groups by direction and destination.</p>
+        <p><strong>Follow-up</strong> "prevent starvation?" = wait-time aging in the score, a new <code>ISchedulingStrategy</code>; "destination dispatch" = riders enter the target floor at the hall panel, so the strategy groups by direction and destination.</p>
       </div></details>
     </div>
   </details>
@@ -1368,10 +1416,10 @@ public class ElevatorController(IReadOnlyList&lt;Elevator&gt; cars, ISchedulingS
       Tic-Tac-Toe
       <span class="badge easy">Easy</span>
       <span class="badge pattern">Clean OOP + O(1) win check</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Build a two-player tic-tac-toe engine, then generalize it to an NxN board. The trick interviewers wait for: checking the winner in O(1) per move using counters, instead of rescanning the board.</p>
+      <p class="statement">Build a two-player tic-tac-toe engine, then generalize it to an NxN board. How can you check a win in O(1) after each move?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>N x N board (default 3), two players with distinct symbols</li>
@@ -1383,7 +1431,7 @@ public class ElevatorController(IReadOnlyList&lt;Elevator&gt; cars, ISchedulingS
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>3x3 only, or NxN from the start? It changes the win check.</li>
           <li>Exactly two players, or k players later?</li>
@@ -1393,7 +1441,7 @@ public class ElevatorController(IReadOnlyList&lt;Elevator&gt; cars, ISchedulingS
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Entities: <code>Board</code> (grid + bounds), <code>Player</code> (name + symbol), <code>Game</code> (turn + status). No pattern needed; the test is clean separation. The trick: per player keep <code>rows[r]</code>, <code>cols[c]</code>, <code>diag</code>, <code>antiDiag</code>; a move increments them, and any counter reaching N is a win in O(1).</p>
       </div></details>
 
@@ -1404,7 +1452,7 @@ public class ElevatorController(IReadOnlyList&lt;Elevator&gt; cars, ISchedulingS
         <p><strong>Extensibility to NxN</strong> and k players is free: N is a constructor argument and the counters are keyed by symbol.</p>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <div class="complexity"><span>Win check: O(N) per move (scan)</span><span>Space: O(N²)</span></div>
         <pre><code>public class TicTacToe            // fixed 3x3, everything in one class
 {
@@ -1434,7 +1482,7 @@ public class ElevatorController(IReadOnlyList&lt;Elevator&gt; cars, ISchedulingS
         <p>Works for 3x3, but it hard-codes the size, mixes turn logic with storage, and the win check is O(N). Those are the refinements to narrate.</p>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <div class="complexity"><span>Win check: O(1) per move</span><span>Space: O(N²) board + O(N) counters per player</span></div>
         <pre><code>public enum GameStatus { InProgress, Won, Draw }
 
@@ -1463,7 +1511,12 @@ public sealed class Game
 
     public Game(int n, params Player[] players)
     {
-        _board = new Board(n); _players = players;
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(n);
+        if (players.Length &lt; 2 || players.Any(p =&gt; p.Symbol == '\0') ||
+            players.Select(p =&gt; p.Symbol).Distinct().Count() != players.Length)
+            throw new ArgumentException("Use distinct, non-empty player symbols");
+        _board = new Board(n);
+        _players = [.. players];
         foreach (var p in players)
         {
             _rows[p.Symbol] = new int[n]; _cols[p.Symbol] = new int[n];
@@ -1493,7 +1546,7 @@ public sealed class Game
         return true;
     }
 }</code></pre>
-        <p><strong>Interview tip:</strong> follow-ups are "win with K in a row" (counters no longer suffice; check the 4 lines through the last move, O(K)) and "add undo" (keep a stack of moves; undo decrements the same counters).</p>
+        <p><strong>Follow-up</strong> follow-ups are "win with K in a row" (counters no longer suffice; check the 4 lines through the last move, O(K)) and "add undo" (keep a stack of moves; undo decrements the same counters).</p>
       </div></details>
     </div>
   </details>
@@ -1502,10 +1555,10 @@ public sealed class Game
       Snake and Ladder
       <span class="badge easy">Easy</span>
       <span class="badge pattern">Game loop + test seams</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Build snake and ladder: players roll a die and move along cells 1–100; landing on a snake's head drops you to its tail, a ladder's bottom lifts you to its top; first to the last cell wins. Simple entities and a clean game loop are the whole game.</p>
+      <p class="statement">Model a race to cell 100. How can you test a sequence of die rolls and resolve snakes and ladders using the same rule?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>Board size 100 (configurable); snakes and ladders given as pairs</li>
@@ -1517,7 +1570,7 @@ public sealed class Game
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Overshoot: stay put, bounce back, or win anyway?</li>
           <li>Does rolling a 6 give an extra turn?</li>
@@ -1527,7 +1580,7 @@ public sealed class Game
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Key insight: a snake and a ladder are the same mechanism, "land on X, move to Y". One <code>Dictionary&lt;int,int&gt;</code> handles both. Entities: <code>Board</code> (size + jumps), <code>Player</code> (position), <code>IDice</code> (inject a fake for tests), <code>Game</code> (a <code>Queue&lt;Player&gt;</code> for turns + the loop).</p>
       </div></details>
 
@@ -1538,7 +1591,7 @@ public sealed class Game
         <p><strong>Game loop</strong>: <code>Game.PlayToEnd</code> owns it: dequeue, roll, apply the overshoot rule, resolve the jump, check win, re-enqueue.</p>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <pre><code>public class Player(string name)
 {
     public string Name { get; } = name;
@@ -1579,7 +1632,7 @@ public class SnakeAndLadder
         <p>Works, but: no board validation, <code>Random</code> is baked in (untestable), and the board size is a constant. Those are the refinements.</p>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <pre><code>public interface IDice { int Roll(); }
 
 public sealed class RandomDice(int? seed = null) : IDice
@@ -1595,19 +1648,20 @@ public sealed class Board
 
     public Board(int size, IDictionary&lt;int, int&gt; snakes, IDictionary&lt;int, int&gt; ladders)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(size);
         Size = size;
         foreach (var (head, tail) in snakes)
         {
-            if (tail &gt;= head) throw new ArgumentException("snake must go down");
+            if (tail &lt; 1 || head &gt;= size || tail &gt;= head) throw new ArgumentException("snake must go down");
             _jumps[head] = tail;
         }
         foreach (var (bottom, top) in ladders)
         {
-            if (top &lt;= bottom) throw new ArgumentException("ladder must go up");
+            if (bottom &lt; 1 || top &gt; size || top &lt;= bottom) throw new ArgumentException("ladder must go up");
             if (_jumps.ContainsKey(bottom)) throw new ArgumentException("cell already has a jump");
             _jumps[bottom] = top;
         }
-    }   // invalid boards cannot be constructed
+    }   // assume the last square is reachable
 
     public int Resolve(int cell) =&gt; _jumps.TryGetValue(cell, out var to) ? to : cell;
 }
@@ -1635,7 +1689,7 @@ public sealed class Game(Board board, IDice dice, IEnumerable&lt;Player&gt; play
         }
     }
 }</code></pre>
-        <p><strong>Interview tip:</strong> follow-ups are "roll a 6 = extra turn" (a check before re-enqueueing), "two dice or a loaded die" (already behind <code>IDice</code>; nothing else changes) and "bounce-back on overshoot" (isolate a move rule <code>int Apply(int pos, int roll)</code> so the variant is one small class).</p>
+        <p><strong>Follow-up</strong> follow-ups are "roll a 6 = extra turn" (a check before re-enqueueing), "two dice or a loaded die" (already behind <code>IDice</code>; nothing else changes) and "bounce-back on overshoot" (isolate a move rule <code>int Apply(int pos, int roll)</code> so the variant is one small class).</p>
       </div></details>
     </div>
   </details>
@@ -1645,10 +1699,10 @@ public sealed class Game(Board board, IDice dice, IEnumerable&lt;Player&gt; play
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Strategy (splits)</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design an expense-sharing service: one user pays, several share. Support equal, exact-amount and percentage splits, and answer "who owes whom how much". Money math (decimal, rounding) and the split strategies are the graded parts.</p>
+      <p class="statement">One person pays for a group. How do you split the expense and keep the total exact down to the last paise?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li><code>AddExpense(paidBy, amount, participants, splitSpec)</code></li>
@@ -1661,7 +1715,7 @@ public sealed class Game(Board board, IDice dice, IEnumerable&lt;Player&gt; play
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Groups, or one global pool of users?</li>
           <li>Single currency? Say yes; money is <code>decimal</code>, never <code>double</code>.</li>
@@ -1671,7 +1725,7 @@ public sealed class Game(Board board, IDice dice, IEnumerable&lt;Player&gt; play
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Entities: <code>User</code>, <code>Expense</code> (paidBy + amount + list of <code>Split</code>), <code>BalanceSheet</code> (nested dictionary). Splits are the Strategy seam: <code>ISplitStrategy</code> with <code>EqualSplit</code>, <code>ExactSplit</code>, <code>PercentSplit</code>; strategy data (percents, amounts) goes in the constructor.</p>
       </div></details>
 
@@ -1679,7 +1733,7 @@ public sealed class Game(Board board, IDice dice, IEnumerable&lt;Player&gt; play
         <p>An <strong>Expense</strong> is paidBy + amount + shares. The <strong>split strategies (equal / exact / percent)</strong> sit behind <code>ISplitStrategy.Compute</code>, which validates and returns shares. "Split by weights" is one new class; the service never changes.</p>
         <p>The <strong>balance sheet</strong> stores net pairwise balances: <code>_owes[a][b] = x</code> means a owes b x. A new a→b debt first cancels any b→a debt, so only one direction per pair is positive.</p>
         <p><strong>Decimal rounding</strong>: use <code>decimal</code>, floor each share to 2 dp, then hand out leftover paise one by one. Invariant: shares sum to the amount exactly (100 / 3 = 33.34 + 33.33 + 33.33).</p>
-        <p>Settle-up is <strong>debt simplification (greedy / min-cash-flow)</strong>: compute each user's net (paid − owed), then pay the largest debtor to the largest creditor until every net is zero. It changes <em>who</em> you pay, so an expense-sharing app should make it opt-in.</p>
+        <p>Settle-up is <strong>debt simplification (greedy / min-cash-flow)</strong>: compute each user's net (paid − owed), then have the largest debtor pay the largest creditor until every net is zero. It changes <em>who</em> you pay, so an expense-sharing app should make it opt-in.</p>
         <pre><code>ExpenseService : AddExpense(paidBy, amount, users, strategy), ShowBalances()
   -&gt; ISplitStrategy : Compute(amount, users) -&gt; List of Split   (Strategy)
        EqualSplit | ExactSplit(amounts) | PercentSplit(percents)
@@ -1687,7 +1741,7 @@ public sealed class Game(Board board, IDice dice, IEnumerable&lt;Player&gt; play
 Expense : PaidBy + Amount + List&lt;Split&gt;;  Split : UserId + Share</code></pre>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <p>Equal and exact splits inline; debts accumulate without netting (say so).</p>
         <pre><code>public class ExpenseService
 {
@@ -1726,7 +1780,7 @@ Expense : PaidBy + Amount + List&lt;Split&gt;;  Split : UserId + Share</code></p
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <p>Split strategies with their data in the constructor, paise-exact rounding, and netted pair balances.</p>
         <pre><code>public sealed record Split(string UserId, decimal Share);
 
@@ -1757,7 +1811,8 @@ public sealed class ExactSplit(decimal[] amounts) : ISplitStrategy
 {
     public List&lt;Split&gt; Compute(decimal amount, IReadOnlyList&lt;string&gt; users)
     {
-        if (amounts.Sum() != amount) throw new ArgumentException("shares must sum to amount");
+        if (amounts.Length != users.Count || amounts.Any(x =&gt; x &lt; 0 || Math.Round(x, 2) != x)
+            || amounts.Sum() != amount) throw new ArgumentException("shares must sum to amount");
         return users.Select((u, i) =&gt; new Split(u, amounts[i])).ToList();
     }
 }
@@ -1766,12 +1821,18 @@ public sealed class PercentSplit(decimal[] percents) : ISplitStrategy
 {
     public List&lt;Split&gt; Compute(decimal amount, IReadOnlyList&lt;string&gt; users)
     {
-        if (percents.Sum() != 100m) throw new ArgumentException("percents must sum to 100");
-        var shares = users.Select((u, i) =&gt;
-            new Split(u, Math.Round(amount * percents[i] / 100m, 2))).ToList();
-
-        var drift = amount - shares.Sum(s =&gt; s.Share);        // fix rounding drift
-        if (drift != 0m) shares[0] = shares[0] with { Share = shares[0].Share + drift };
+        if (percents.Length != users.Count || percents.Any(p =&gt; p &lt; 0) || percents.Sum() != 100m)
+            throw new ArgumentException("Provide one percentage per user, totalling 100");
+        // Round running totals so the last one equals the original amount.
+        decimal cumulative = 0m, allocated = 0m;
+        List&lt;Split&gt; shares = [];
+        for (int i = 0; i &lt; users.Count; i++)
+        {
+            cumulative += percents[i];
+            decimal target = Math.Round(amount * (cumulative / 100m), 2);
+            shares.Add(new Split(users[i], target - allocated));
+            allocated = target;
+        }
         return shares;
     }
 }
@@ -1784,8 +1845,11 @@ public sealed class ExpenseService
     public void AddExpense(string paidBy, decimal amount,
                            IReadOnlyList&lt;string&gt; users, ISplitStrategy strategy)
     {
+        if (amount &lt;= 0 || amount != Math.Round(amount, 2) ||
+            users.Count == 0 || users.Distinct().Count() != users.Count)
+            throw new ArgumentException("Use whole paise and distinct participants");
         foreach (var split in strategy.Compute(amount, users))
-            if (split.UserId != paidBy)
+            if (split.UserId != paidBy &amp;&amp; split.Share &gt; 0)
                 AddDebt(split.UserId, paidBy, split.Share);
     }
 
@@ -1818,10 +1882,10 @@ public sealed class ExpenseService
       Vending Machine
       <span class="badge medium">Medium</span>
       <span class="badge pattern">State</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design a vending machine: select a product, insert coins, receive the item and change. The lifecycle — idle → has money → dispensing — with different legal operations per phase makes this <em>the</em> canonical State-pattern question.</p>
+      <p class="statement">Select a product, accept coins and dispense change. What should happen if the machine cannot return the correct change?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>Products live in slots with a price and quantity</li>
@@ -1834,7 +1898,7 @@ public sealed class ExpenseService
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Select-then-pay, or pay-then-select? (Fixes the state diagram.)</li>
           <li>Cannot make exact change: block the sale up front or refund at the end?</li>
@@ -1844,13 +1908,13 @@ public sealed class ExpenseService
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Entities: <code>VendingMachine</code> (State <em>context</em>), <code>IVendingState</code> with <code>IdleState</code> / <code>HasMoneyState</code>, <code>Inventory</code> (slot → price, qty), <code>CashRegister</code> (coin counts + greedy change). Inserted coins sit in an escrow, not the float, until the sale completes.</p>
       </div></details>
 
       <details class="fold explain"><summary>Design walkthrough</summary><div class="fold-body">
-        <p>Use the <strong>State pattern (idle / has-money / dispensing)</strong>: legal operations depend on the phase. Each state class implements only what is legal and throws on <strong>invalid transitions</strong> (insert before select, select twice, cancel mid-dispense). Transitions are explicit <code>SetState</code> calls after a successful operation. An enum switch works at first, but every new state touches every method.</p>
-        <p>Money: cancel returns the escrow. Dispense runs the <strong>change calculation</strong> against the register's coin counts <em>before</em> releasing the product; if change cannot be made, refund and go idle. Only then move escrow into the float, drop <strong>inventory</strong> quantity, and pay change greedily (largest coin first).</p>
+        <p>Use the <strong>State pattern (idle / accepting coins)</strong>: legal operations depend on the phase. Each state class implements only what is legal and throws on <strong>invalid transitions</strong> (insert before select, select twice, cancel mid-dispense). Transitions are explicit <code>SetState</code> calls after a successful operation. An enum switch works at first, but every new state touches every method.</p>
+        <p>Money: cancel returns the escrow. Dispense runs the <strong>change calculation</strong> against the register's coin counts <em>before</em> releasing the product; if change cannot be made, refund and go idle. Only then move escrow into the float, drop <strong>inventory</strong> quantity, and pay out the exact combination. With one 5 and three 2 coins, greedy fails for 6. Backtracking finds 2 + 2 + 2.</p>
         <p>The four public methods are the commands; add a <strong>Command</strong> object layer only if asked for an audit log or undo.</p>
         <pre><code>VendingMachine (context) -&gt; IVendingState            (State)
    IdleState --Select--&gt; HasMoneyState --Dispense--&gt; IdleState
@@ -1860,7 +1924,7 @@ VendingMachine -&gt; CashRegister : float coins, CanMakeChange, PayOut
 Escrow : coins inserted this transaction (refundable until sale)</code></pre>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <p>One class, an enum, guard clauses. Change is assumed available (call that out).</p>
         <pre><code>public enum MachineState { Idle, HasMoney }
 
@@ -1909,7 +1973,7 @@ public class VendingMachine
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <p>State pattern with an escrow and a coin-aware register.</p>
         <pre><code>public enum Coin { One = 1, Two = 2, Five = 5, Ten = 10 }
 
@@ -1935,16 +1999,25 @@ public sealed class CashRegister
         escrow.Clear();
     }
 
-    // greedy, largest coin first; null when exact change is impossible
+    // Try each available quantity, backing up when the remainder is impossible.
     public Dictionary&lt;Coin, int&gt;? MakeChange(decimal amount)
     {
         var plan = new Dictionary&lt;Coin, int&gt;();
-        foreach (var c in Largest)
+        bool Search(int index, decimal remaining)
         {
-            int n = (int)Math.Min(amount / (int)c, _float.GetValueOrDefault(c));
-            if (n &gt; 0) { plan[c] = n; amount -= n * (int)c; }
+            if (remaining == 0) return true;
+            if (index == Largest.Length) return false;
+            Coin coin = Largest[index];
+            int limit = (int)Math.Min(remaining / (int)coin, _float.GetValueOrDefault(coin));
+            for (int n = limit; n &gt;= 0; n--)
+            {
+                if (!Search(index + 1, remaining - n * (int)coin)) continue;
+                if (n &gt; 0) plan[coin] = n;
+                return true;
+            }
+            return false;
         }
-        return amount == 0 ? plan : null;
+        return Search(0, amount) ? plan : null;
     }
 
     public bool CanMakeChange(decimal amount) =&gt; MakeChange(amount) is not null;
@@ -2023,7 +2096,15 @@ public sealed class VendingMachine       // context: delegates everything to the
     internal CoinBundle Escrow { get; } = new();
     internal CashRegister Register { get; } = new();
 
-    public void Refill(string slot, decimal price, int qty) { lock (_gate) _inventory[slot] = (price, qty); }
+    public void Refill(string slot, decimal price, int qty)
+    {
+        lock (_gate)
+        {
+            if (SelectedSlot != null) throw new InvalidOperationException("busy");
+            if (price &lt;= 0 || qty &lt; 0) throw new ArgumentException("Invalid stock");
+            _inventory[slot] = (price, qty);
+        }
+    }
     public void Select(string slot) { lock (_gate) _state.Select(this, slot); }
     public void InsertCoin(Coin c)  { lock (_gate) _state.InsertCoin(this, c); }
     public void Dispense()          { lock (_gate) _state.Dispense(this); }
@@ -2043,7 +2124,7 @@ public sealed class VendingMachine       // context: delegates everything to the
     }
     internal void RefundEscrow() { Escrow.Clear(); SelectedSlot = null; }   // coins go back to the user
 }</code></pre>
-        <p><strong>Interview tip:</strong> "add card/UPI" — an <code>IPaymentMethod</code> strategy plus a <code>PaymentPendingState</code>. "Greedy fails for {1, 3, 4}" — swap in DP coin-change behind the same <code>CanMakeChange</code>/<code>PayOut</code> API.</p>
+        <p><strong>Follow-up</strong> "add card/UPI" — an <code>IPaymentMethod</code> strategy plus a <code>PaymentPendingState</code>. "Greedy fails for {1, 3, 4}" — swap in DP coin-change behind the same <code>CanMakeChange</code>/<code>PayOut</code> API.</p>
       </div></details>
     </div>
   </details>
@@ -2053,10 +2134,10 @@ public sealed class VendingMachine       // context: delegates everything to the
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Token bucket</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Build an in-process rate limiter: <code>Allow(clientId)</code> returns whether this request may proceed, holding each client to a configured rate (say 10 req/s with bursts up to 20). Many threads call it concurrently — thread-safety is part of the spec, not an afterthought.</p>
+      <p class="statement">Limit each client to 10 requests per second with bursts of 20. How do you handle two simultaneous requests for the last token?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li><code>bool Allow(string clientId)</code> — instant, non-blocking decision</li>
@@ -2069,7 +2150,7 @@ public sealed class VendingMachine       // context: delegates everything to the
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Per-client limits only, or also a global limit?</li>
           <li>Are bursts allowed? (That is what bucket <em>capacity</em> models.)</li>
@@ -2079,7 +2160,7 @@ public sealed class VendingMachine       // context: delegates everything to the
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p><code>IRateLimiter</code> (the seam), <code>TokenBucketLimiter</code> with a private <code>Bucket</code> (tokens + last-refill timestamp). Refill lazily on each call, no timer thread. <code>ConcurrentDictionary.GetOrAdd</code> for racing first requests; one lock per bucket.</p>
       </div></details>
 
@@ -2094,7 +2175,7 @@ public sealed class VendingMachine       // context: delegates everything to the
   -&gt; (swap-in) FixedWindowLimiter / SlidingWindowLimiter   (same interface)</code></pre>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <div class="complexity"><span>Time: O(1) per call</span><span>Space: O(clients)</span></div>
         <p>One global lock over a plain dictionary. Correct, but every client contends on the same lock (name that cost).</p>
         <pre><code>public class TokenBucketLimiter
@@ -2130,7 +2211,7 @@ public sealed class VendingMachine       // context: delegates everything to the
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <div class="complexity"><span>Time: O(1) per call</span><span>Contention: per client, not global</span></div>
         <pre><code>public interface IRateLimiter
 {
@@ -2171,7 +2252,7 @@ public sealed class TokenBucketLimiter(int capacity, double refillPerSecond,
     // Eviction (discuss): a periodic sweep removes buckets idle longer than
     // capacity / refillPerSecond - they would be full anyway.
 }</code></pre>
-        <p><strong>Interview tip:</strong> "make it distributed" = state in Redis, check-and-decrement kept atomic with a Lua script (or <code>INCR</code>+<code>EXPIRE</code> for fixed windows). "Return <code>Retry-After</code>" = <code>(1 - tokens) / refillRate</code>, computed inside the same lock.</p>
+        <p><strong>Follow-up</strong> "make it distributed" = state in Redis, check-and-decrement kept atomic with a Lua script (or <code>INCR</code>+<code>EXPIRE</code> for fixed windows). "Return <code>Retry-After</code>" = <code>(1 - tokens) / refillRate</code>, computed inside the same lock.</p>
       </div></details>
     </div>
   </details>
@@ -2181,23 +2262,23 @@ public sealed class TokenBucketLimiter(int capacity, double refillPerSecond,
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Strategy + Observer</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design a service that sends notifications over email, SMS and push, honoring each user's channel preferences, retrying transient failures with backoff, and never delivering the same notification twice. New channels must plug in without touching the core.</p>
+      <p class="statement">Send notifications over email, SMS and push. Respect user preferences, retry transient failures and explain the limits of deduplication.</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>Channels: email, SMS, push — all behind one interface</li>
           <li>Per-user preferences decide which channels are used</li>
           <li>Retry transient failures: exponential backoff + jitter, max attempts</li>
-          <li>Dedup: a given idempotency key is delivered at most once</li>
+          <li>Dedup: ignore duplicate submissions for a key within this service instance</li>
           <li>Observers can subscribe to delivered / failed events</li>
           <li>Sending is async; channels for one notification fan out in parallel</li>
           <li>Out of scope: templates, scheduling, digests</li>
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>At-most-once or at-least-once? (Decides whether dedup sits before or after the send.)</li>
           <li>Who supplies the idempotency key?</li>
@@ -2207,13 +2288,13 @@ public sealed class TokenBucketLimiter(int capacity, double refillPerSecond,
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p><code>INotificationChannel</code> (one class per channel) in a registry keyed by <code>ChannelType</code>; <code>IUserPreferences</code>; a retry helper; <code>ConcurrentDictionary.TryAdd</code> on the idempotency key for dedup; C# events <code>Delivered</code>/<code>Failed</code> for observers.</p>
       </div></details>
 
       <details class="fold explain"><summary>Design walkthrough</summary><div class="fold-body">
         <p><strong>Channel abstraction (Strategy):</strong> every channel implements <code>INotificationChannel</code> and sits in a registry keyed by <code>ChannelType</code>. The registry is a small <strong>Factory</strong>: type in, channel out. "Add chat delivery" = one new class, one registration, zero edits to the service. That is <strong>Open/Closed</strong> on the axis this system varies on.</p>
-        <p><strong>Dedup:</strong> claim the idempotency key <em>before</em> sending with an atomic <code>TryAdd</code>; of two racing calls exactly one proceeds. Claim-first = at-most-once (a crash after claim loses it); record-after-send = at-least-once (a crash in between duplicates it). Here: at-most-once.</p>
+        <p><strong>Deduplication</strong> uses <code>TryAdd</code> so one caller starts each batch in this instance. The key disappears on restart. A timeout can mask a successful send, so retries also need provider support for idempotency to prevent duplicate delivery.</p>
         <p><strong>Retries:</strong> transient errors only; permanent ones go straight to <code>Failed</code>. Exponential backoff (1s, 2s, 4s) plus jitter so failures do not retry in lockstep. Retry and logging are cross-cutting, so in production they wrap a channel as a <strong>Decorator</strong>.</p>
         <p><strong>Observer / pub-sub:</strong> metrics, audit and alerting subscribe to <code>Delivered</code>/<code>Failed</code>; the sender does not know they exist.</p>
         <pre><code>NotificationService : NotifyAsync(notification)
@@ -2225,7 +2306,7 @@ public sealed class TokenBucketLimiter(int capacity, double refillPerSecond,
   events Delivered / Failed                             (Observer)</code></pre>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <p>Channel interface, sequential fan-out, fixed-delay retry. No dedup yet — flag it.</p>
         <pre><code>public enum ChannelType { Email, Sms, Push }
 
@@ -2261,7 +2342,7 @@ public class NotificationService(List&lt;INotificationChannel&gt; channels,
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <pre><code>public sealed record Notification(string IdempotencyKey, string UserId, string Message);
 
 public interface IUserPreferences
@@ -2284,11 +2365,11 @@ public sealed class NotificationService(IEnumerable&lt;INotificationChannel&gt; 
 
     public async Task NotifyAsync(Notification n)
     {
-        // Atomic claim: exactly one caller wins a key -&gt; at-most-once semantics
+        // One batch per key for the lifetime of this instance
         if (!_seenKeys.TryAdd(n.IdempotencyKey, 0)) return;
 
         var sends = prefs.ChannelsFor(n.UserId)
-                         .Where(t =&gt; _channels.ContainsKey(t))
+                         .Distinct().Where(t =&gt; _channels.ContainsKey(t))
                          .Select(t =&gt; SendWithRetryAsync(_channels[t], n));
         await Task.WhenAll(sends);                       // fan out in parallel;
     }                                                    // one channel can't block another
@@ -2301,8 +2382,7 @@ public sealed class NotificationService(IEnumerable&lt;INotificationChannel&gt; 
             try
             {
                 await ch.SendAsync(n.UserId, n.Message);
-                Delivered?.Invoke(n, ch.Type);           // observers: metrics, audit
-                return;
+                break; // keep observer exceptions outside the retry loop
             }
             catch (TransientChannelException) when (attempt &lt; maxAttempts)
             {
@@ -2317,9 +2397,10 @@ public sealed class NotificationService(IEnumerable&lt;INotificationChannel&gt; 
                 return;
             }
         }
+        Delivered?.Invoke(n, ch.Type);
     }
 }</code></pre>
-        <p><strong>Interview tip:</strong> "provider rate limits" = a token-bucket Decorator over <code>INotificationChannel</code>. "Process dies mid-retry?" = an outbox table drained by a worker; that makes it at-least-once, so receivers must dedup.</p>
+        <p><strong>Follow-up</strong> "provider rate limits" = a token-bucket Decorator over <code>INotificationChannel</code>. "Process dies mid-retry?" = an outbox table drained by a worker; that makes it at-least-once, so receivers must dedup.</p>
       </div></details>
     </div>
   </details>
@@ -2328,10 +2409,10 @@ public sealed class NotificationService(IEnumerable&lt;INotificationChannel&gt; 
       Logger Framework
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Chain of Responsibility</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design a small logging library in the spirit of log4net: ordered levels, multiple sinks (console, file), per-level routing via Chain of Responsibility, and buffered async writes so application threads never block on disk IO.</p>
+      <p class="statement">Route log messages by severity to console and file sinks. What happens when the writer falls behind?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>Levels, ordered: Debug &lt; Info &lt; Warn &lt; Error</li>
@@ -2344,7 +2425,7 @@ public sealed class NotificationService(IEnumerable&lt;INotificationChannel&gt; 
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Is Chain of Responsibility required, or would a threshold check + sink list do? (Usually asked by name — build it.)</li>
           <li>Buffer full: drop logs or block the app?</li>
@@ -2353,7 +2434,7 @@ public sealed class NotificationService(IEnumerable&lt;INotificationChannel&gt; 
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p><code>LogLevel</code> enum, <code>LogEvent</code> record, <code>ILogSink</code> (Console/File). Routing: abstract <code>LogHandler</code> with a <code>Next</code> pointer, Debug → Info → Warn → Error. Async: <code>AsyncBufferedSink</code>, a decorator over any sink using <code>BlockingCollection&lt;T&gt;</code> + one background consumer task.</p>
       </div></details>
 
@@ -2369,7 +2450,7 @@ AsyncBufferedSink : ILogSink wrapping ILogSink                    (Decorator)
 LogEvent : AtUtc + Level + Message</code></pre>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <p>Threshold logger with a sink list. Writes are synchronous: an app thread pays for disk IO on every call (Solution 2 removes that).</p>
         <pre><code>public enum LogLevel { Debug = 0, Info = 1, Warn = 2, Error = 3 }
 
@@ -2405,7 +2486,7 @@ public class Logger(LogLevel min, List&lt;ILogSink&gt; sinks)
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <pre><code>public sealed record LogEvent(DateTime AtUtc, LogLevel Level, string Message);
 
 // ---- Routing: Chain of Responsibility ----
@@ -2480,7 +2561,7 @@ public sealed class AsyncBufferedSink : ILogSink, IDisposable
     }
 }
 // Usage: var fileSink = new AsyncBufferedSink(new FileSink("app.log"));</code></pre>
-        <p><strong>Interview tip:</strong> "rolling files?" is a new <code>RollingFileSink</code>, routing untouched. "What happens on a crash?": only <code>Dispose</code> flushes, so the buffered tail can be lost; the fix is write-through for Error and buffering for the rest, a per-level policy the chain makes easy.</p>
+        <p><strong>Follow-up</strong> "rolling files?" is a new <code>RollingFileSink</code>, routing untouched. "What happens on a crash?": only <code>Dispose</code> flushes, so the buffered tail can be lost; the fix is write-through for Error and buffering for the rest, a per-level policy the chain makes easy.</p>
       </div></details>
     </div>
   </details>
@@ -2490,10 +2571,10 @@ public sealed class AsyncBufferedSink : ILogSink, IDisposable
       <span class="badge hard">Hard</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Concurrency / seat locking</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design the booking flow of a cinema ticket system: browse shows, pick seats, hold them while paying, confirm. Two users clicking the same seat at the same moment is the entire question — the seat-lock design is what gets graded.</p>
+      <p class="statement">Hold seats during payment and confirm the booking. What if two buyers choose A1 or a payment succeeds after the hold expires?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>Catalog: Cinema → Screen → Show; each show has a seat map</li>
@@ -2506,7 +2587,7 @@ public sealed class AsyncBufferedSink : ILogSink, IDisposable
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Single process (in-memory locks OK) or multiple servers? (Agree on single first.)</li>
           <li>Hold duration? Can a user retry after expiry?</li>
@@ -2516,7 +2597,7 @@ public sealed class AsyncBufferedSink : ILogSink, IDisposable
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p><code>Show</code> with per-seat status; a <code>SeatHold</code> record (holdId, userId, seats, expiry); a <code>ShowSeatManager</code> owning <em>one lock per show</em> so check-then-claim is atomic; expiry checked lazily at the next access; <code>IPaymentGateway</code> as the pluggable hook. The invariant to say out loud: a seat has at most one active claim at any time.</p>
       </div></details>
 
@@ -2535,7 +2616,7 @@ public sealed class AsyncBufferedSink : ILogSink, IDisposable
 Seat lifecycle : Available -&gt; Held(expiry) -&gt; Booked</code></pre>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <p>Book directly (no hold step) under one global lock. Correct for no-double-booking; misses the pay window and serializes all shows. Name both gaps.</p>
         <pre><code>public enum SeatStatus { Available, Held, Booked }
 
@@ -2570,7 +2651,7 @@ public class BookingService
 }</code></pre>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <pre><code>public sealed record SeatHold(string HoldId, string UserId,
                               IReadOnlyList&lt;string&gt; Seats, DateTime ExpiresAtUtc)
 {
@@ -2594,10 +2675,12 @@ public sealed class ShowSeatManager
 
     public SeatHold? TryHold(string userId, IReadOnlyList&lt;string&gt; seats)
     {
-        var now = DateTime.UtcNow;
-        lock (_gate)                          // check + claim = ONE atomic step
+        seats = Array.AsReadOnly(seats.ToArray()); // freeze the requested set
+        lock (_gate)
         {
-            if (!seats.All(s =&gt; IsClaimable(s, now)))
+            var now = DateTime.UtcNow;
+            if (seats.Count == 0 || seats.Distinct().Count() != seats.Count ||
+                !seats.All(s =&gt; _status.ContainsKey(s) &amp;&amp; IsClaimable(s, now)))
                 return null;                  // all-or-nothing: any conflict fails the lot
 
             var hold = new SeatHold(Guid.NewGuid().ToString("N"),
@@ -2618,7 +2701,7 @@ public sealed class ShowSeatManager
             // owner only, within the window only, and the hold must still stand
             if (hold.UserId != userId || hold.IsExpired(DateTime.UtcNow)) return false;
             if (!hold.Seats.All(s =&gt; _holdBySeat.TryGetValue(s, out var h)
-                                     &amp;&amp; h.HoldId == hold.HoldId)) return false;
+                                     &amp;&amp; ReferenceEquals(h, hold))) return false;
 
             foreach (var s in hold.Seats)
             {
@@ -2634,7 +2717,7 @@ public sealed class ShowSeatManager
         lock (_gate)
         {
             foreach (var s in hold.Seats)
-                if (_holdBySeat.TryGetValue(s, out var h) &amp;&amp; h.HoldId == hold.HoldId)
+                if (_holdBySeat.TryGetValue(s, out var h) &amp;&amp; ReferenceEquals(h, hold))
                 {
                     _status[s] = SeatStatus.Available;
                     _holdBySeat.Remove(s);
@@ -2674,7 +2757,7 @@ public sealed class BookingService(IPaymentGateway payments)   // injected: fake
         }
     }
 }</code></pre>
-        <p><strong>Interview tip:</strong> the follow-up is "now there are multiple servers". Answers: database row locks (<code>SELECT ... FOR UPDATE</code> on seat rows), a version column with retry, or Redis <code>SET NX</code> with TTL as the distributed hold. Payment race: user pays at 5:01 after a 5:00 expiry; <code>ConfirmBooking</code> returns false and the refund path handles it. Never extend a hold retroactively.</p>
+        <p><strong>Follow-up</strong> the follow-up is "now there are multiple servers". Answers: database row locks (<code>SELECT ... FOR UPDATE</code> on seat rows), a version column with retry, or Redis <code>SET NX</code> with TTL as the distributed hold. Payment race: user pays at 5:01 after a 5:00 expiry; <code>ConfirmBooking</code> returns false and the refund path handles it. Never extend a hold retroactively.</p>
       </div></details>
     </div>
   </details>
@@ -2684,10 +2767,10 @@ public sealed class BookingService(IPaymentGateway payments)   // injected: fake
       In-memory Pub/Sub message broker (mini Kafka)
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Observer + offsets + concurrency</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design a broker where publishers write messages to topics and multiple subscribers consume them independently, each at its own pace, with replay from an offset. A frequent machine-coding round because it combines a simple domain with real concurrency.</p>
+      <p class="statement">Let subscribers read a shared topic at different speeds. How can one reader replay a message without affecting the others?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li><code>CreateTopic</code>, <code>Publish(topic, message)</code>, <code>Subscribe(topic, subscriber)</code></li>
@@ -2699,7 +2782,7 @@ public sealed class BookingService(IPaymentGateway payments)   // injected: fake
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Push (broker calls the subscriber) or pull (subscriber asks for the next)?</li>
           <li>Does each subscriber get every message, or do subscribers in a group share the load?</li>
@@ -2708,18 +2791,18 @@ public sealed class BookingService(IPaymentGateway payments)   // injected: fake
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Entities: <code>Topic</code> (an append-only log of <code>Message</code>), <code>Subscriber</code>/<code>Subscription</code> (topic + <strong>offset</strong>), <code>Broker</code> (registry). Pattern: <strong>Observer</strong> for notification, but the key design move is <strong>a log plus per-subscriber offsets</strong> (Kafka's model) instead of pushing into each subscriber's queue — replay and independence come for free. Concurrency: a lock per topic for appends, a per-subscription worker loop so a slow consumer only slows itself.</p>
       </div></details>
 
       <details class="fold explain"><summary>Design walkthrough</summary><div class="fold-body">
-        <p><strong>Log, not queues:</strong> a topic is a list; publishing appends and returns the message's <strong>offset</strong> (its index). Each subscription stores <code>nextOffset</code>. Delivering = "while <code>nextOffset &lt; log.Count</code>, hand the subscriber the message and advance". Replay is just setting <code>nextOffset</code> back. Nothing is copied per subscriber, so a thousand subscribers cost a thousand integers, not a thousand copies of the stream.</p>
+        <p><strong>Log, not queues:</strong> a topic is a list; publishing appends and returns the message's <strong>offset</strong> (its index). Each subscription stores <code>nextOffset</code>. Delivering = "while <code>nextOffset &lt; log.Count</code>, hand the subscriber the message and advance". Replay is just setting <code>nextOffset</code> back. Nothing is copied per subscriber, so subscribers share the message data but each has its own cursor and worker.</p>
         <p><strong>Independence:</strong> each subscription has its own consumer loop (a <code>Task</code> woken by a <code>SemaphoreSlim</code> signal when new messages arrive). A slow handler delays only its own loop. <strong>Ordering</strong> per topic is guaranteed because the log is appended under one lock and each loop reads sequentially.</p>
         <p><strong>Failure policy:</strong> handler throws → retry N times with backoff, then move the message to a dead-letter topic and advance (never block the topic forever on one bad message).</p>
         <p><strong>Extension points:</strong> retention (trim the log head and keep a base offset), consumer groups (one offset shared by a group, messages partitioned by key), persistence (append the log to a file).</p>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <div class="complexity"><span>Publish: O(subscribers)</span><span>Push delivery, no replay, not thread-safe</span></div>
         <pre><code>public interface ISubscriber { void OnMessage(string topic, string message); }
 
@@ -2744,7 +2827,7 @@ public sealed class SimpleBroker
         <p>Works for a demo. Narrate the three refinements: a log with offsets (replay), one loop per subscriber (independence), locks (thread safety).</p>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <div class="complexity"><span>Publish: O(1) append + O(subscribers) signals</span><span>Each subscriber: its own loop and offset</span></div>
         <pre><code>public sealed record Message(long Offset, string Payload, DateTime PublishedAt);
 
@@ -2761,12 +2844,14 @@ public sealed class Topic(string name)
     public long Publish(string payload)
     {
         Message msg;
+        Subscription[] listeners;
         lock (_gate)                                        // appends are serialized -&gt; total order
         {
             msg = new Message(_log.Count, payload, DateTime.UtcNow);
             _log.Add(msg);
+            listeners = _subscriptions.ToArray();
         }
-        foreach (var s in _subscriptions.ToArray()) s.Signal();   // wake consumers; no work on this thread
+        foreach (var s in listeners) s.Signal();   // wake consumers; no work on this thread
         return msg.Offset;
     }
 
@@ -2774,13 +2859,14 @@ public sealed class Topic(string name)
     {
         lock (_gate)
         {
-            if (offset &lt; _log.Count) { message = _log[(int)offset]; return true; }
+            if (offset &gt;= 0 &amp;&amp; offset &lt; _log.Count) { message = _log[(int)offset]; return true; }
             message = null; return false;
         }
     }
 
     public Subscription Subscribe(IMessageHandler handler, long fromOffset = 0)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(fromOffset);
         var sub = new Subscription(this, handler, fromOffset);
         lock (_gate) _subscriptions.Add(sub);
         sub.Start();
@@ -2803,7 +2889,12 @@ public sealed class Subscription
     }
 
     internal void Signal() { if (_wakeUp.CurrentCount == 0) _wakeUp.Release(); }
-    public void Seek(long offset) { Interlocked.Exchange(ref _nextOffset, offset); Signal(); }   // replay
+    public void Seek(long offset)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(offset);
+        Interlocked.Exchange(ref _nextOffset, offset);
+        Signal();
+    }
     public void Stop() =&gt; _cts.Cancel();
 
     internal void Start() =&gt; _ = Task.Run(RunAsync);
@@ -2816,7 +2907,7 @@ public sealed class Subscription
             if (_topic.TryRead(Interlocked.Read(ref _nextOffset), out var msg))
             {
                 await DeliverWithRetryAsync(msg, ct);
-                Interlocked.Increment(ref _nextOffset);     // advance only after success / dead-letter
+                Interlocked.CompareExchange(ref _nextOffset, msg.Offset + 1, msg.Offset); // preserve a seek to another offset
             }
             else await _wakeUp.WaitAsync(ct);               // nothing new: sleep until Publish signals
         }
@@ -2827,6 +2918,7 @@ public sealed class Subscription
         for (int attempt = 1; ; attempt++)
         {
             try { await _handler.HandleAsync(msg, ct); return; }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
             catch (Exception) when (attempt &lt; 3)
             {
                 await Task.Delay(TimeSpan.FromMilliseconds(100 * attempt), ct);   // backoff
@@ -2850,7 +2942,7 @@ public sealed class Broker
     public Subscription Subscribe(string topic, IMessageHandler handler, long fromOffset = 0)
         =&gt; GetOrCreateTopic(topic).Subscribe(handler, fromOffset);
 }</code></pre>
-        <p><strong>Interview tip:</strong> follow-ups are "consumer groups" (one shared offset per group; messages routed by <code>hash(key) % partitions</code> so each partition has one consumer), "retention" (trim the list from the front and store <code>baseOffset</code>), and "at-least-once vs at-most-once" (advance the offset before or after handling — show you know the difference).</p>
+        <p><strong>Follow-up</strong> follow-ups are "consumer groups" (one shared offset per group; messages routed by <code>hash(key) % partitions</code> so each partition has one consumer), "retention" (trim the list from the front and store <code>baseOffset</code>), and "at-least-once vs at-most-once" (advance the offset before or after handling — show you know the difference).</p>
       </div></details>
     </div>
   </details>
@@ -2860,10 +2952,10 @@ public sealed class Broker
       Shopping cart &amp; order (e-commerce checkout)
       <span class="badge medium">Medium</span>
       <span class="badge pattern">State machine + Strategy + invariants</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Model a cart that becomes an order: add/remove items, apply discounts, pay, and move the order through its lifecycle (placed → paid → shipped → delivered, or cancelled) with the right transitions allowed at each step. The most common "model a business domain" machine-coding question.</p>
+      <p class="statement">Apply discounts and turn a cart into an order. Which prices must stay fixed after checkout, and when can the order be cancelled?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li>Cart: add item (with quantity), remove item, change quantity, total</li>
@@ -2875,7 +2967,7 @@ public sealed class Broker
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Can discounts stack? In what order? Is there a cap?</li>
           <li>Are prices frozen at checkout, or can a cart price change later?</li>
@@ -2884,7 +2976,7 @@ public sealed class Broker
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Entities: <code>Product</code>, <code>CartItem</code>, <code>Cart</code>, <code>Order</code> + <code>OrderLine</code> (frozen copy), <code>Payment</code>. Patterns: <strong>Strategy</strong> for discounts (<code>IDiscountRule</code>) and payment methods (<code>IPaymentMethod</code>); a <strong>state machine</strong> for the order (an explicit transition table beats a <code>switch</code> in every method); <strong>value objects</strong> for <code>Money</code>. Invariants live inside <code>Cart</code>/<code>Order</code>, never in the caller.</p>
       </div></details>
 
@@ -2895,7 +2987,7 @@ public sealed class Broker
         <p><strong>Payment:</strong> <code>IPaymentMethod.Pay(amount) → PaymentResult</code>; the order records the result and transitions. Idempotency key on <code>Pay</code> for the inevitable "what if the client retries?" follow-up.</p>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <div class="complexity"><span>All logic in one class</span><span>Discounts and status by if/switch</span></div>
         <pre><code>public sealed class SimpleCart
 {
@@ -2922,7 +3014,7 @@ public sealed class Broker
         <p>It runs, but: discount rules are hard-coded, prices are not frozen, status is a string with scattered rules, and payment is a boolean. Each of those is a refinement to narrate.</p>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <div class="complexity"><span>New discount / payment = new class</span><span>Illegal transitions impossible by construction</span></div>
         <pre><code>public readonly record struct Money(decimal Amount)
 {
@@ -2981,7 +3073,8 @@ public sealed class Cart
         get
         {
             var sub = Subtotal;
-            var total = _rules.Aggregate(Money.Zero, (acc, r) =&gt; acc + r.Apply(Items, sub));
+            var items = Items;
+            var total = _rules.Aggregate(Money.Zero, (acc, r) =&gt; acc + r.Apply(items, sub));
             return total &gt; sub ? sub : total;                           // cap: never below zero
         }
     }
@@ -2994,6 +3087,7 @@ public sealed class Cart
         var lines = _items.Values.Select(i =&gt; new OrderLine(i.Product.Sku, i.Product.Name, i.Product.Price, i.Quantity)).ToList();
         var order = new Order(Guid.NewGuid(), customerId, lines, Discount);
         _items.Clear();
+        _rules.Clear();
         return order;
     }
 }
@@ -3024,7 +3118,7 @@ public sealed class Order
 
     internal Order(Guid id, Guid customerId, IReadOnlyList&lt;OrderLine&gt; lines, Money discount)
     {
-        Id = id; CustomerId = customerId; Lines = lines; Discount = discount;
+        Id = id; CustomerId = customerId; Lines = Array.AsReadOnly(lines.ToArray()); Discount = discount;
     }
 
     public void MarkPaid(string paymentReference) { TransitionTo(OrderStatus.Paid); PaymentReference = paymentReference; }
@@ -3059,7 +3153,7 @@ public sealed class CheckoutService
         return order;
     }
 }</code></pre>
-        <p><strong>Interview tip:</strong> expected follow-ups — "two customers buy the last unit" (reserve stock at checkout with a TTL, release on cancel/timeout; see the concurrency card), "discounts must not stack" (a <code>BestOf</code> composite rule), "order history" (an immutable list of status changes with timestamps instead of a single field — handy for audit).</p>
+        <p><strong>Follow-up</strong> expected follow-ups — "two customers buy the last unit" (reserve stock at checkout with a TTL, release on cancel/timeout; see the concurrency card), "discounts must not stack" (a <code>BestOf</code> composite rule), "order history" (an immutable list of status changes with timestamps instead of a single field — handy for audit).</p>
       </div></details>
     </div>
   </details>
@@ -3069,10 +3163,10 @@ public sealed class CheckoutService
       Task scheduler (run jobs at a time / on an interval, with priorities)
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Priority queue + worker pool + Command</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Build an in-process scheduler: submit one-off tasks for a given time, recurring tasks on an interval, with priorities and a fixed number of worker threads; support cancel. Tests your use of a priority queue, timers and thread coordination — and it is the LLD twin of the HLD job-scheduler question.</p>
+      <p class="statement">Run one-off and recurring jobs with priorities and a concurrency limit. How do new jobs and cancellation affect the next wake-up?</p>
       <div class="statement io"><strong>Agreed requirements:</strong>
         <ul>
           <li><code>ScheduleOnce(task, runAt)</code>, <code>ScheduleRecurring(task, interval)</code>, <code>Cancel(taskId)</code></li>
@@ -3084,7 +3178,7 @@ public sealed class CheckoutService
         </ul>
       </div>
 
-      <details class="fold hint"><summary>Hint 1 — Clarifying questions</summary><div class="fold-body">
+      <details class="fold hint"><summary>Clarify the scope</summary><div class="fold-body">
         <ul>
           <li>Should a recurring task's next run be measured from its start or its end? (From end: no overlap.)</li>
           <li>If a task throws, does it keep recurring?</li>
@@ -3093,7 +3187,7 @@ public sealed class CheckoutService
         </ul>
       </div></details>
 
-      <details class="fold hint"><summary>Hint 2 — Entities &amp; patterns to reach for</summary><div class="fold-body">
+      <details class="fold hint"><summary>Identify the objects</summary><div class="fold-body">
         <p>Entities: <code>ScheduledTask</code> (id, action, next run, priority, interval?), <code>Scheduler</code> (the queue + dispatcher), a <strong>worker pool</strong>. Patterns: <strong>Command</strong> (the task is a <code>Func&lt;CancellationToken, Task&gt;</code>), a <strong>priority queue</strong> keyed by (runAt, −priority), and <strong>lazy cancellation</strong> (mark cancelled; skip when dequeued) rather than removing from the heap. One dispatcher thread sleeps until the head is due; N workers execute.</p>
       </div></details>
 
@@ -3101,10 +3195,10 @@ public sealed class CheckoutService
         <p><strong>The core loop:</strong> the dispatcher peeks the heap; if the head is due, dequeue and hand it to a worker; otherwise sleep until its run time <em>or</em> until a new task is scheduled (a signal), because a newly added task may be earlier than the current head. <code>PriorityQueue&lt;T, TKey&gt;</code> with a composite key <code>(runAt, -priority)</code> gives the right order.</p>
         <p><strong>Workers:</strong> a <code>SemaphoreSlim(N)</code> bounds concurrency; the dispatcher awaits a slot before starting a task, so the heap never runs ahead of capacity. Each task gets a <code>CancellationToken</code>.</p>
         <p><strong>Recurring:</strong> after the action completes, compute <code>nextRun = now + interval</code> and re-enqueue the same task — unless it was cancelled meanwhile. Measuring from completion guarantees the same task never overlaps itself.</p>
-        <p><strong>Cancellation:</strong> keep a <code>ConcurrentDictionary&lt;id, ScheduledTask&gt;</code>; <code>Cancel</code> flips a flag and cancels the token; the dispatcher drops flagged tasks on dequeue (O(1), no heap surgery). <strong>Shutdown:</strong> cancel the dispatcher, wait for in-flight tasks with a timeout.</p>
+        <p><strong>Cancellation:</strong> keep a <code>ConcurrentDictionary&lt;id, ScheduledTask&gt;</code>; <code>Cancel</code> flips a flag and cancels the token; marking a task takes expected O(1), and removing it at the heap head costs O(log n). <strong>Shutdown:</strong> cancel the dispatcher, wait for in-flight tasks with a timeout.</p>
       </div></details>
 
-      <details class="fold sol"><summary>Solution 1 — straightforward working model</summary><div class="fold-body">
+      <details class="fold sol"><summary>Baseline</summary><div class="fold-body">
         <div class="complexity"><span>Poll every 100 ms</span><span>List scan O(n) per poll, no priorities, no concurrency limit</span></div>
         <pre><code>public sealed class SimpleScheduler
 {
@@ -3127,8 +3221,9 @@ public sealed class CheckoutService
             List&lt;(Guid, DateTime, Action)&gt; due;
             lock (_gate)
             {
-                due = _tasks.Where(t =&gt; t.RunAt &lt;= DateTime.UtcNow).ToList();
-                _tasks.RemoveAll(t =&gt; t.RunAt &lt;= DateTime.UtcNow);
+                var now = DateTime.UtcNow; // use the same cutoff for selection and removal
+                due = _tasks.Where(t =&gt; t.RunAt &lt;= now).ToList();
+                _tasks.RemoveAll(t =&gt; t.RunAt &lt;= now);
             }
             foreach (var (_, _, action) in due) action();      // a slow task delays all the others
             Thread.Sleep(100);
@@ -3138,7 +3233,7 @@ public sealed class CheckoutService
         <p>Correct for a handful of tasks. Refinements to narrate: a heap instead of a scan, sleep-until-due instead of polling, a worker pool, recurring tasks, cooperative cancellation.</p>
       </div></details>
 
-      <details class="fold sol2"><summary>Solution 2 — refined &amp; extensible (interview-grade)</summary><div class="fold-body">
+      <details class="fold sol2"><summary>Revised design</summary><div class="fold-body">
         <div class="complexity"><span>Schedule/dequeue: O(log n)</span><span>Dispatcher sleeps until due; N concurrent workers</span></div>
         <pre><code>public sealed class ScheduledTask
 {
@@ -3165,6 +3260,7 @@ public sealed class TaskScheduler : IAsyncDisposable
 
     public TaskScheduler(int maxConcurrency)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxConcurrency);
         _workers = new SemaphoreSlim(maxConcurrency);
         _dispatcher = Task.Run(DispatchLoopAsync);
     }
@@ -3214,8 +3310,12 @@ public sealed class TaskScheduler : IAsyncDisposable
                 continue;                                          // woke up: new task or head is due
             }
             await _workers.WaitAsync(ct);                          // wait for a free worker slot
-            var run = RunAsync(next);
-            lock (_inFlight) _inFlight.Add(run);
+            var run = Task.Run(() =&gt; RunAsync(next));
+            lock (_inFlight)
+            {
+                _inFlight.RemoveAll(t =&gt; t.IsCompleted);
+                _inFlight.Add(run);
+            }
         }
     }
 
@@ -3224,6 +3324,7 @@ public sealed class TaskScheduler : IAsyncDisposable
         try
         {
             using var linked = CancellationTokenSource.CreateLinkedTokenSource(task.Cts.Token, _shutdown.Token);
+            linked.Token.ThrowIfCancellationRequested();
             await task.Action(linked.Token);
         }
         catch (Exception) { /* log; a failing task must not kill the scheduler */ }
@@ -3243,12 +3344,13 @@ public sealed class TaskScheduler : IAsyncDisposable
     public async ValueTask DisposeAsync()                          // graceful shutdown
     {
         _shutdown.Cancel();
-        await _dispatcher;
+        try { await _dispatcher; }
+        catch (OperationCanceledException) when (_shutdown.IsCancellationRequested) { }
         Task[] running; lock (_inFlight) running = _inFlight.ToArray();
         await Task.WhenAll(running).WaitAsync(TimeSpan.FromSeconds(10));
     }
 }</code></pre>
-        <p><strong>Interview tip:</strong> inject a clock (<code>TimeProvider</code>) so tests can fast-forward instead of sleeping. Follow-ups: "misfires after a pause" (run once and skip missed intervals), "persist and survive restarts" (store tasks; on start re-enqueue — now you are in the HLD version), "fairness" (ageing: bump priority of long-waiting tasks).</p>
+        <p><strong>Follow-up</strong> inject a clock (<code>TimeProvider</code>) so tests can fast-forward instead of sleeping. Follow-ups: "misfires after a pause" (run once and skip missed intervals), "persist and survive restarts" (store tasks; on start re-enqueue — now you are in the HLD version), "fairness" (ageing: bump priority of long-waiting tasks).</p>
       </div></details>
     </div>
   </details>
@@ -3287,21 +3389,28 @@ public sealed class TaskScheduler : IAsyncDisposable
     });
   });
   var search = document.getElementById("search");
-  search.addEventListener("input", function(){
-    var q = search.value.trim().toLowerCase();
-    cards.forEach(function(c){
-      c.style.display = !q || c.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+  const sections = document.querySelectorAll('section.topic');
+  const studyCards = document.querySelectorAll('details.card');
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
+    studyCards.forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(query);
+      if (!card.hidden) matches++;
     });
-    Array.prototype.forEach.call(document.querySelectorAll("section.topic"), function(s){
-      var visible = s.querySelector("details.card:not([style*='none'])");
-      s.style.display = visible || !q ? "" : "none";
+    sections.forEach(section => {
+      section.hidden = !!query && !section.querySelector('details.card:not([hidden])');
     });
+    document.querySelectorAll('#chips a').forEach(link => {
+      link.hidden = document.getElementById(link.hash.slice(1)).hidden;
+    });
+    document.getElementById('noResults').hidden = matches > 0;
   });
-  document.getElementById("expandAll").addEventListener("click", function(){
-    cards.forEach(function(c){ c.open = true; });
+  document.getElementById('expandAll').addEventListener('click', () => {
+    studyCards.forEach(card => { if (!card.hidden) card.open = true; });
   });
-  document.getElementById("collapseAll").addEventListener("click", function(){
-    cards.forEach(function(c){ c.open = false; });
+  document.getElementById('collapseAll').addEventListener('click', () => {
+    studyCards.forEach(card => { card.open = false; });
   });
   updateProgress();
 })();

@@ -2,27 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WoPWGCaqhQU08eEuziw9Dtcby1tnMx+PAR8+PhBML44='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b7zFRvD3aDFpgmo7RMOVCKRN/T0Rm3dV4svAHCwTRDw='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Software Engineering DSA Prep Dashboard</title>
+  <title>DSA Practice Tracker</title>
   <style>
     :root {
-      --bg: #f7f9fc;
+      --bg: #f8f8fc;
       --panel: #ffffff;
-      --ink: #172033;
-      --muted: #617086;
-      --line: #dbe3ef;
-      --blue: #2563eb;
-      --green: #12805c;
-      --orange: #b95d05;
+      --ink: #191932;
+      --muted: #596078;
+      --line: #dfdfeb;
+      --blue: #5140bc;
+      --green: #067056;
+      --orange: #995007;
       --red: #b42318;
       --violet: #6d28d9;
       --cyan: #087ea4;
-      --soft-blue: #e8f0ff;
-      --soft-green: #e8f7ef;
+      --soft-blue: #eeedff;
+      --soft-green: #e1f7ef;
       --soft-orange: #fff3e2;
       --soft-red: #fff0ed;
-      --shadow: 0 16px 40px rgba(18, 31, 54, 0.08);
+      --shadow:none;
     }
 
     * {
@@ -282,7 +282,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1050px;
+      min-width: 840px;
       background: #fff;
     }
 
@@ -329,10 +329,10 @@
 
     .score {
       display: grid;
-      grid-template-columns: 42px 1fr;
+      grid-template-columns: 1fr;
       gap: 8px;
       align-items: center;
-      min-width: 140px;
+      min-width: 0;
     }
 
     .bar {
@@ -428,21 +428,50 @@
         justify-content: flex-start;
       }
     }
-  </style>
+
+/* Study layout */
+:root{--tint:#e2dcff;--accent:#5740ce}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.kpi:nth-child(1){background:#e2dcff}
+.kpi:nth-child(2){background:#ffe4bb}
+.kpi:nth-child(3){background:#ffd9df}
+.kpi:nth-child(4){background:#c6f2e7}
+.kpi .label{color:#34354b}
+.panel{border-radius:13px}
+.layout>section{min-width:0}
+.layout>section>details{margin-bottom:12px}
+td:nth-child(3){min-width:210px}
+td .small summary{font-weight:600;color:var(--accent)}
+td .small[open]{max-width:320px;font-size:14px;color:var(--ink)}
+td:nth-child(4) .badge{white-space:normal}
+tr:has(:checked){background:#ecfaf4}
+@media(min-width:1051px){.layout{grid-template-columns:255px minmax(0,1fr)}}
+@media(max-width:1050px){.filters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.filters h2,.filters .hint,.filter-actions{grid-column:1/-1}}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi .value{font-size:24px}.table-wrap table{min-width:0}.table-wrap thead{display:none}.table-wrap :is(table,tbody){display:block}.table-wrap tr{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--line)}.table-wrap td{padding:0;border:0;width:auto;white-space:normal}.table-wrap td:nth-child(3){flex:1;min-width:65%}.table-wrap td:nth-child(4){flex-basis:100%}.table-wrap td:nth-child(6){display:flex;gap:5px}.table-wrap td:nth-child(7){font-size:12px}.table-wrap td:nth-child(7) strong{display:none}.table-wrap td:nth-child(8){font-size:12px}.table-wrap td:last-child{margin-left:auto}}
+</style>
 </head>
 <body>
   <main class="shell">
+<div class="crumbs"><a href="../index.html">← All guides</a></div>
     <header class="topbar">
       <div>
-        <h1>Software Engineering DSA Prep</h1>
-        <p class="subtitle">
-          A practice dashboard for software engineering interviews, with C#/.NET examples. Explore core patterns by topic, difficulty, and suggested study priority.
-        </p>
+        <h1>DSA Practice Tracker</h1>
+        <p class="subtitle">Filter by pattern, try the problem, then reveal the hint if you get stuck. Check off solved questions on this device.</p>
       </div>
       <div class="meta">
-        <span class="badge must">2026 prep</span>
-        <span class="badge medium">Free practice links</span>
-        <span class="badge low">C# friendly</span>
+        <a href="program.html">C# solutions</a>
+        <a href="revision.html">Revision</a>
+        <a href="interview-questions.html">Scenarios</a>
       </div>
     </header>
 
@@ -456,7 +485,7 @@
         <div class="value" id="kpiMust">0</div>
       </div>
       <div class="panel kpi">
-        <div class="label">Hard SDE-2 checks</div>
+        <div class="label">Hard problems</div>
         <div class="value" id="kpiHard">0</div>
       </div>
       <div class="panel kpi">
@@ -467,10 +496,10 @@
 
     <div class="layout">
       <aside class="panel filters" aria-label="Question filters">
-        <h2>Pick What To Solve</h2>
+        <h2>Filters</h2>
 
         <label for="search">Search</label>
-        <input id="search" type="search" placeholder="e.g. graph, LRU, window, tree">
+        <input id="search" type="search" placeholder="Graph, LRU, tree…">
 
         <label for="topic">Topic</label>
         <select id="topic"></select>
@@ -492,9 +521,9 @@
           <option value="stretch">Stretch: below 55</option>
         </select>
 
-        <label for="signal">Study emphasis</label>
+        <label for="signal">Emphasis</label>
         <select id="signal">
-          <option value="">All signals</option>
+          <option value="">All levels</option>
           <option>Very High</option>
           <option>High</option>
           <option>Medium</option>
@@ -504,7 +533,7 @@
         <label for="sort">Sort By</label>
         <select id="sort">
           <option value="priority">Priority score</option>
-          <option value="recent">Historical study hint</option>
+          <option value="recent">Study emphasis score</option>
           <option value="difficulty">Difficulty</option>
           <option value="topic">Topic</option>
           <option value="title">Title</option>
@@ -513,17 +542,19 @@
         <div class="filter-actions">
           <button class="primary" id="mustBtn" type="button">Must Do</button>
           <button id="resetBtn" type="button">Reset</button>
-          <button id="recentBtn" type="button">Study Hint</button>
+          <button id="recentBtn" type="button">Emphasis</button>
           <button id="hardBtn" type="button">Hard</button>
         </div>
 
         <p class="hint">
-          Scores are historical study hints from an earlier preparation list, not current interview frequencies or verified rankings across employers. Prioritize your own learning needs.
+          Priority and emphasis scores come from an older study list. They do not measure interview frequency. Practice links open external sites.
         </p>
       </aside>
 
       <section>
-        <div class="grid topic-grid" id="topicGrid" aria-label="Topic summary"></div>
+        <details><summary>Browse all topics</summary>
+          <div class="grid topic-grid" id="topicGrid" aria-label="Topic summary"></div>
+        </details>
 
         <div class="panel toolbar">
           <div>
@@ -550,7 +581,7 @@
                 <th>Topic</th>
                 <th>Difficulty</th>
                 <th>Priority</th>
-                <th>Study Hint</th>
+                <th>Emphasis</th>
                 <th>Toughness</th>
                 <th>Practice</th>
               </tr>
@@ -561,7 +592,7 @@
         </div>
 
         <section class="panel section">
-          <h2 class="section-title">How To Use This Study Plan</h2>
+          <details><summary>Suggested practice schedule</summary>
           <div class="grid plan-grid">
             <div class="plan-day">
               <strong>Phase 1: 7 days</strong>
@@ -573,18 +604,14 @@
             </div>
             <div class="plan-day">
               <strong>Phase 3: 7 days</strong>
-              Add SDE-2 hard checks: LRU, serialization, minimum window, word ladder, sliding window maximum, histogram, merge k lists, and binary tree max path.
+              Practice harder variants of LRU, serialization, minimum window, word ladder, sliding window maximum, histogram, merge k lists, and binary tree max path.
             </div>
             <div class="plan-day">
               <strong>Final loop</strong>
               Redo the top 40 without editor help. Time-box mediums to 35 minutes and hards to 50 minutes. Write production-grade C# signatures and tests mentally.
             </div>
           </div>
-        </section>
-
-        <section class="panel section">
-          <h2 class="section-title">About This Practice List</h2>
-          <ul class="source-list"><li>Scores are historical study hints retained from an earlier, narrower preparation list. They are not current hiring statistics, probabilities, or verified rankings across employers.</li><li>Use topic coverage, difficulty, and your own weak areas to plan practice.</li><li>Practice links open the original problem providers; those sites have their own terms.</li></ul>
+          </details>
         </section>
       </section>
     </div>
@@ -594,143 +621,143 @@
 (function () {
     "use strict";
     const questions = [
-      { title: "Two Sum", slug: "two-sum", topic: "Arrays and Hashing", difficulty: "Easy", priority: 100, recent: 100, signal: "Very High", toughness: 1, source: "Historical study list", note: "Hash map baseline; must be instant in C# with Dictionary." },
-      { title: "Longest Substring Without Repeating Characters", slug: "longest-substring-without-repeating-characters", topic: "Sliding Window and Prefix Sum", difficulty: "Medium", priority: 96, recent: 69, signal: "Very High", toughness: 3, source: "Historical study list", note: "Canonical sliding-window string problem." },
-      { title: "3Sum", slug: "3sum", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 95, recent: 69, signal: "Very High", toughness: 3, source: "Historical study list", note: "Sorting, duplicate control, and clean loop invariants." },
-      { title: "Move Zeroes", slug: "move-zeroes", topic: "Two Pointers and Sorting", difficulty: "Easy", priority: 94, recent: 69, signal: "Very High", toughness: 1, source: "Historical study list", note: "In-place two pointer warm-up." },
-      { title: "Subarray Sum Equals K", slug: "subarray-sum-equals-k", topic: "Sliding Window and Prefix Sum", difficulty: "Medium", priority: 93, recent: 64, signal: "Very High", toughness: 3, source: "Historical study list", note: "Prefix sum plus Dictionary; frequent follow-up topic." },
-      { title: "LRU Cache", slug: "lru-cache", topic: "Design and Heap", difficulty: "Medium", priority: 93, recent: 64, signal: "Very High", toughness: 4, source: "Historical study list", note: "SDE-2 design-coding staple; implement with Dictionary plus doubly linked list." },
-      { title: "Best Time to Buy and Sell Stock", slug: "best-time-to-buy-and-sell-stock", topic: "Arrays and Hashing", difficulty: "Easy", priority: 92, recent: 64, signal: "Very High", toughness: 1, source: "Historical study list", note: "One-pass min tracking; shows clarity." },
-      { title: "Maximum Subarray", slug: "maximum-subarray", topic: "Dynamic Programming", difficulty: "Medium", priority: 92, recent: 62, signal: "Very High", toughness: 2, source: "Historical study list", note: "Kadane's algorithm appears in India interview experiences." },
-      { title: "Number of Islands", slug: "number-of-islands", topic: "Graphs and Union Find", difficulty: "Medium", priority: 91, recent: 62, signal: "Very High", toughness: 3, source: "Historical study list", note: "Grid DFS/BFS; be ready for iterative BFS to avoid recursion depth." },
-      { title: "Find Peak Element", slug: "find-peak-element", topic: "Binary Search", difficulty: "Medium", priority: 90, recent: 67, signal: "Very High", toughness: 3, source: "Historical study list", note: "Binary search on answer shape, not exact value." },
-      { title: "Median of Two Sorted Arrays", slug: "median-of-two-sorted-arrays", topic: "Binary Search", difficulty: "Hard", priority: 90, recent: 64, signal: "Very High", toughness: 5, source: "Historical study list", note: "Hard binary search; important for senior-level bar." },
-      { title: "Group Anagrams", slug: "group-anagrams", topic: "Arrays and Hashing", difficulty: "Medium", priority: 89, recent: 59, signal: "Very High", toughness: 2, source: "Historical study list", note: "Hashing with stable keys; good C# string/key practice." },
-      { title: "Merge Intervals", slug: "merge-intervals", topic: "Greedy and Intervals", difficulty: "Medium", priority: 89, recent: 59, signal: "Very High", toughness: 2, source: "Historical study list", note: "Intervals recur in backend scheduling and calendar discussions." },
-      { title: "Rotate Image", slug: "rotate-image", topic: "Matrix and Simulation", difficulty: "Medium", priority: 88, recent: 59, signal: "Very High", toughness: 3, source: "Historical study list", note: "In-place matrix manipulation." },
-      { title: "Longest Palindromic Substring", slug: "longest-palindromic-substring", topic: "String and Parsing", difficulty: "Medium", priority: 88, recent: 62, signal: "Very High", toughness: 3, source: "Historical study list", note: "Center expansion and DP trade-offs." },
-      { title: "Search in Rotated Sorted Array", slug: "search-in-rotated-sorted-array", topic: "Binary Search", difficulty: "Medium", priority: 88, recent: 52, signal: "Very High", toughness: 3, source: "Historical study list", note: "Classic partitioned binary search." },
-      { title: "Single Element in a Sorted Array", slug: "single-element-in-a-sorted-array", topic: "Binary Search", difficulty: "Medium", priority: 87, recent: 74, signal: "Very High", toughness: 3, source: "Historical study list", note: "parity-based binary search." },
-      { title: "Climbing Stairs", slug: "climbing-stairs", topic: "Dynamic Programming", difficulty: "Easy", priority: 87, recent: 64, signal: "High", toughness: 1, source: "Historical study list", note: "DP base case and recurrence warm-up." },
-      { title: "Add Two Numbers", slug: "add-two-numbers", topic: "Linked List", difficulty: "Medium", priority: 86, recent: 59, signal: "High", toughness: 3, source: "Historical study list", note: "Linked-list carry handling; clean null checks." },
-      { title: "Merge Two Sorted Lists", slug: "merge-two-sorted-lists", topic: "Linked List", difficulty: "Easy", priority: 86, recent: 56, signal: "High", toughness: 1, source: "Historical study list", note: "Pointer basics; also useful for merge-k follow-up." },
-      { title: "Sliding Window Maximum", slug: "sliding-window-maximum", topic: "Stack and Queue", difficulty: "Hard", priority: 86, recent: 47, signal: "High", toughness: 4, source: "Historical study list", note: "Monotonic deque; a common senior filter." },
-      { title: "Valid Parentheses", slug: "valid-parentheses", topic: "Stack and Queue", difficulty: "Easy", priority: 85, recent: 41, signal: "High", toughness: 1, source: "Historical study list", note: "Stack baseline; be exact with mappings." },
-      { title: "Reverse Linked List", slug: "reverse-linked-list", topic: "Linked List", difficulty: "Easy", priority: 85, recent: 47, signal: "High", toughness: 1, source: "Historical study list", note: "Must be flawless iteratively and recursively." },
-      { title: "Sort Colors", slug: "sort-colors", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 84, recent: 56, signal: "High", toughness: 2, source: "Historical study list", note: "Dutch national flag; in-place partitioning." },
-      { title: "Rotate Array", slug: "rotate-array", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 84, recent: 56, signal: "High", toughness: 2, source: "Historical study list", note: "Reverse technique and modulo handling." },
-      { title: "Jump Game II", slug: "jump-game-ii", topic: "Greedy and Intervals", difficulty: "Medium", priority: 84, recent: 56, signal: "High", toughness: 3, source: "Historical study list", note: "Greedy boundary expansion." },
-      { title: "Container With Most Water", slug: "container-with-most-water", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 84, recent: 52, signal: "High", toughness: 2, source: "Historical study list", note: "Two-pointer proof matters." },
-      { title: "Search Insert Position", slug: "search-insert-position", topic: "Binary Search", difficulty: "Easy", priority: 83, recent: 52, signal: "High", toughness: 1, source: "Historical study list", note: "Lower-bound template." },
-      { title: "Next Permutation", slug: "next-permutation", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 83, recent: 52, signal: "High", toughness: 3, source: "Historical study list", note: "Index reasoning and in-place suffix reversal." },
-      { title: "Minimum Size Subarray Sum", slug: "minimum-size-subarray-sum", topic: "Sliding Window and Prefix Sum", difficulty: "Medium", priority: 83, recent: 52, signal: "High", toughness: 2, source: "Historical study list", note: "Positive-number sliding window pattern." },
-      { title: "Set Matrix Zeroes", slug: "set-matrix-zeroes", topic: "Matrix and Simulation", difficulty: "Medium", priority: 82, recent: 47, signal: "High", toughness: 2, source: "Historical study list", note: "O(1) marker trick is expected." },
-      { title: "Word Ladder", slug: "word-ladder", topic: "Graphs and Union Find", difficulty: "Hard", priority: 82, recent: 47, signal: "High", toughness: 4, source: "Historical study list", note: "BFS shortest path over implicit graph." },
-      { title: "Serialize and Deserialize Binary Tree", slug: "serialize-and-deserialize-binary-tree", topic: "Trees and BST", difficulty: "Hard", priority: 82, recent: 47, signal: "High", toughness: 4, source: "Historical study list", note: "Design plus tree traversal; SDE-2 quality signal." },
-      { title: "Basic Calculator", slug: "basic-calculator", topic: "String and Parsing", difficulty: "Hard", priority: 82, recent: 47, signal: "High", toughness: 5, source: "Historical study list", note: "Stack parsing; excellent for C# string handling." },
-      { title: "Koko Eating Bananas", slug: "koko-eating-bananas", topic: "Binary Search", difficulty: "Medium", priority: 81, recent: 47, signal: "High", toughness: 3, source: "Historical study list", note: "Binary search over answer." },
-      { title: "Kth Largest Element in an Array", slug: "kth-largest-element-in-an-array", topic: "Design and Heap", difficulty: "Medium", priority: 81, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Heap or quickselect; discuss trade-offs." },
-      { title: "Product of Array Except Self", slug: "product-of-array-except-self", topic: "Arrays and Hashing", difficulty: "Medium", priority: 81, recent: 41, signal: "High", toughness: 2, source: "Historical study list", note: "Prefix/suffix without division." },
-      { title: "Minimum Window Substring", slug: "minimum-window-substring", topic: "Sliding Window and Prefix Sum", difficulty: "Hard", priority: 81, recent: 41, signal: "High", toughness: 5, source: "Historical study list", note: "Hard sliding window; high interview value." },
-      { title: "Course Schedule", slug: "course-schedule", topic: "Graphs and Union Find", difficulty: "Medium", priority: 80, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Topological sort and cycle detection." },
-      { title: "Word Break", slug: "word-break", topic: "Dynamic Programming", difficulty: "Medium", priority: 80, recent: 41, signal: "High", toughness: 4, source: "Historical study list", note: "DP with hash set; trie follow-up possible." },
-      { title: "Trapping Rain Water", slug: "trapping-rain-water", topic: "Two Pointers and Sorting", difficulty: "Hard", priority: 80, recent: 41, signal: "High", toughness: 4, source: "Historical study list", note: "Two-pointer proof and boundary max tracking." },
-      { title: "Largest Rectangle in Histogram", slug: "largest-rectangle-in-histogram", topic: "Stack and Queue", difficulty: "Hard", priority: 80, recent: 47, signal: "High", toughness: 5, source: "Historical study list", note: "Monotonic stack; leads to maximal rectangle." },
-      { title: "Merge k Sorted Lists", slug: "merge-k-sorted-lists", topic: "Design and Heap", difficulty: "Hard", priority: 79, recent: 33, signal: "High", toughness: 4, source: "Historical study list", note: "PriorityQueue in modern C# is useful here." },
-      { title: "Binary Tree Level Order Traversal", slug: "binary-tree-level-order-traversal", topic: "Trees and BST", difficulty: "Medium", priority: 79, recent: 50, signal: "High", toughness: 2, source: "Historical study list", note: "Queue BFS; clean level batching." },
-      { title: "Binary Tree Zigzag Level Order Traversal", slug: "binary-tree-zigzag-level-order-traversal", topic: "Trees and BST", difficulty: "Medium", priority: 79, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Common tree traversal variant." },
-      { title: "Reverse Nodes in k-Group", slug: "reverse-nodes-in-k-group", topic: "Linked List", difficulty: "Hard", priority: 79, recent: 50, signal: "High", toughness: 5, source: "Historical study list", note: "Pointer-heavy; senior loop stress test." },
-      { title: "House Robber", slug: "house-robber", topic: "Dynamic Programming", difficulty: "Medium", priority: 78, recent: 41, signal: "High", toughness: 2, source: "Historical study list", note: "Linear DP; ask for space optimization." },
-      { title: "Find First and Last Position of Element in Sorted Array", slug: "find-first-and-last-position-of-element-in-sorted-array", topic: "Binary Search", difficulty: "Medium", priority: 78, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Lower and upper bound precision." },
-      { title: "Longest Consecutive Sequence", slug: "longest-consecutive-sequence", topic: "Arrays and Hashing", difficulty: "Medium", priority: 78, recent: 50, signal: "High", toughness: 3, source: "Historical study list", note: "HashSet start-of-sequence optimization." },
-      { title: "Top K Frequent Elements", slug: "top-k-frequent-elements", topic: "Design and Heap", difficulty: "Medium", priority: 78, recent: 38, signal: "High", toughness: 3, source: "Historical study list", note: "Heap, bucket sort, and frequency map alternatives." },
-      { title: "Maximal Rectangle", slug: "maximal-rectangle", topic: "Stack and Queue", difficulty: "Hard", priority: 77, recent: 50, signal: "High", toughness: 5, source: "Historical study list", note: "Histogram pattern applied row by row." },
-      { title: "Find Minimum in Rotated Sorted Array", slug: "find-minimum-in-rotated-sorted-array", topic: "Binary Search", difficulty: "Medium", priority: 77, recent: 50, signal: "High", toughness: 2, source: "Historical study list", note: "Rotated-array binary search variant." },
-      { title: "Recover Binary Search Tree", slug: "recover-binary-search-tree", topic: "Trees and BST", difficulty: "Medium", priority: 77, recent: 50, signal: "High", toughness: 4, source: "Historical study list", note: "Inorder traversal with swapped nodes." },
-      { title: "Gas Station", slug: "gas-station", topic: "Greedy and Intervals", difficulty: "Medium", priority: 76, recent: 47, signal: "High", toughness: 3, source: "Historical study list", note: "Greedy reset proof." },
-      { title: "Permutations", slug: "permutations", topic: "Backtracking", difficulty: "Medium", priority: 76, recent: 41, signal: "High", toughness: 2, source: "Historical study list", note: "Backtracking baseline." },
-      { title: "Generate Parentheses", slug: "generate-parentheses", topic: "Backtracking", difficulty: "Medium", priority: 76, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Constraint-driven backtracking." },
-      { title: "Combination Sum", slug: "combination-sum", topic: "Backtracking", difficulty: "Medium", priority: 76, recent: 33, signal: "High", toughness: 3, source: "Historical study list", note: "Reuse choices; pruning and ordering." },
-      { title: "Combination Sum II", slug: "combination-sum-ii", topic: "Backtracking", difficulty: "Medium", priority: 76, recent: 50, signal: "High", toughness: 4, source: "Historical study list", note: "Duplicate handling is the main interview point." },
-      { title: "Edit Distance", slug: "edit-distance", topic: "Dynamic Programming", difficulty: "Medium", priority: 75, recent: 33, signal: "High", toughness: 5, source: "Historical study list", note: "2D DP; explain transitions carefully." },
-      { title: "Partition Equal Subset Sum", slug: "partition-equal-subset-sum", topic: "Dynamic Programming", difficulty: "Medium", priority: 75, recent: 33, signal: "High", toughness: 4, source: "Historical study list", note: "0/1 knapsack pattern." },
-      { title: "Min Stack", slug: "min-stack", topic: "Design and Heap", difficulty: "Medium", priority: 75, recent: 33, signal: "High", toughness: 2, source: "Historical study list", note: "Design coding with invariant." },
-      { title: "Online Stock Span", slug: "online-stock-span", topic: "Stack and Queue", difficulty: "Medium", priority: 74, recent: 41, signal: "Medium", toughness: 3, source: "Historical study list", note: "Monotonic stack with streaming API." },
-      { title: "Daily Temperatures", slug: "daily-temperatures", topic: "Stack and Queue", difficulty: "Medium", priority: 74, recent: 33, signal: "Medium", toughness: 3, source: "Historical study list", note: "Monotonic stack reusable pattern." },
-      { title: "Spiral Matrix", slug: "spiral-matrix", topic: "Matrix and Simulation", difficulty: "Medium", priority: 74, recent: 41, signal: "Medium", toughness: 3, source: "Historical study list", note: "Boundary simulation and edge cases." },
-      { title: "Search a 2D Matrix", slug: "search-a-2d-matrix", topic: "Matrix and Simulation", difficulty: "Medium", priority: 74, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Binary search over matrix." },
-      { title: "Search a 2D Matrix II", slug: "search-a-2d-matrix-ii", topic: "Matrix and Simulation", difficulty: "Medium", priority: 73, recent: 33, signal: "Medium", toughness: 3, source: "Historical study list", note: "Staircase search from top-right." },
-      { title: "Maximum Depth of Binary Tree", slug: "maximum-depth-of-binary-tree", topic: "Trees and BST", difficulty: "Easy", priority: 73, recent: 41, signal: "Medium", toughness: 1, source: "Historical study list", note: "Tree recursion baseline." },
-      { title: "Lowest Common Ancestor of a Binary Search Tree", slug: "lowest-common-ancestor-of-a-binary-search-tree", topic: "Trees and BST", difficulty: "Medium", priority: 73, recent: 33, signal: "Medium", toughness: 2, source: "Historical study list", note: "BST property; contrast with general binary tree." },
-      { title: "Validate Binary Search Tree", slug: "validate-binary-search-tree", topic: "Trees and BST", difficulty: "Medium", priority: 73, recent: 37, signal: "Medium", toughness: 3, source: "Historical study list", note: "Boundary propagation; long/int overflow discussion." },
-      { title: "Construct Binary Tree from Preorder and Inorder Traversal", slug: "construct-binary-tree-from-preorder-and-inorder-traversal", topic: "Trees and BST", difficulty: "Medium", priority: 72, recent: 36, signal: "Medium", toughness: 4, source: "Historical study list", note: "Recursion with index map." },
-      { title: "Binary Tree Maximum Path Sum", slug: "binary-tree-maximum-path-sum", topic: "Trees and BST", difficulty: "Hard", priority: 72, recent: 35, signal: "Medium", toughness: 5, source: "Historical study list", note: "Tree DP; strong senior signal." },
-      { title: "Copy List with Random Pointer", slug: "copy-list-with-random-pointer", topic: "Linked List", difficulty: "Medium", priority: 72, recent: 35, signal: "Medium", toughness: 3, source: "Historical study list", note: "Hash map copy or interleaving trick." },
-      { title: "Linked List Cycle", slug: "linked-list-cycle", topic: "Linked List", difficulty: "Easy", priority: 72, recent: 35, signal: "Medium", toughness: 1, source: "Historical study list", note: "Explicitly appears in SWE interview experience as loop detection." },
-      { title: "Intersection of Two Linked Lists", slug: "intersection-of-two-linked-lists", topic: "Linked List", difficulty: "Easy", priority: 72, recent: 50, signal: "Medium", toughness: 2, source: "Historical study list", note: "Two-pointer length-free technique." },
-      { title: "Palindrome Linked List", slug: "palindrome-linked-list", topic: "Linked List", difficulty: "Easy", priority: 71, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Reverse second half safely." },
-      { title: "Reorder List", slug: "reorder-list", topic: "Linked List", difficulty: "Medium", priority: 71, recent: 34, signal: "Medium", toughness: 3, source: "Historical study list", note: "Find middle, reverse, merge." },
-      { title: "First Unique Character in a String", slug: "first-unique-character-in-a-string", topic: "String and Parsing", difficulty: "Easy", priority: 71, recent: 34, signal: "Medium", toughness: 1, source: "Historical study list", note: "India experience mentions first non-repeating character." },
-      { title: "String to Integer (atoi)", slug: "string-to-integer-atoi", topic: "String and Parsing", difficulty: "Medium", priority: 70, recent: 41, signal: "Medium", toughness: 3, source: "Historical study list", note: "Parsing, signs, overflow, edge cases." },
-      { title: "Roman to Integer", slug: "roman-to-integer", topic: "String and Parsing", difficulty: "Easy", priority: 70, recent: 62, signal: "Medium", toughness: 1, source: "Historical study list", note: "Hash table plus scanning." },
-      { title: "Integer to Roman", slug: "integer-to-roman", topic: "String and Parsing", difficulty: "Medium", priority: 70, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Greedy symbol table." },
-      { title: "Add Strings", slug: "add-strings", topic: "String and Parsing", difficulty: "Easy", priority: 70, recent: 50, signal: "Medium", toughness: 2, source: "Historical study list", note: "Manual addition without numeric overflow." },
-      { title: "Pow(x, n)", slug: "powx-n", topic: "Math and Bit Manipulation", difficulty: "Medium", priority: 70, recent: 47, signal: "Medium", toughness: 3, source: "Historical study list", note: "Fast exponentiation and negative exponent edge cases." },
-      { title: "Single Number", slug: "single-number", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 69, recent: 52, signal: "Medium", toughness: 1, source: "Historical study list", note: "XOR invariant." },
-      { title: "Majority Element", slug: "majority-element", topic: "Arrays and Hashing", difficulty: "Easy", priority: 69, recent: 41, signal: "Medium", toughness: 2, source: "Historical study list", note: "Boyer-Moore vote; explain why it works." },
-      { title: "Contains Duplicate II", slug: "contains-duplicate-ii", topic: "Arrays and Hashing", difficulty: "Easy", priority: 69, recent: 33, signal: "Medium", toughness: 1, source: "Historical study list", note: "Sliding window plus HashSet." },
-      { title: "Frequency of the Most Frequent Element", slug: "frequency-of-the-most-frequent-element", topic: "Sliding Window and Prefix Sum", difficulty: "Medium", priority: 69, recent: 50, signal: "Medium", toughness: 3, source: "Historical study list", note: "Sorted sliding window with budget." },
-      { title: "4Sum", slug: "4sum", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 68, recent: 33, signal: "Medium", toughness: 3, source: "Historical study list", note: "Generalized k-sum and duplicate handling." },
-      { title: "Remove Duplicates from Sorted Array", slug: "remove-duplicates-from-sorted-array", topic: "Two Pointers and Sorting", difficulty: "Easy", priority: 68, recent: 47, signal: "Medium", toughness: 1, source: "Historical study list", note: "In-place write pointer." },
-      { title: "Intersection of Two Arrays", slug: "intersection-of-two-arrays", topic: "Arrays and Hashing", difficulty: "Easy", priority: 68, recent: 47, signal: "Medium", toughness: 1, source: "Historical study list", note: "HashSet and sorted two-pointer variants." },
-      { title: "Happy Number", slug: "happy-number", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 68, recent: 52, signal: "Medium", toughness: 2, source: "Historical study list", note: "Cycle detection outside linked lists." },
-      { title: "Sqrt(x)", slug: "sqrtx", topic: "Binary Search", difficulty: "Easy", priority: 67, recent: 41, signal: "Medium", toughness: 2, source: "Historical study list", note: "Integer binary search; avoid multiplication overflow." },
-      { title: "Reverse Integer", slug: "reverse-integer", topic: "Math and Bit Manipulation", difficulty: "Medium", priority: 67, recent: 56, signal: "Medium", toughness: 2, source: "Historical study list", note: "Overflow handling." },
-      { title: "Palindrome Number", slug: "palindrome-number", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 67, recent: 47, signal: "Medium", toughness: 1, source: "Historical study list", note: "Math-based palindrome check." },
-      { title: "Letter Combinations of a Phone Number", slug: "letter-combinations-of-a-phone-number", topic: "Backtracking", difficulty: "Medium", priority: 67, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Backtracking with mapping." },
-      { title: "Subsets", slug: "subsets", topic: "Backtracking", difficulty: "Medium", priority: 67, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "DFS and bit-mask variants." },
-      { title: "N-Queens", slug: "n-queens", topic: "Backtracking", difficulty: "Hard", priority: 67, recent: 41, signal: "Medium", toughness: 5, source: "Historical study list", note: "Backtracking with columns and diagonals." },
-      { title: "Sudoku Solver", slug: "sudoku-solver", topic: "Backtracking", difficulty: "Hard", priority: 66, recent: 41, signal: "Medium", toughness: 5, source: "Historical study list", note: "Constraint backtracking; optimize with sets." },
-      { title: "Restore IP Addresses", slug: "restore-ip-addresses", topic: "Backtracking", difficulty: "Medium", priority: 66, recent: 33, signal: "Medium", toughness: 3, source: "Historical study list", note: "Backtracking with validation constraints." },
-      { title: "Word Search", slug: "word-search", topic: "Backtracking", difficulty: "Medium", priority: 66, recent: 35, signal: "Medium", toughness: 3, source: "Historical study list", note: "Grid DFS with visited state." },
-      { title: "Pacific Atlantic Water Flow", slug: "pacific-atlantic-water-flow", topic: "Graphs and Union Find", difficulty: "Medium", priority: 65, recent: 34, signal: "Medium", toughness: 4, source: "Historical study list", note: "Reverse DFS/BFS from borders." },
-      { title: "Rotting Oranges", slug: "rotting-oranges", topic: "Graphs and Union Find", difficulty: "Medium", priority: 65, recent: 34, signal: "Medium", toughness: 3, source: "Historical study list", note: "Multi-source BFS." },
-      { title: "Clone Graph", slug: "clone-graph", topic: "Graphs and Union Find", difficulty: "Medium", priority: 65, recent: 34, signal: "Medium", toughness: 3, source: "Historical study list", note: "Graph traversal plus object-copy map." },
-      { title: "Accounts Merge", slug: "accounts-merge", topic: "Graphs and Union Find", difficulty: "Medium", priority: 65, recent: 33, signal: "Medium", toughness: 4, source: "Historical study list", note: "Union-find and grouping." },
-      { title: "Network Delay Time", slug: "network-delay-time", topic: "Graphs and Union Find", difficulty: "Medium", priority: 64, recent: 32, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Dijkstra with PriorityQueue." },
-      { title: "Cheapest Flights Within K Stops", slug: "cheapest-flights-within-k-stops", topic: "Graphs and Union Find", difficulty: "Medium", priority: 64, recent: 31, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Shortest path with stop constraint." },
-      { title: "Minimum Edge Reversals So Every Node Is Reachable", slug: "minimum-edge-reversals-so-every-node-is-reachable", topic: "Graphs and Union Find", difficulty: "Hard", priority: 64, recent: 60, signal: "Medium", toughness: 5, source: "Historical study list", note: "Recent hard graph/rerooting signal." },
-      { title: "Implement Trie (Prefix Tree)", slug: "implement-trie-prefix-tree", topic: "Design and Heap", difficulty: "Medium", priority: 64, recent: 32, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Design data structure with arrays/dictionaries." },
-      { title: "Design Add and Search Words Data Structure", slug: "design-add-and-search-words-data-structure", topic: "Design and Heap", difficulty: "Medium", priority: 64, recent: 31, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Trie plus wildcard DFS." },
-      { title: "Find Median from Data Stream", slug: "find-median-from-data-stream", topic: "Design and Heap", difficulty: "Hard", priority: 64, recent: 31, signal: "Coverage", toughness: 5, source: "Historical study list", note: "Two heaps and balancing invariant." },
-      { title: "Single-Threaded CPU", slug: "single-threaded-cpu", topic: "Design and Heap", difficulty: "Medium", priority: 63, recent: 33, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Sort plus heap scheduling." },
-      { title: "Task Scheduler", slug: "task-scheduler", topic: "Greedy and Intervals", difficulty: "Medium", priority: 63, recent: 31, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Greedy counting formula and heap simulation." },
-      { title: "Insert Interval", slug: "insert-interval", topic: "Greedy and Intervals", difficulty: "Medium", priority: 63, recent: 31, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Interval merge variant." },
-      { title: "Can Place Flowers", slug: "can-place-flowers", topic: "Greedy and Intervals", difficulty: "Easy", priority: 62, recent: 33, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Greedy edge-case exercise." },
-      { title: "Assign Cookies", slug: "assign-cookies", topic: "Greedy and Intervals", difficulty: "Easy", priority: 62, recent: 41, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Sort and greedy match." },
-      { title: "Increasing Triplet Subsequence", slug: "increasing-triplet-subsequence", topic: "Greedy and Intervals", difficulty: "Medium", priority: 62, recent: 33, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Track smallest and second smallest." },
-      { title: "Coin Change", slug: "coin-change", topic: "Dynamic Programming", difficulty: "Medium", priority: 62, recent: 30, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Unbounded knapsack DP." },
-      { title: "Decode Ways", slug: "decode-ways", topic: "Dynamic Programming", difficulty: "Medium", priority: 62, recent: 30, signal: "Coverage", toughness: 3, source: "Historical study list", note: "String DP and zero handling." },
-      { title: "Longest Increasing Subsequence", slug: "longest-increasing-subsequence", topic: "Dynamic Programming", difficulty: "Medium", priority: 62, recent: 30, signal: "Coverage", toughness: 4, source: "Historical study list", note: "O(n log n) patience sorting follow-up." },
-      { title: "Unique Paths", slug: "unique-paths", topic: "Dynamic Programming", difficulty: "Medium", priority: 61, recent: 30, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Grid DP baseline." },
-      { title: "Min Cost Climbing Stairs", slug: "min-cost-climbing-stairs", topic: "Dynamic Programming", difficulty: "Easy", priority: 61, recent: 30, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Simple rolling DP." },
-      { title: "Valid Sudoku", slug: "valid-sudoku", topic: "Matrix and Simulation", difficulty: "Medium", priority: 61, recent: 30, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Set-based validation across rows, columns, boxes." },
-      { title: "Game of Life", slug: "game-of-life", topic: "Matrix and Simulation", difficulty: "Medium", priority: 60, recent: 29, signal: "Coverage", toughness: 3, source: "Historical study list", note: "In-place state encoding." },
-      { title: "Evaluate Reverse Polish Notation", slug: "evaluate-reverse-polish-notation", topic: "Stack and Queue", difficulty: "Medium", priority: 60, recent: 29, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Stack parsing; integer division behavior in C#." },
-      { title: "Decode String", slug: "decode-string", topic: "Stack and Queue", difficulty: "Medium", priority: 60, recent: 29, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Nested stack parsing." },
-      { title: "Implement Stack using Queues", slug: "implement-stack-using-queues", topic: "Design and Heap", difficulty: "Easy", priority: 60, recent: 33, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Queue operation trade-offs." },
-      { title: "K-th Smallest in Lexicographical Order", slug: "k-th-smallest-in-lexicographical-order", topic: "Math and Bit Manipulation", difficulty: "Hard", priority: 60, recent: 60, signal: "Medium", toughness: 5, source: "Historical study list", note: "Recent hard math/trie-like traversal signal." },
-      { title: "Sum of All Subset XOR Totals", slug: "sum-of-all-subset-xor-totals", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 59, recent: 33, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Bit manipulation and subset enumeration." },
-      { title: "Set Mismatch", slug: "set-mismatch", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 59, recent: 33, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Counting, sorting, or bit trick options." },
-      { title: "Ransom Note", slug: "ransom-note", topic: "Arrays and Hashing", difficulty: "Easy", priority: 59, recent: 41, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Character counts." },
-      { title: "Merge Sorted Array", slug: "merge-sorted-array", topic: "Two Pointers and Sorting", difficulty: "Easy", priority: 59, recent: 59, signal: "Medium", toughness: 1, source: "Historical study list", note: "Reverse two-pointer merge." },
-      { title: "Max Consecutive Ones", slug: "max-consecutive-ones", topic: "Arrays and Hashing", difficulty: "Easy", priority: 58, recent: 52, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Scan baseline; follow-up to allow flips." },
-      { title: "Is Subsequence", slug: "is-subsequence", topic: "Two Pointers and Sorting", difficulty: "Easy", priority: 58, recent: 33, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Two pointers; discuss preprocessing for many queries." },
-      { title: "Maximum Difference Between Even and Odd Frequency I", slug: "maximum-difference-between-even-and-odd-frequency-i", topic: "Arrays and Hashing", difficulty: "Easy", priority: 57, recent: 50, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Recent easy counting signal." },
-      { title: "Minimum Operations to Reduce an Integer to 0", slug: "minimum-operations-to-reduce-an-integer-to-0", topic: "Math and Bit Manipulation", difficulty: "Medium", priority: 57, recent: 50, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Recent greedy/bit manipulation signal." },
-      { title: "Zero Array Transformation III", slug: "zero-array-transformation-iii", topic: "Greedy and Intervals", difficulty: "Medium", priority: 56, recent: 50, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Recent heap/greedy coverage item." },
-      { title: "Alien Dictionary", url: "https://www.geeksforgeeks.org/problems/alien-dictionary/1", topic: "Graphs and Union Find", difficulty: "Hard", priority: 56, recent: 28, signal: "Coverage", toughness: 5, source: "Historical study list", note: "Topological sort variant; use GFG free practice link." },
-      { title: "Job Sequencing Problem", url: "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1", topic: "Greedy and Intervals", difficulty: "Medium", priority: 55, recent: 28, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Greedy scheduling pattern seen in India prep lists." }
+      { title: "Two Sum", slug: "two-sum", topic: "Arrays and Hashing", difficulty: "Easy", priority: 100, recent: 100, signal: "Very High", toughness: 1, source: "Historical study list", note: "Look up target − x in a Dictionary before storing x so you never reuse an index." },
+      { title: "Longest Substring Without Repeating Characters", slug: "longest-substring-without-repeating-characters", topic: "Sliding Window and Prefix Sum", difficulty: "Medium", priority: 96, recent: 69, signal: "Very High", toughness: 3, source: "Historical study list", note: "Move the left edge past the repeated character’s last index. Never move it backward." },
+      { title: "3Sum", slug: "3sum", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 95, recent: 69, signal: "Very High", toughness: 3, source: "Historical study list", note: "Sort, fix one number and scan inward. Skip equal values after each match." },
+      { title: "Move Zeroes", slug: "move-zeroes", topic: "Two Pointers and Sorting", difficulty: "Easy", priority: 94, recent: 69, signal: "Very High", toughness: 1, source: "Historical study list", note: "Write nonzero values in order, then fill the remaining positions with zeros." },
+      { title: "Subarray Sum Equals K", slug: "subarray-sum-equals-k", topic: "Sliding Window and Prefix Sum", difficulty: "Medium", priority: 93, recent: 64, signal: "Very High", toughness: 3, source: "Historical study list", note: "Seed prefix sum 0 with count 1. Count earlier prefixes equal to sum − k before recording sum." },
+      { title: "LRU Cache", slug: "lru-cache", topic: "Design and Heap", difficulty: "Medium", priority: 93, recent: 64, signal: "Very High", toughness: 4, source: "Historical study list", note: "Map each key to a doubly linked node. Move hits to the front and evict from the tail." },
+      { title: "Best Time to Buy and Sell Stock", slug: "best-time-to-buy-and-sell-stock", topic: "Arrays and Hashing", difficulty: "Easy", priority: 92, recent: 64, signal: "Very High", toughness: 1, source: "Historical study list", note: "Track the cheapest earlier price and the best profit so far." },
+      { title: "Maximum Subarray", slug: "maximum-subarray", topic: "Dynamic Programming", difficulty: "Medium", priority: 92, recent: 62, signal: "Very High", toughness: 2, source: "Historical study list", note: "Kadane’s algorithm extends the last sum or starts over. Initialize with the first value for all-negative input." },
+      { title: "Number of Islands", slug: "number-of-islands", topic: "Graphs and Union Find", difficulty: "Medium", priority: 91, recent: 62, signal: "Very High", toughness: 3, source: "Historical study list", note: "Flood-fill each unseen island. Mark cells when enqueued to avoid duplicate visits." },
+      { title: "Find Peak Element", slug: "find-peak-element", topic: "Binary Search", difficulty: "Medium", priority: 90, recent: 67, signal: "Very High", toughness: 3, source: "Historical study list", note: "Compare mid with mid + 1. An upward slope guarantees a peak to the right." },
+      { title: "Median of Two Sorted Arrays", slug: "median-of-two-sorted-arrays", topic: "Binary Search", difficulty: "Hard", priority: 90, recent: 64, signal: "Very High", toughness: 5, source: "Historical study list", note: "Partition the shorter array until each left maximum fits below the opposite right minimum." },
+      { title: "Group Anagrams", slug: "group-anagrams", topic: "Arrays and Hashing", difficulty: "Medium", priority: 89, recent: 59, signal: "Very High", toughness: 2, source: "Historical study list", note: "Group by sorted letters or a tuple of letter counts." },
+      { title: "Merge Intervals", slug: "merge-intervals", topic: "Greedy and Intervals", difficulty: "Medium", priority: 89, recent: 59, signal: "Very High", toughness: 2, source: "Historical study list", note: "Sort by start. Extend the last interval whenever the next start is within its end." },
+      { title: "Rotate Image", slug: "rotate-image", topic: "Matrix and Simulation", difficulty: "Medium", priority: 88, recent: 59, signal: "Very High", toughness: 3, source: "Historical study list", note: "Transpose the square matrix, then reverse each row for a clockwise turn." },
+      { title: "Longest Palindromic Substring", slug: "longest-palindromic-substring", topic: "String and Parsing", difficulty: "Medium", priority: 88, recent: 62, signal: "Very High", toughness: 3, source: "Historical study list", note: "Expand around both single-character centers and gaps between characters." },
+      { title: "Search in Rotated Sorted Array", slug: "search-in-rotated-sorted-array", topic: "Binary Search", difficulty: "Medium", priority: 88, recent: 52, signal: "Very High", toughness: 3, source: "Historical study list", note: "Find the sorted half and test whether its range contains the target." },
+      { title: "Single Element in a Sorted Array", slug: "single-element-in-a-sorted-array", topic: "Binary Search", difficulty: "Medium", priority: 87, recent: 74, signal: "Very High", toughness: 3, source: "Historical study list", note: "Align mid to an even index. A matching pair means the single element is farther right." },
+      { title: "Climbing Stairs", slug: "climbing-stairs", topic: "Dynamic Programming", difficulty: "Easy", priority: 87, recent: 64, signal: "High", toughness: 1, source: "Historical study list", note: "Count paths ending with a one-step or two-step jump. There is one way to climb zero steps." },
+      { title: "Add Two Numbers", slug: "add-two-numbers", topic: "Linked List", difficulty: "Medium", priority: 86, recent: 59, signal: "High", toughness: 3, source: "Historical study list", note: "Keep adding while either list or the carry remains." },
+      { title: "Merge Two Sorted Lists", slug: "merge-two-sorted-lists", topic: "Linked List", difficulty: "Easy", priority: 86, recent: 56, signal: "High", toughness: 1, source: "Historical study list", note: "Append the smaller head to a dummy tail, then attach the remaining list." },
+      { title: "Sliding Window Maximum", slug: "sliding-window-maximum", topic: "Stack and Queue", difficulty: "Hard", priority: 86, recent: 47, signal: "High", toughness: 4, source: "Historical study list", note: "Keep indices in a decreasing deque. Expire old indices before reading the maximum." },
+      { title: "Valid Parentheses", slug: "valid-parentheses", topic: "Stack and Queue", difficulty: "Easy", priority: 85, recent: 41, signal: "High", toughness: 1, source: "Historical study list", note: "Push expected closing brackets. Reject mismatches and leftover openings." },
+      { title: "Reverse Linked List", slug: "reverse-linked-list", topic: "Linked List", difficulty: "Easy", priority: 85, recent: 47, signal: "High", toughness: 1, source: "Historical study list", note: "Save the next node before redirecting the current link." },
+      { title: "Sort Colors", slug: "sort-colors", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 84, recent: 56, signal: "High", toughness: 2, source: "Historical study list", note: "Maintain three regions. Recheck the value swapped in from the right." },
+      { title: "Rotate Array", slug: "rotate-array", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 84, recent: 56, signal: "High", toughness: 2, source: "Historical study list", note: "Reduce k modulo n. Reverse the array, then reverse the two resulting parts." },
+      { title: "Jump Game II", slug: "jump-game-ii", topic: "Greedy and Intervals", difficulty: "Medium", priority: 84, recent: 56, signal: "High", toughness: 3, source: "Historical study list", note: "Track the farthest reachable index. Count a jump only at the current boundary." },
+      { title: "Container With Most Water", slug: "container-with-most-water", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 84, recent: 52, signal: "High", toughness: 2, source: "Historical study list", note: "Move the shorter side because keeping it can only reduce the width at that height." },
+      { title: "Search Insert Position", slug: "search-insert-position", topic: "Binary Search", difficulty: "Easy", priority: 83, recent: 52, signal: "High", toughness: 1, source: "Historical study list", note: "Find the first index whose value is at least the target, or return the length." },
+      { title: "Next Permutation", slug: "next-permutation", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 83, recent: 52, signal: "High", toughness: 3, source: "Historical study list", note: "Find the rightmost rise, swap with the next larger suffix value and reverse the suffix." },
+      { title: "Minimum Size Subarray Sum", slug: "minimum-size-subarray-sum", topic: "Sliding Window and Prefix Sum", difficulty: "Medium", priority: 83, recent: 52, signal: "High", toughness: 2, source: "Historical study list", note: "Positive values let you shrink the window while its sum meets the target." },
+      { title: "Set Matrix Zeroes", slug: "set-matrix-zeroes", topic: "Matrix and Simulation", difficulty: "Medium", priority: 82, recent: 47, signal: "High", toughness: 2, source: "Historical study list", note: "Use the first row and column as markers. Save their original zero flags." },
+      { title: "Word Ladder", slug: "word-ladder", topic: "Graphs and Union Find", difficulty: "Hard", priority: 82, recent: 47, signal: "High", toughness: 4, source: "Historical study list", note: "Use BFS over one-letter changes. Mark words visited when enqueued." },
+      { title: "Serialize and Deserialize Binary Tree", slug: "serialize-and-deserialize-binary-tree", topic: "Trees and BST", difficulty: "Hard", priority: 82, recent: 47, signal: "High", toughness: 4, source: "Historical study list", note: "Write null markers with preorder values so decoding preserves missing children." },
+      { title: "Basic Calculator", slug: "basic-calculator", topic: "String and Parsing", difficulty: "Hard", priority: 82, recent: 47, signal: "High", toughness: 5, source: "Historical study list", note: "Push the running total and sign at each opening parenthesis." },
+      { title: "Koko Eating Bananas", slug: "koko-eating-bananas", topic: "Binary Search", difficulty: "Medium", priority: 81, recent: 47, signal: "High", toughness: 3, source: "Historical study list", note: "Binary-search the lowest speed whose rounded-up hours fit the budget." },
+      { title: "Kth Largest Element in an Array", slug: "kth-largest-element-in-an-array", topic: "Design and Heap", difficulty: "Medium", priority: 81, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Compare a size-k min-heap for streams with quickselect for mutable arrays." },
+      { title: "Product of Array Except Self", slug: "product-of-array-except-self", topic: "Arrays and Hashing", difficulty: "Medium", priority: 81, recent: 41, signal: "High", toughness: 2, source: "Historical study list", note: "Store prefix products in the output, then multiply by a running suffix product." },
+      { title: "Minimum Window Substring", slug: "minimum-window-substring", topic: "Sliding Window and Prefix Sum", difficulty: "Hard", priority: 81, recent: 41, signal: "High", toughness: 5, source: "Historical study list", note: "Count required copies of each character. Shrink only while all counts are met." },
+      { title: "Course Schedule", slug: "course-schedule", topic: "Graphs and Union Find", difficulty: "Medium", priority: 80, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Remove zero-indegree courses. A cycle remains if any courses are left." },
+      { title: "Word Break", slug: "word-break", topic: "Dynamic Programming", difficulty: "Medium", priority: 80, recent: 41, signal: "High", toughness: 4, source: "Historical study list", note: "Mark a prefix reachable when a dictionary word follows a reachable split." },
+      { title: "Trapping Rain Water", slug: "trapping-rain-water", topic: "Two Pointers and Sorting", difficulty: "Hard", priority: 80, recent: 41, signal: "High", toughness: 4, source: "Historical study list", note: "Process the side with the lower running maximum. That bound fixes the trapped water." },
+      { title: "Largest Rectangle in Histogram", slug: "largest-rectangle-in-histogram", topic: "Stack and Queue", difficulty: "Hard", priority: 80, recent: 47, signal: "High", toughness: 5, source: "Historical study list", note: "A shorter bar ends taller rectangles. Pop indices to find their widths." },
+      { title: "Merge k Sorted Lists", slug: "merge-k-sorted-lists", topic: "Design and Heap", difficulty: "Hard", priority: 79, recent: 33, signal: "High", toughness: 4, source: "Historical study list", note: "Keep one head per list in a PriorityQueue. Replace each extracted head with its successor." },
+      { title: "Binary Tree Level Order Traversal", slug: "binary-tree-level-order-traversal", topic: "Trees and BST", difficulty: "Medium", priority: 79, recent: 50, signal: "High", toughness: 2, source: "Historical study list", note: "Read the queue size once at the start of each level." },
+      { title: "Binary Tree Zigzag Level Order Traversal", slug: "binary-tree-zigzag-level-order-traversal", topic: "Trees and BST", difficulty: "Medium", priority: 79, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Write alternate BFS levels from right to left without changing child order." },
+      { title: "Reverse Nodes in k-Group", slug: "reverse-nodes-in-k-group", topic: "Linked List", difficulty: "Hard", priority: 79, recent: 50, signal: "High", toughness: 5, source: "Historical study list", note: "Verify k nodes remain before reversing. Reconnect the old head to the next group." },
+      { title: "House Robber", slug: "house-robber", topic: "Dynamic Programming", difficulty: "Medium", priority: 78, recent: 41, signal: "High", toughness: 2, source: "Historical study list", note: "Compare skipping this house with adding it to the best total two houses back." },
+      { title: "Find First and Last Position of Element in Sorted Array", slug: "find-first-and-last-position-of-element-in-sorted-array", topic: "Binary Search", difficulty: "Medium", priority: 78, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Find the first index at least the target and the first strictly above it. Check for absence." },
+      { title: "Longest Consecutive Sequence", slug: "longest-consecutive-sequence", topic: "Arrays and Hashing", difficulty: "Medium", priority: 78, recent: 50, signal: "High", toughness: 3, source: "Historical study list", note: "Start counting only at values whose predecessor is missing from the set." },
+      { title: "Top K Frequent Elements", slug: "top-k-frequent-elements", topic: "Design and Heap", difficulty: "Medium", priority: 78, recent: 38, signal: "High", toughness: 3, source: "Historical study list", note: "Count values first, then use frequency buckets or a size-k heap." },
+      { title: "Maximal Rectangle", slug: "maximal-rectangle", topic: "Stack and Queue", difficulty: "Hard", priority: 77, recent: 50, signal: "High", toughness: 5, source: "Historical study list", note: "Accumulate consecutive ones per column and solve a histogram at each row." },
+      { title: "Find Minimum in Rotated Sorted Array", slug: "find-minimum-in-rotated-sorted-array", topic: "Binary Search", difficulty: "Medium", priority: 77, recent: 50, signal: "High", toughness: 2, source: "Historical study list", note: "Compare mid to the right endpoint. Keep mid when it could be the minimum." },
+      { title: "Recover Binary Search Tree", slug: "recover-binary-search-tree", topic: "Trees and BST", difficulty: "Medium", priority: 77, recent: 50, signal: "High", toughness: 4, source: "Historical study list", note: "Track inorder drops. Swap the first misplaced predecessor with the last misplaced successor." },
+      { title: "Gas Station", slug: "gas-station", topic: "Greedy and Intervals", difficulty: "Medium", priority: 76, recent: 47, signal: "High", toughness: 3, source: "Historical study list", note: "If a segment runs out of fuel, skip every start in it. Check total fuel separately." },
+      { title: "Permutations", slug: "permutations", topic: "Backtracking", difficulty: "Medium", priority: 76, recent: 41, signal: "High", toughness: 2, source: "Historical study list", note: "Mark an index used before descending and unmark on return." },
+      { title: "Generate Parentheses", slug: "generate-parentheses", topic: "Backtracking", difficulty: "Medium", priority: 76, recent: 41, signal: "High", toughness: 3, source: "Historical study list", note: "Open up to n pairs. Close only when more opens than closes have been used." },
+      { title: "Combination Sum", slug: "combination-sum", topic: "Backtracking", difficulty: "Medium", priority: 76, recent: 33, signal: "High", toughness: 3, source: "Historical study list", note: "Recurse from the same index to allow reuse without changing order." },
+      { title: "Combination Sum II", slug: "combination-sum-ii", topic: "Backtracking", difficulty: "Medium", priority: 76, recent: 50, signal: "High", toughness: 4, source: "Historical study list", note: "Sort and skip equal sibling choices. Advance past the chosen index." },
+      { title: "Edit Distance", slug: "edit-distance", topic: "Dynamic Programming", difficulty: "Medium", priority: 75, recent: 33, signal: "High", toughness: 5, source: "Historical study list", note: "For differing characters, compare insertion, deletion and replacement costs." },
+      { title: "Partition Equal Subset Sum", slug: "partition-equal-subset-sum", topic: "Dynamic Programming", difficulty: "Medium", priority: 75, recent: 33, signal: "High", toughness: 4, source: "Historical study list", note: "Reject odd totals. Update reachable sums downward to use each number once." },
+      { title: "Min Stack", slug: "min-stack", topic: "Design and Heap", difficulty: "Medium", priority: 75, recent: 33, signal: "High", toughness: 2, source: "Historical study list", note: "Store the minimum at each depth so popping a duplicate minimum works." },
+      { title: "Online Stock Span", slug: "online-stock-span", topic: "Stack and Queue", difficulty: "Medium", priority: 74, recent: 41, signal: "Medium", toughness: 3, source: "Historical study list", note: "Pop prices at most today’s price and add their stored spans." },
+      { title: "Daily Temperatures", slug: "daily-temperatures", topic: "Stack and Queue", difficulty: "Medium", priority: 74, recent: 33, signal: "Medium", toughness: 3, source: "Historical study list", note: "Keep unresolved indices on a stack. A warmer day resolves each cooler top." },
+      { title: "Spiral Matrix", slug: "spiral-matrix", topic: "Matrix and Simulation", difficulty: "Medium", priority: 74, recent: 41, signal: "Medium", toughness: 3, source: "Historical study list", note: "Shrink four bounds and recheck them before walking the bottom row or left column." },
+      { title: "Search a 2D Matrix", slug: "search-a-2d-matrix", topic: "Matrix and Simulation", difficulty: "Medium", priority: 74, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Binary-search a virtual array. Divide the index by the column count for the row." },
+      { title: "Search a 2D Matrix II", slug: "search-a-2d-matrix-ii", topic: "Matrix and Simulation", difficulty: "Medium", priority: 73, recent: 33, signal: "Medium", toughness: 3, source: "Historical study list", note: "From the top right, move left for smaller targets and down for larger ones." },
+      { title: "Maximum Depth of Binary Tree", slug: "maximum-depth-of-binary-tree", topic: "Trees and BST", difficulty: "Easy", priority: 73, recent: 41, signal: "Medium", toughness: 1, source: "Historical study list", note: "An empty tree has depth zero. Add one to the larger child depth." },
+      { title: "Lowest Common Ancestor of a Binary Search Tree", slug: "lowest-common-ancestor-of-a-binary-search-tree", topic: "Trees and BST", difficulty: "Medium", priority: 73, recent: 33, signal: "Medium", toughness: 2, source: "Historical study list", note: "Follow both keys until their paths split or one key matches the current node." },
+      { title: "Validate Binary Search Tree", slug: "validate-binary-search-tree", topic: "Trees and BST", difficulty: "Medium", priority: 73, recent: 37, signal: "Medium", toughness: 3, source: "Historical study list", note: "Pass open bounds from all ancestors. Use long bounds for extreme int keys." },
+      { title: "Construct Binary Tree from Preorder and Inorder Traversal", slug: "construct-binary-tree-from-preorder-and-inorder-traversal", topic: "Trees and BST", difficulty: "Medium", priority: 72, recent: 36, signal: "Medium", toughness: 4, source: "Historical study list", note: "Read roots from preorder and split inorder ranges with an index map." },
+      { title: "Binary Tree Maximum Path Sum", slug: "binary-tree-maximum-path-sum", topic: "Trees and BST", difficulty: "Hard", priority: 72, recent: 35, signal: "Medium", toughness: 5, source: "Historical study list", note: "Return one downward branch but test both at the current node. Allow a single negative node." },
+      { title: "Copy List with Random Pointer", slug: "copy-list-with-random-pointer", topic: "Linked List", difficulty: "Medium", priority: 72, recent: 35, signal: "Medium", toughness: 3, source: "Historical study list", note: "Map originals to copies before wiring next and random links." },
+      { title: "Linked List Cycle", slug: "linked-list-cycle", topic: "Linked List", difficulty: "Easy", priority: 72, recent: 35, signal: "Medium", toughness: 1, source: "Historical study list", note: "Advance pointers by one and two steps. Compare node identity after moving." },
+      { title: "Intersection of Two Linked Lists", slug: "intersection-of-two-linked-lists", topic: "Linked List", difficulty: "Easy", priority: 72, recent: 50, signal: "Medium", toughness: 2, source: "Historical study list", note: "Switch heads at the end of each list to equalize total distance." },
+      { title: "Palindrome Linked List", slug: "palindrome-linked-list", topic: "Linked List", difficulty: "Easy", priority: 71, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Reverse the second half for comparison, then restore it." },
+      { title: "Reorder List", slug: "reorder-list", topic: "Linked List", difficulty: "Medium", priority: 71, recent: 34, signal: "Medium", toughness: 3, source: "Historical study list", note: "Split at the middle, reverse the back half and weave alternating nodes." },
+      { title: "First Unique Character in a String", slug: "first-unique-character-in-a-string", topic: "String and Parsing", difficulty: "Easy", priority: 71, recent: 34, signal: "Medium", toughness: 1, source: "Historical study list", note: "Count characters, then scan the original order for the first count of one." },
+      { title: "String to Integer (atoi)", slug: "string-to-integer-atoi", topic: "String and Parsing", difficulty: "Medium", priority: 70, recent: 41, signal: "Medium", toughness: 3, source: "Historical study list", note: "Skip leading spaces, read one sign and check bounds before multiplying by ten." },
+      { title: "Roman to Integer", slug: "roman-to-integer", topic: "String and Parsing", difficulty: "Easy", priority: 70, recent: 62, signal: "Medium", toughness: 1, source: "Historical study list", note: "Subtract a symbol when the next value is larger. Otherwise add it." },
+      { title: "Integer to Roman", slug: "integer-to-roman", topic: "String and Parsing", difficulty: "Medium", priority: 70, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Consume the largest fitting symbol, including subtractive pairs such as IV." },
+      { title: "Add Strings", slug: "add-strings", topic: "String and Parsing", difficulty: "Easy", priority: 70, recent: 50, signal: "Medium", toughness: 2, source: "Historical study list", note: "Add digits from the right and carry into the next column." },
+      { title: "Pow(x, n)", slug: "powx-n", topic: "Math and Bit Manipulation", difficulty: "Medium", priority: 70, recent: 47, signal: "Medium", toughness: 3, source: "Historical study list", note: "Widen the exponent to long before negation, then square the base at each step." },
+      { title: "Single Number", slug: "single-number", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 69, recent: 52, signal: "Medium", toughness: 1, source: "Historical study list", note: "XOR cancels equal pairs and leaves the unpaired value." },
+      { title: "Majority Element", slug: "majority-element", topic: "Arrays and Hashing", difficulty: "Easy", priority: 69, recent: 41, signal: "Medium", toughness: 2, source: "Historical study list", note: "Cancel unlike pairs with Boyer–Moore. Verify the candidate if a majority is optional." },
+      { title: "Contains Duplicate II", slug: "contains-duplicate-ii", topic: "Arrays and Hashing", difficulty: "Easy", priority: 69, recent: 33, signal: "Medium", toughness: 1, source: "Historical study list", note: "Keep the preceding k values in a set. Check before inserting." },
+      { title: "Frequency of the Most Frequent Element", slug: "frequency-of-the-most-frequent-element", topic: "Sliding Window and Prefix Sum", difficulty: "Medium", priority: 69, recent: 50, signal: "Medium", toughness: 3, source: "Historical study list", note: "Sort and raise each window to its maximum. Use long for width × maximum − sum." },
+      { title: "4Sum", slug: "4sum", topic: "Two Pointers and Sorting", difficulty: "Medium", priority: 68, recent: 33, signal: "Medium", toughness: 3, source: "Historical study list", note: "Sort, fix two values and scan with two pointers. Widen before adding and skip duplicates." },
+      { title: "Remove Duplicates from Sorted Array", slug: "remove-duplicates-from-sorted-array", topic: "Two Pointers and Sorting", difficulty: "Easy", priority: 68, recent: 47, signal: "Medium", toughness: 1, source: "Historical study list", note: "Write each changed value once and return the write count." },
+      { title: "Intersection of Two Arrays", slug: "intersection-of-two-arrays", topic: "Arrays and Hashing", difficulty: "Easy", priority: 68, recent: 47, signal: "Medium", toughness: 1, source: "Historical study list", note: "Remove a match from the first set so each output value appears once." },
+      { title: "Happy Number", slug: "happy-number", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 68, recent: 52, signal: "Medium", toughness: 2, source: "Historical study list", note: "Treat digit-square sums as links. Detect a cycle or stop at one." },
+      { title: "Sqrt(x)", slug: "sqrtx", topic: "Binary Search", difficulty: "Easy", priority: 67, recent: 41, signal: "Medium", toughness: 2, source: "Historical study list", note: "Binary-search the largest feasible root. Square in long to avoid overflow." },
+      { title: "Reverse Integer", slug: "reverse-integer", topic: "Math and Bit Manipulation", difficulty: "Medium", priority: 67, recent: 56, signal: "Medium", toughness: 2, source: "Historical study list", note: "Check bounds before appending each digit. Return zero on overflow." },
+      { title: "Palindrome Number", slug: "palindrome-number", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 67, recent: 47, signal: "Medium", toughness: 1, source: "Historical study list", note: "Reject negative numbers and nonzero multiples of ten. Reverse only half the digits." },
+      { title: "Letter Combinations of a Phone Number", slug: "letter-combinations-of-a-phone-number", topic: "Backtracking", difficulty: "Medium", priority: 67, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Choose one letter per digit and undo it on return." },
+      { title: "Subsets", slug: "subsets", topic: "Backtracking", difficulty: "Medium", priority: 67, recent: 47, signal: "Medium", toughness: 2, source: "Historical study list", note: "Record a copy of the current path before trying each later index." },
+      { title: "N-Queens", slug: "n-queens", topic: "Backtracking", difficulty: "Hard", priority: 67, recent: 41, signal: "Medium", toughness: 5, source: "Historical study list", note: "Place one queen per row. Track columns and both diagonal keys, row ± column." },
+      { title: "Sudoku Solver", slug: "sudoku-solver", topic: "Backtracking", difficulty: "Hard", priority: 66, recent: 41, signal: "Medium", toughness: 5, source: "Historical study list", note: "Track used digits by row, column and box. Restore all three on a failed branch." },
+      { title: "Restore IP Addresses", slug: "restore-ip-addresses", topic: "Backtracking", difficulty: "Medium", priority: 66, recent: 33, signal: "Medium", toughness: 3, source: "Historical study list", note: "Build four segments from 0 to 255. Reject leading zeros on multi-digit segments." },
+      { title: "Word Search", slug: "word-search", topic: "Backtracking", difficulty: "Medium", priority: 66, recent: 35, signal: "Medium", toughness: 3, source: "Historical study list", note: "Mark a cell during DFS and restore it when leaving the path." },
+      { title: "Pacific Atlantic Water Flow", slug: "pacific-atlantic-water-flow", topic: "Graphs and Union Find", difficulty: "Medium", priority: 65, recent: 34, signal: "Medium", toughness: 4, source: "Historical study list", note: "Search uphill from each ocean boundary, then intersect the two reachable sets." },
+      { title: "Rotting Oranges", slug: "rotting-oranges", topic: "Graphs and Union Find", difficulty: "Medium", priority: 65, recent: 34, signal: "Medium", toughness: 3, source: "Historical study list", note: "Start BFS with every rotten orange. Each layer costs one minute." },
+      { title: "Clone Graph", slug: "clone-graph", topic: "Graphs and Union Find", difficulty: "Medium", priority: 65, recent: 34, signal: "Medium", toughness: 3, source: "Historical study list", note: "Register the clone before visiting neighbors to preserve cycles and shared nodes." },
+      { title: "Accounts Merge", slug: "accounts-merge", topic: "Graphs and Union Find", difficulty: "Medium", priority: 65, recent: 33, signal: "Medium", toughness: 4, source: "Historical study list", note: "Union accounts sharing an email. Group emails by root and sort each group." },
+      { title: "Network Delay Time", slug: "network-delay-time", topic: "Graphs and Union Find", difficulty: "Medium", priority: 64, recent: 32, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Run Dijkstra from the source. Return the largest distance or −1 for unreachable nodes." },
+      { title: "Cheapest Flights Within K Stops", slug: "cheapest-flights-within-k-stops", topic: "Graphs and Union Find", difficulty: "Medium", priority: 64, recent: 31, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Relax from a copy of the previous distances for k + 1 rounds." },
+      { title: "Minimum Edge Reversals So Every Node Is Reachable", slug: "minimum-edge-reversals-so-every-node-is-reachable", topic: "Graphs and Union Find", difficulty: "Hard", priority: 64, recent: 60, signal: "Medium", toughness: 5, source: "Historical study list", note: "Count reversals for one root. Moving across an edge changes only that edge’s cost." },
+      { title: "Implement Trie (Prefix Tree)", slug: "implement-trie-prefix-tree", topic: "Design and Heap", difficulty: "Medium", priority: 64, recent: 32, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Separate terminal markers from prefix nodes so app and apple can coexist." },
+      { title: "Design Add and Search Words Data Structure", slug: "design-add-and-search-words-data-structure", topic: "Design and Heap", difficulty: "Medium", priority: 64, recent: 31, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Follow a literal edge directly. Branch across children for a wildcard." },
+      { title: "Find Median from Data Stream", slug: "find-median-from-data-stream", topic: "Design and Heap", difficulty: "Hard", priority: 64, recent: 31, signal: "Coverage", toughness: 5, source: "Historical study list", note: "Keep the lower max-heap and upper min-heap within one element of each other." },
+      { title: "Single-Threaded CPU", slug: "single-threaded-cpu", topic: "Design and Heap", difficulty: "Medium", priority: 63, recent: 33, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Sort by arrival and heap available tasks by duration, then index. Jump over idle time." },
+      { title: "Task Scheduler", slug: "task-scheduler", topic: "Greedy and Intervals", difficulty: "Medium", priority: 63, recent: 31, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Schedule the most frequent available task and track its cooldown." },
+      { title: "Insert Interval", slug: "insert-interval", topic: "Greedy and Intervals", difficulty: "Medium", priority: 63, recent: 31, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Copy intervals before the new one, absorb overlaps and append the rest." },
+      { title: "Can Place Flowers", slug: "can-place-flowers", topic: "Greedy and Intervals", difficulty: "Easy", priority: 62, recent: 33, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Plant only when both neighbors are empty. Treat missing neighbors as empty." },
+      { title: "Assign Cookies", slug: "assign-cookies", topic: "Greedy and Intervals", difficulty: "Easy", priority: 62, recent: 41, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Sort both lists and give the smallest fitting cookie to the least demanding child." },
+      { title: "Increasing Triplet Subsequence", slug: "increasing-triplet-subsequence", topic: "Greedy and Intervals", difficulty: "Medium", priority: 62, recent: 33, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Keep the smallest first value and smallest valid pair ending. A larger third completes it." },
+      { title: "Coin Change", slug: "coin-change", topic: "Dynamic Programming", difficulty: "Medium", priority: 62, recent: 30, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Try each coin as the final choice. Ignore unreachable remainders." },
+      { title: "Decode Ways", slug: "decode-ways", topic: "Dynamic Programming", difficulty: "Medium", priority: 62, recent: 30, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Count valid one- and two-digit endings. Zero cannot stand alone." },
+      { title: "Longest Increasing Subsequence", slug: "longest-increasing-subsequence", topic: "Dynamic Programming", difficulty: "Medium", priority: 62, recent: 30, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Replace the first tail at least as large as each value to keep subsequences strictly increasing." },
+      { title: "Unique Paths", slug: "unique-paths", topic: "Dynamic Programming", difficulty: "Medium", priority: 61, recent: 30, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Add paths from above and left. The first row and column each have one path." },
+      { title: "Min Cost Climbing Stairs", slug: "min-cost-climbing-stairs", topic: "Dynamic Programming", difficulty: "Easy", priority: 61, recent: 30, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Pay the cheaper of the two preceding routes to reach each step." },
+      { title: "Valid Sudoku", slug: "valid-sudoku", topic: "Matrix and Simulation", difficulty: "Medium", priority: 61, recent: 30, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Ignore blanks and reject any repeated digit in a row, column or box." },
+      { title: "Game of Life", slug: "game-of-life", topic: "Matrix and Simulation", difficulty: "Medium", priority: 60, recent: 29, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Keep the old state in one bit and write the next state in another." },
+      { title: "Evaluate Reverse Polish Notation", slug: "evaluate-reverse-polish-notation", topic: "Stack and Queue", difficulty: "Medium", priority: 60, recent: 29, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Pop the right operand first. C# integer division truncates toward zero." },
+      { title: "Decode String", slug: "decode-string", topic: "Stack and Queue", difficulty: "Medium", priority: 60, recent: 29, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Store the previous prefix and repeat count at each opening bracket." },
+      { title: "Implement Stack using Queues", slug: "implement-stack-using-queues", topic: "Design and Heap", difficulty: "Easy", priority: 60, recent: 33, signal: "Coverage", toughness: 2, source: "Historical study list", note: "Rotate older elements behind each new item to make pop a single dequeue." },
+      { title: "K-th Smallest in Lexicographical Order", slug: "k-th-smallest-in-lexicographical-order", topic: "Math and Bit Manipulation", difficulty: "Hard", priority: 60, recent: 60, signal: "Medium", toughness: 5, source: "Historical study list", note: "Count numbers under a decimal prefix to skip a subtree or descend into it." },
+      { title: "Sum of All Subset XOR Totals", slug: "sum-of-all-subset-xor-totals", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 59, recent: 33, signal: "Coverage", toughness: 2, source: "Historical study list", note: "At each index branch into including or excluding the value from the running XOR." },
+      { title: "Set Mismatch", slug: "set-mismatch", topic: "Math and Bit Manipulation", difficulty: "Easy", priority: 59, recent: 33, signal: "Coverage", toughness: 2, source: "Historical study list", note: "A count of two marks the duplicate and zero marks the missing number." },
+      { title: "Ransom Note", slug: "ransom-note", topic: "Arrays and Hashing", difficulty: "Easy", priority: 59, recent: 41, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Consume magazine counts and fail as soon as a needed character runs out." },
+      { title: "Merge Sorted Array", slug: "merge-sorted-array", topic: "Two Pointers and Sorting", difficulty: "Easy", priority: 59, recent: 59, signal: "Medium", toughness: 1, source: "Historical study list", note: "Write the larger remaining value from the back so unread inputs survive." },
+      { title: "Max Consecutive Ones", slug: "max-consecutive-ones", topic: "Arrays and Hashing", difficulty: "Easy", priority: 58, recent: 52, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Reset the run at every zero. For allowed flips, bound zeros in a sliding window." },
+      { title: "Is Subsequence", slug: "is-subsequence", topic: "Two Pointers and Sorting", difficulty: "Easy", priority: 58, recent: 33, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Advance the pattern pointer only on a match. For many queries, index character positions." },
+      { title: "Maximum Difference Between Even and Odd Frequency I", slug: "maximum-difference-between-even-and-odd-frequency-i", topic: "Arrays and Hashing", difficulty: "Easy", priority: 57, recent: 50, signal: "Coverage", toughness: 1, source: "Historical study list", note: "Subtract the smallest positive even frequency from the largest odd frequency." },
+      { title: "Minimum Operations to Reduce an Integer to 0", slug: "minimum-operations-to-reduce-an-integer-to-0", topic: "Math and Bit Manipulation", difficulty: "Medium", priority: 57, recent: 50, signal: "Coverage", toughness: 3, source: "Historical study list", note: "For a run of low set bits, adding one can clear the entire run with one carry." },
+      { title: "Zero Array Transformation III", slug: "zero-array-transformation-iii", topic: "Greedy and Intervals", difficulty: "Medium", priority: 56, recent: 50, signal: "Coverage", toughness: 4, source: "Historical study list", note: "Sweep left to right. When coverage falls short, keep available intervals ending farthest right." },
+      { title: "Alien Dictionary", url: "https://www.geeksforgeeks.org/problems/alien-dictionary/1", topic: "Graphs and Union Find", difficulty: "Hard", priority: 56, recent: 28, signal: "Coverage", toughness: 5, source: "Historical study list", note: "Use the first differing letters of neighboring words. Reject reversed prefixes and cycles." },
+      { title: "Job Sequencing Problem", url: "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1", topic: "Greedy and Intervals", difficulty: "Medium", priority: 55, recent: 28, signal: "Coverage", toughness: 3, source: "Historical study list", note: "Process profitable jobs by descending profit and use the latest free slot before each deadline." }
     ];
 
     const topicOrder = [
@@ -799,7 +826,7 @@
     }
 
     function stars(n) {
-      return "#####".slice(0, n) + "-----".slice(0, 5 - n);
+      return n + "/5";
     }
 
     function populateTopics() {
@@ -867,7 +894,7 @@
       if (els.topic.value) filters.push(els.topic.value);
       if (els.difficulty.value) filters.push(els.difficulty.value);
       if (els.priority.value) filters.push(priorityBand({ must: 90, high: 75, solid: 60, stretch: 40 }[els.priority.value]).label);
-      if (els.signal.value) filters.push(`${els.signal.value} signal`);
+      if (els.signal.value) filters.push(`${els.signal.value} emphasis`);
       els.activeFilters.textContent = filters.length ? ` | ${filters.join(" | ")}` : "";
 
       els.body.innerHTML = list.map((q, index) => {
@@ -880,23 +907,22 @@
             <td class="rank">#${index + 1}</td>
             <td>
               <span class="question-title">${esc(q.title)}</span>
-              <span class="small">${esc(q.note)}</span>
+              <details class="small"><summary>Hint</summary>${esc(q.note)}</details>
             </td>
             <td><span class="badge medium">${esc(q.topic)}</span></td>
             <td><span class="badge ${difficultyClass(q.difficulty)}">${esc(q.difficulty)}</span></td>
             <td>
               <div class="score">
                 <strong>${q.priority}</strong>
-                <span class="bar"><span class="fill" style="width:${q.priority}%"></span></span>
               </div>
               <span class="badge ${band.cls}">${band.label}</span>
             </td>
             <td>
               <strong>${q.recent}</strong>
-              <div class="small">${esc(q.signal)} | ${esc(q.source)}</div>
+              <div class="small">${esc(q.signal)}</div>
             </td>
             <td><span class="stars" title="${q.toughness} out of 5">${stars(q.toughness)}</span></td>
-            <td><a href="${esc(problemUrl(q))}" target="_blank" rel="noopener">Attempt free</a></td>
+            <td><a href="${esc(problemUrl(q))}" target="_blank" rel="noopener">Solve ↗</a></td>
           </tr>
         `;
       }).join("");

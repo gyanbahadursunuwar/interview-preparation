@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trie / Prefix Tree — Interview Revision</title>
 <style>
-:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;--soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;--code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)}
+:root{--bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;--blue:#5140bc;--green:#067056;--orange:#995007;--red:#b42318;--violet:#6d28d9;--soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;--code:#1b1b33;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}
@@ -67,15 +67,44 @@ li{margin:4px 0}
 .diagram .label{font-size:12px;fill:#617086;text-anchor:middle}
 footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:640px){.shell{padding:16px 12px 60px}.two{grid-template-columns:1fr}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+details.card>summary:hover{color:var(--accent)}
+details.fold{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+details.fold>summary{padding:11px 2px}
+details.fold>.fold-body{padding:0 4px 12px;font-size:15px}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header>
-  <p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="interview-questions.html">Interview Questions</a></p>
+  <p class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="algorithms.html">Algorithms</a> <a href="interview-questions.html">Interview Questions</a></p>
   <h1>Trie / Prefix Tree</h1>
-  <p class="subtitle">Prefix lookup, wildcard search, autocomplete, and the implementation tradeoffs interviewers probe.</p>
-  <div class="howto"><strong>Interview frame:</strong> define the operations, estimate key length and alphabet, then choose node representation. A trie wins when prefix structure matters—not merely as a faster exact lookup.</div>
+  <p class="subtitle">A path spells a prefix. A terminal marker tells you whether that prefix is also a stored word.</p>
 </header>
 
 <nav class="chips">
@@ -86,21 +115,19 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <h2>1. Model the trie</h2>
   <p class="tldr">One character per edge; nodes preserve shared prefixes. A terminal marker means “this prefix is a complete key.”</p>
   <details class="card" open>
-    <summary>Core invariant <span class="badge must">Must know</span></summary>
+    <summary>Core invariant</summary>
     <div class="inner">
       <p class="point">Every node represents a prefix. The path root → node spells that prefix. Children represent the next character. <code>IsEnd</code> distinguishes a prefix from a stored word, so “app” can exist even if “apple” is the only word inserted.</p>
       <div class="diagram" aria-label="Trie containing cat, car, and cap">
-        <svg viewBox="0 0 760 250" role="img">
-          <g class="edge"><path d="M355 42 L220 122"/><path d="M355 42 L355 122"/><path d="M355 42 L490 122"/><path d="M220 122 L155 205"/><path d="M355 122 L355 205"/><path d="M490 122 L555 205"/></g>
-          <text class="label" x="288" y="70">c</text><text class="label" x="355" y="82">a</text><text class="label" x="424" y="70">b</text>
-          <g class="node"><circle cx="355" cy="35" r="22"/><text x="355" y="35">root</text></g>
-          <g class="node"><circle cx="220" cy="122" r="20"/><text x="220" y="122">c</text></g>
-          <g class="node"><circle cx="355" cy="122" r="20"/><text x="355" y="122">a</text></g>
-          <g class="node"><circle cx="490" cy="122" r="20"/><text x="490" y="122">b</text></g>
-          <g class="node end"><circle cx="155" cy="205" r="20"/><text x="155" y="205">t</text></g>
-          <g class="node end"><circle cx="355" cy="205" r="20"/><text x="355" y="205">r</text></g>
-          <g class="node end"><circle cx="555" cy="205" r="20"/><text x="555" y="205">p</text></g>
-          <text class="label" x="155" y="235">cat</text><text class="label" x="355" y="235">car</text><text class="label" x="555" y="235">cap</text>
+        <svg viewBox="0 0 760 250" role="img" aria-label="All three words share the path from the root through c and a. The final edge selects t, r or p.">
+          <g class="edge" fill="none"><path d="M95 125 H395 M395 125 L590 42 M395 125 H590 M395 125 L590 208"/></g>
+          <g class="node"><circle cx="95" cy="125" r="26"/><text x="95" y="125">root</text></g>
+          <g class="node"><circle cx="245" cy="125" r="22"/><text x="245" y="125">c</text></g>
+          <g class="node"><circle cx="395" cy="125" r="22"/><text x="395" y="125">a</text></g>
+          <g class="node end"><circle cx="590" cy="42" r="22"/><text x="590" y="42">t</text></g>
+          <g class="node end"><circle cx="590" cy="125" r="22"/><text x="590" y="125">r</text></g>
+          <g class="node end"><circle cx="590" cy="208" r="22"/><text x="590" y="208">p</text></g>
+          <text class="label" x="643" y="46">cat</text><text class="label" x="643" y="129">car</text><text class="label" x="643" y="212">cap</text>
         </svg>
       </div>
       <div class="answer"><strong>For “cat”:</strong> root → c → a → t; mark t as terminal. A green node is a complete stored key. It can also have children.</div>
@@ -110,8 +137,8 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
 
 <section class="topic" id="operations">
   <h2>2. Insert, search, prefix, and delete</h2>
-  <p class="tldr">All traversal-based operations run in <code>O(L)</code> and do not search every dictionary entry.</p>
-  <details class="card" open>
+  <p class="tldr">Following one key of length L takes expected O(L) time with dictionary edges.</p>
+  <details class="card">
     <summary>Node and public operations <span class="badge pattern">C# pattern</span></summary>
     <div class="inner">
       <div class="complexity"><span>Insert/search/prefix: O(L)</span><span>Delete: O(L)</span><span>Extra space: O(total characters)</span></div>
@@ -126,7 +153,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
     public void Insert(string word) {
         Node node = root;
         foreach (char c in word) {
-            if (!node.Next.TryGetValue(c, out Node next))
+            if (!node.Next.TryGetValue(c, out var next))
                 node.Next[c] = next = new Node();
             node = next;
         }
@@ -134,24 +161,28 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
     }
 
     public bool Search(string word) {
-        Node node = Find(word);
+        Node? node = Find(word);
         return node is not null &amp;&amp; node.IsEnd;
     }
 
     public bool StartsWith(string prefix) =&gt; Find(prefix) is not null;
 
-    private Node Find(string key) {
+    private Node? Find(string key) {
         Node node = root;
         foreach (char c in key) {
-            if (!node.Next.TryGetValue(c, out node))
+            if (!node.Next.TryGetValue(c, out var next))
                 return null;
+            node = next;
         }
         return node;
     }
 }</code></pre>
       <p class="point"><strong>Delete:</strong> find the terminal node, clear <code>IsEnd</code>, then remove bottom-up only nodes with no children and no terminal marker. If a sibling remains, stop. This preserves prefixes of other words.</p>
       <details class="fold"><summary>C# recursive delete</summary><div class="fold-body">
-<pre><code>private bool Delete(Node node, string word, int i) {
+<pre><code>public void Delete(string word) =&gt; Delete(root, word, 0);
+
+// true means the parent may prune this node.
+private bool Delete(Node node, string word, int i) {
     if (i == word.Length) {
         if (!node.IsEnd) return false; // key does not exist
         node.IsEnd = false;
@@ -159,7 +190,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
     }
 
     char c = word[i];
-    if (!node.Next.TryGetValue(c, out Node child))
+    if (!node.Next.TryGetValue(c, out var child))
         return false;
 
     bool removeChild = Delete(child, word, i + 1);
@@ -179,17 +210,18 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <details class="card">
     <summary>Autocomplete / prefix enumeration <span class="badge pattern">DFS</span></summary>
     <div class="inner">
-      <p class="point">After following the prefix in <code>O(L)</code>, run DFS to collect candidate words. Dictionary child iteration is not lexicographic; sort children at each node if ordered output is required. The character buffer must fit the longest traversed key. Add ranking metadata (<code>Frequency</code>, tie-breaking key) or keep only top-k at each node if large response lists are limited.</p>
+      <p class="point">After following the prefix in <code>O(L)</code>, run DFS to collect candidate words. Dictionary child iteration is not lexicographic; sort children at each node if ordered output is required. Call this helper inside Trie with the prefix node, a buffer seeded with the prefix and depth equal to the prefix length. The buffer must fit the longest key. Add ranking metadata (<code>Frequency</code>, tie-breaking key) or keep only top-k at each node if large response lists are limited.</p>
       <div class="complexity"><span>Search prefix: O(L)</span><span>DFS: O(V + C); sorted children add Σ d log d</span></div>
-      <pre><code>public void Collect(Node node, char[] chars, int depth,
+      <pre><code>private void Collect(Node node, char[] chars, int depth,
                     int limit, List&lt;string&gt; output) {
-    if (output.Count == limit) return;
+    if (output.Count &gt;= limit) return;
     if (node.IsEnd)
         output.Add(new string(chars, 0, depth));
 
     var keys = new List&lt;char&gt;(node.Next.Keys);
     keys.Sort();
     foreach (char c in keys) {
+        if (output.Count &gt;= limit) break;
         chars[depth] = c;
         Collect(node.Next[c], chars, depth + 1, limit, output);
     }
@@ -199,8 +231,10 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <details class="card">
     <summary>Wildcard search: <code>.</code> matches any character <span class="badge pattern">Backtracking</span></summary>
     <div class="inner">
-      <p class="point">Branch on a wildcard; on a literal, follow one edge. Cache state <code>(node, index)</code> only if the interviewer asks for a memoized or dynamic variant.</p>
-      <pre><code>public bool Match(Node node, string pattern, int i) {
+      <p class="point">Branch on a wildcard; on a literal, follow one edge. Every node has a unique path from the root. A single search never revisits a node, so caching adds no benefit here.</p>
+      <pre><code>public bool Match(string pattern) =&gt; Match(root, pattern, 0);
+
+private bool Match(Node node, string pattern, int i) {
     if (i == pattern.Length) return node.IsEnd;
 
     char c = pattern[i];
@@ -211,10 +245,10 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
         return false;
     }
 
-    return node.Next.TryGetValue(c, out Node next)
+    return node.Next.TryGetValue(c, out var next)
         &amp;&amp; Match(next, pattern, i + 1);
 }</code></pre>
-      <div class="warn"><strong>Complexity warning:</strong> a wildcard pattern can branch heavily. Worst case is exponential in pattern characters, even though a regular insertion/search is O(L). Pruning and memoization depend on repeated states.</div>
+      <div class="warn"><strong>Complexity warning:</strong> a wildcard pattern can branch heavily. Worst case is exponential in pattern characters, even though a regular insertion/search is O(L). Work is bounded by the number of nodes visited.</div>
     </div>
   </details>
   <details class="card">
@@ -233,7 +267,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
 <section class="topic" id="representation">
   <h2>4. Alphabet representation choices</h2>
   <p class="tldr">Fixed arrays are faster but sparse; dictionaries are flexible but carry object and hashing cost.</p>
-  <details class="card" open>
+  <details class="card">
     <summary>Choose fixed array or dictionary <span class="badge tradeoff">Tradeoff</span></summary>
     <div class="inner">
       <table>
@@ -265,14 +299,14 @@ private sealed class ArrayNode {
 <section class="topic" id="tradeoffs">
   <h2>5. Complexity and alternatives</h2>
   <p class="tldr">Trie complexity is measured in key length, not number of dictionary entries. For exact lookup only, a hash set is often simpler.</p>
-  <details class="card" open>
+  <details class="card">
     <summary>Time/space comparison <span class="badge tradeoff">Big Tech discussion</span></summary>
     <div class="inner">
       <table>
         <tr><th>Approach</th><th>Insert / exact lookup</th><th>Prefix lookup</th><th>Extra space</th></tr>
-        <tr><td>Trie</td><td>O(L)</td><td>O(L + matches)</td><td>O(total character nodes; alphabet-dependent)</td></tr>
+        <tr><td>Trie</td><td>O(L)</td><td>O(L) to locate, plus visited nodes and characters copied</td><td>O(total character nodes; alphabet-dependent)</td></tr>
         <tr><td>HashSet&lt;string&gt;</td><td>Expected O(L)</td><td>Usually O(n) or requires a secondary structure</td><td>O(n·L) references / string data</td></tr>
-        <tr><td>Sorted array/list</td><td>Build O(n log n), lookup O(L log n)</td><td>O(L log n + matches) via bound search</td><td>O(n) pointers/strings</td></tr>
+        <tr><td>Sorted array/list</td><td>Build O(n log n) comparisons, lookup O(L log n)</td><td>O(L log n + matches) via bound search</td><td>O(n) pointers/strings</td></tr>
       </table>
       <div class="two">
         <div class="box"><h3>Choose a trie</h3><p>Many shared prefixes, longest-prefix/shortest-prefix queries, wildcard search, autocomplete, or character-by-character pruning.</p></div>
@@ -289,8 +323,8 @@ private sealed class ArrayNode {
 <section class="topic" id="pitfalls">
   <h2>6. Pitfalls and follow-up answers</h2>
   <p class="tldr">Most wrong solutions confuse “prefix exists” with “word exists,” or ignore normalization and deletion edges.</p>
-  <details class="card" open>
-    <summary>Interview checklist <span class="badge must">Review</span></summary>
+  <details class="card">
+    <summary>Interview checklist</summary>
     <div class="inner">
       <ul>
         <li><strong>Terminal marker:</strong> <code>Search("app")</code> must fail if only “apple” was inserted.</li>
@@ -308,7 +342,7 @@ private sealed class ArrayNode {
   </details>
 </section>
 
-<footer>Offline revision page · Trie / prefix-tree patterns · C# examples</footer>
+<footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </main>
 </body>
 </html>

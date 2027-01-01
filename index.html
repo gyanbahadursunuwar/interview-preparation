@@ -2,79 +2,202 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QLggPIQDH22ps9kkbA1dyLfMFF/JIZxtSwL7yLzoJQY='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software Engineering Interview Prep — Home</title>
 <style>
-:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--violet:#6d28d9;--shadow:0 10px 30px rgba(18,31,54,.07)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
-.shell{max-width:920px;margin:0 auto;padding:40px 20px 80px}
-h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px)}
-.subtitle{color:var(--muted);margin:0 0 26px;max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px;color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
-a.card:hover{transform:translateY(-3px);border-color:#b9c6d8}
-a.card h2{margin:0 0 6px;font-size:19px}
-a.card p{margin:0;color:var(--muted);font-size:13.5px}
-a.card .tag{display:inline-block;margin-bottom:10px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
-.t-dsa{background:#e8f0ff;color:var(--blue)}
-.t-hld{background:#f1e9ff;color:var(--violet)}
-.t-lld{background:#fff3e2;color:var(--orange)}
-.t-cs{background:#e8f7ef;color:var(--green)}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px;margin-top:26px}
-.plan h2{margin:0 0 10px;font-size:19px}
-.plan ol{margin:0;padding-left:22px;color:#33415c;font-size:14.5px}
-.plan li{margin:7px 0}
-footer{margin-top:34px;color:var(--muted);font-size:12.5px}
+:root{--ink:#191932;--accent:#5740ce;--edge:#e0dfee;--muted:#5b6076}
+body{background:#f8f8fc;color:var(--ink);margin:0;font:15px/1.5 system-ui,sans-serif}
+main,.bar{width:min(1120px,92%);margin:auto}
+header{border-bottom:1px solid var(--edge);background:white}
+.bar,.brand,nav,button,nav a,.controls,label,.meta{display:flex;align-items:center}
+.bar,.controls,.meta{justify-content:space-between}
+.bar{height:72px}
+.brand{gap:9px;font-size:22px;font-weight:800;letter-spacing:-1px}
+nav{gap:26px}
+button,nav a{gap:8px;text-decoration:none;background:none;border:0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:inherit;padding:8px 0}
+nav button{background:var(--ink);color:white;padding:10px 16px;border-radius:10px}
+nav a:hover{color:var(--accent)}
+nav button:hover{background:var(--accent)}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.055em;margin:46px 0 10px}
+p{margin:0;color:var(--muted)}
+.intro{font-size:17px}
+.controls{margin:30px 0 20px;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:5px}
+.filters button{border-radius:22px;padding:9px 17px;color:#51546b}
+.filters button:hover{background:#e9e7f6}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{background:var(--accent);color:white}
+label{background:white;border:1px solid #d7d7e6;padding:10px 13px;gap:10px;border-radius:12px;color:var(--muted)}
+input{font:inherit;font-size:14px;border:0;outline:none;width:205px;color:var(--ink)}
+label:focus-within,:focus-visible{outline:3px solid #9787fe;outline-offset:2px}
+input:focus-visible{outline:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.guide{display:flex;flex-direction:column;background:white;overflow:hidden;color:inherit;text-decoration:none;border-radius:18px;border:1px solid var(--edge);box-shadow:0 3px 5px #23213e05;transition:transform .2s,box-shadow .2s}
+.art{display:grid;place-items:center;background-color:var(--tint);background-image:radial-gradient(#1f15441c .9px,transparent 1px);background-size:13px 13px;height:132px}
+.art svg{height:100%;max-width:100%;width:215px;stroke:#211d42;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;fill:white;transition:transform .2s}
+.guide:hover,.guide:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #27205512;border-color:#c0b8ef}
+.guide:hover .art svg{transform:scale(1.06)}
+h2{font-size:21px;letter-spacing:-.035em;margin:0 0 6px;line-height:1.3}
+.copy{padding:20px 22px 16px;display:flex;flex-direction:column;flex:1}
+.copy p{font-size:14px;margin-bottom:17px}
+.meta{margin-top:auto;color:var(--muted);font-size:13px;font-weight:600}
+.meta svg{background:var(--tint);border-radius:50%;width:32px;height:32px;padding:7px;color:var(--ink)}
+.guide:hover .meta svg{background:var(--ink);color:white}
+footer{padding:27px 0;color:var(--muted);font-size:13px}
+dialog{border:none;color:inherit;border-radius:18px;padding:28px;max-width:min(500px,92%)}
+dialog::backdrop{background:#15122b77}
+dialog button{float:right;padding:0 6px;font-size:20px}
+li{margin:14px 0}
+[hidden]{display:none}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.bar{height:62px}.brand{font-size:18px}.brand svg{width:28px}nav{gap:13px}nav button,nav a{font-size:12px}nav button{padding:9px}nav svg{display:none}h1{margin-top:30px}.intro{font-size:15px}.filters button{padding:8px 11px;font-size:13px}.filters{gap:0}label,input{width:100%}.controls{margin:20px 0 15px}.art{height:114px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main class="shell">
-  <h1>Software Engineering Interview Prep</h1>
-  <p class="subtitle">Five self-contained study guides. Each question has hints, an approach explanation, and solutions (straightforward + optimized) collapsed inline. Progress is saved in your browser per page.</p>
+<header>
+  <div class="bar">
+    <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5740ce"/><path d="M7 21l11 6 11-6M7 16l11 6 11-6" stroke="white" stroke-width="2" fill="none"/><path d="M6 12l12 6 12-6-12-6z" fill="white"/></svg>PrepKit</div>
+    <nav>
+      <a href="DSA/question-tracker.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4"/><path d="m5 9 3 3 5-6"/></svg>DSA tracker</a>
+      <button id="plan"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="14" height="12" rx="2"/><path d="M5 1v5m8-5v5M2 8h14"/></svg>Study plan</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Interview preparation</h1>
+  <p class="intro">Practice coding, trace algorithms, and work through design decisions.</p>
+  <div class="controls">
+    <div class="filters" role="group" aria-label="Filter guides">
+      <button aria-pressed="true">All guides</button>
+      <button aria-pressed="false">DSA</button>
+      <button aria-pressed="false">Design</button>
+      <button aria-pressed="false">C# &amp; .NET</button>
+    </div>
+    <label><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6"/><path d="m12 12 5 5"/></svg><input type="search" placeholder="Search guides…" aria-label="Search guides"></label>
+  </div>
   <div class="grid">
-    <a class="card" href="DSA/program.html">
-      <span class="tag t-dsa">Coding rounds</span>
-      <h2>DSA</h2>
-      <p>Core interview problems by pattern, solved in C#. Brute force + optimized with comments. Includes the full ranked question tracker.</p>
+    <a class="guide" href="DSA/program.html" data-group="DSA" data-tags="arrays hashing graphs dynamic programming trees" style="--tint:#e2dcff">
+      <div class="art"><svg viewBox="0 0 210 132" aria-hidden="true">
+        <path d="M105 30 60 65 31 102m29-37 25 37m20-72 45 35-23 37m23-37 28 37" fill="none"/>
+        <g fill="#29224d"><circle cx="107" cy="31" r="17"/><circle cx="62" cy="68" r="14"/><circle cx="152" cy="68" r="14"/></g>
+        <circle cx="105" cy="27" r="17" fill="#8963ff"/><circle cx="60" cy="64" r="14"/><circle cx="150" cy="64" r="14" fill="#ae95ff"/>
+        <circle cx="31" cy="103" r="11" fill="#ae95ff"/><circle cx="85" cy="103" r="11"/><circle cx="127" cy="103" r="11" fill="#8963ff"/><circle cx="178" cy="103" r="11"/>
+        <path d="M43 25v12m-6-6h12m124 3v8m-4-4h8"/>
+      </svg></div>
+      <div class="copy">
+        <h2>DSA practice</h2>
+        <p>Solve problems by pattern and compare C# approaches, runtime, and memory use.</p>
+        <div class="meta">76 problems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></div>
+      </div>
     </a>
-    <a class="card" href="DSA/revision.html">
-      <span class="tag t-dsa">Quick revision</span>
-      <h2>DSA Revision Hub</h2>
-      <p>Jump to focused revision material for the core data structures and algorithms interview topics.</p>
+    <a class="guide" href="DSA/algorithms.html" data-group="DSA" data-tags="sorting search graph binary sliding window" style="--tint:#c6f2e7">
+      <div class="art"><svg viewBox="0 0 210 132" aria-hidden="true">
+        <path d="M21 111h168M57 38Q84 0 120 32m-14 1 15-1-3-14" fill="none"/>
+        <g fill="#2bbd9c"><rect x="31" y="69" width="25" height="42" rx="4"/><rect x="95" y="50" width="25" height="61" rx="4"/><rect x="159" y="26" width="25" height="85" rx="4"/></g>
+        <rect x="63" y="59" width="25" height="52" rx="4"/><rect x="127" y="79" width="25" height="32" rx="4"/>
+        <circle cx="140" cy="58" r="21" fill="#201e42"/><path d="M135 49v18l14-9z" stroke="white"/>
+        <path d="M28 32v10m-5-5h10"/>
+      </svg></div>
+      <div class="copy">
+        <h2>Visual algorithms</h2>
+        <p>Play an animation or step through the pseudocode with your own input.</p>
+        <div class="meta">28 animations<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></div>
+      </div>
     </a>
-    <a class="card" href="DSA/algorithms.html">
-      <span class="tag t-dsa">Coding rounds</span>
-      <h2>DSA Algorithms (Visual)</h2>
-      <p>The 28 common algorithms and patterns, animated step by step with highlighted pseudocode and try-your-own-input. Learn a pattern here, then practice it in DSA.</p>
+    <a class="guide" href="DSA/revision.html" data-group="DSA" data-tags="trees heaps graphs tries linked lists range queries stacks queues dynamic programming greedy recursion union find sorting math" style="--tint:#ffe4bb">
+      <div class="art"><svg viewBox="0 0 210 132" aria-hidden="true">
+        <g transform="rotate(-12 104 66)"><rect x="54" y="23" width="106" height="84" rx="8" fill="#ffa54e"/><rect x="47" y="17" width="106" height="84" rx="8" fill="#fff3d5"/></g>
+        <g transform="rotate(8 105 68)"><rect x="57" y="29" width="105" height="81" rx="8" fill="#211d42"/><rect x="54" y="25" width="105" height="81" rx="8"/>
+        <path d="M54 45h105M98 64h45M98 79h33"/><circle cx="70" cy="35" r="3" fill="#ffa54e"/><circle cx="81" cy="35" r="3" fill="#ffa54e"/>
+        <path d="m65 72 8 8 14-19" stroke="#dc6912" stroke-width="5" fill="none"/></g>
+        <path d="M181 18v16m-8-8h16M23 80v10m-5-5h10"/>
+      </svg></div>
+      <div class="copy">
+        <h2>DSA revision</h2>
+        <p>Review key patterns, edge cases, and when to use each data structure.</p>
+        <div class="meta">13 topics<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></div>
+      </div>
     </a>
-    <a class="card" href="HLD/hld.html">
-      <span class="tag t-hld">Design round</span>
-      <h2>HLD / System Design</h2>
-      <p>The 45-minute framework, core building blocks (caching, sharding, queues…), and 14 classic designs with baseline + scaled answers.</p>
+    <a class="guide" href="HLD/hld.html" data-group="Design" data-tags="hld high level caching queues databases" style="--tint:#d5e8ff">
+      <div class="art"><svg viewBox="0 0 210 132" aria-hidden="true">
+        <path d="M58 90h46V37h36m-36 53h36" fill="none"/><circle cx="104" cy="90" r="5" fill="#548bee"/>
+        <g fill="#649eff"><rect x="132" y="22" width="59" height="27" rx="6"/><rect x="132" y="78" width="59" height="27" rx="6"/></g>
+        <path d="M143 35h19m-19 56h19"/><circle cx="180" cy="35" r="3"/><circle cx="180" cy="91" r="3"/>
+        <path d="M20 43v50a32 12 0 0 0 64 0V43" fill="#79aeff"/><path d="M20 60a32 12 0 0 0 64 0v17a32 12 0 0 1-64 0z"/><ellipse cx="52" cy="43" rx="32" ry="12"/>
+        <path d="M32 16v8m-4-4h8M113 102v10m-5-5h10"/>
+      </svg></div>
+      <div class="copy">
+        <h2>System design</h2>
+        <p>Estimate traffic and storage, then scale a design around its bottlenecks.</p>
+        <div class="meta">14 case studies<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></div>
+      </div>
     </a>
-    <a class="card" href="LLD/lld.html">
-      <span class="tag t-lld">Machine coding</span>
-      <h2>LLD / OO Design</h2>
-      <p>SOLID and design patterns in C#, plus 13 machine-coding problems (Parking Lot, expense sharing, Ticket Booking…) with working and refined solutions.</p>
+    <a class="guide" href="LLD/lld.html" data-group="Design" data-tags="lld low level solid patterns machine coding" style="--tint:#ffd9df">
+      <div class="art"><svg viewBox="0 0 210 132" aria-hidden="true">
+        <path d="M40 70V49l66-34 65 34v23m-65-57v96" fill="none" stroke-dasharray="4 5"/>
+        <g id="block"><path d="M105 9 135 24v33l-30 15-30-15V24z" fill="#ff839c"/><path d="M105 39 135 24v33l-30 15z" fill="#df547a"/><path d="M105 39 75 24l30-15 30 15z"/></g>
+        <use href="#block" x="-42" y="47"/><use href="#block" x="42" y="47"/>
+        <path d="M45 20v10m-5-5h10m122 7v12m-6-6h12"/>
+      </svg></div>
+      <div class="copy">
+        <h2>Object-oriented design</h2>
+        <p>Model classes and responsibilities, then compare C# implementations.</p>
+        <div class="meta">13 design problems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></div>
+      </div>
     </a>
-    <a class="card" href="C%23/csharp.html">
-      <span class="tag t-cs">Tech screen</span>
-      <h2>C# &amp; .NET Web API</h2>
-      <p>OOP pillars, language/runtime internals (async, GC, generics), and ASP.NET Core Web API — DI, middleware, EF Core, JWT, caching.</p>
+    <a class="guide" href="C%23/csharp.html" data-group="C# &amp; .NET" data-tags="csharp asp.net generics oop ef core" style="--tint:#dff2bf">
+      <div class="art"><svg viewBox="0 0 210 132" aria-hidden="true">
+        <rect x="44" y="24" width="132" height="89" rx="9" fill="#211d42"/><rect x="39" y="19" width="132" height="89" rx="9"/>
+        <path d="M39 42h132"/><circle cx="52" cy="31" r="3" fill="#91cc4c"/><circle cx="63" cy="31" r="3"/><circle cx="74" cy="31" r="3"/>
+        <path d="M88 61 72 75l16 13m34-27 16 14-16 13m-12-31-11 35" stroke-width="5" fill="none"/>
+        <circle cx="170" cy="93" r="22" fill="#a4de59"/><path d="m166 82-4 22m15-22-4 22m-14-15h23m-25 8h23M21 47v12m-6-6h12" stroke-width="3"/>
+      </svg></div>
+      <div class="copy">
+        <h2>C# &amp; .NET</h2>
+        <p>Trace code output and explain the runtime, async behavior, and Web APIs.</p>
+        <div class="meta">41 questions<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></div>
+      </div>
     </a>
   </div>
-  <div class="plan">
-    <h2>Suggested 4-week plan</h2>
-    <ol>
-      <li><strong>Week 1:</strong> DSA must-do items + C# OOP section. One LLD problem every other day.</li>
-      <li><strong>Week 2:</strong> Finish DSA mediums; C# language/runtime section; HLD building blocks.</li>
-      <li><strong>Week 3:</strong> DSA hards + redo failures; Web API section; 5 HLD designs spoken aloud, 40 min each.</li>
-      <li><strong>Week 4:</strong> Remaining HLD designs and LLD problems; mock interviews; redo every "Must-do" from memory.</li>
-    </ol>
-  </div>
-  <footer>Works fully offline. Tick "Done" inside each guide to track progress (stored in localStorage per page).</footer>
+  <p hidden id="empty" role="status">No guides match. Try a different term or select All guides.</p>
+  <footer>Study offline. Checkmarks stay in this browser.</footer>
 </main>
+<dialog aria-labelledby="plan-title">
+  <form method="dialog"><button aria-label="Close study plan">×</button></form>
+  <h2 id="plan-title">Four-week study plan</h2>
+  <ol>
+    <li>Start with must-do DSA questions and C# fundamentals. Try one object-oriented design problem every other day.</li>
+    <li>Practice medium problems, review the .NET runtime, and explore system design building blocks.</li>
+    <li>Attempt hard problems and revisit missed ones. Review Web APIs and talk through five system designs.</li>
+    <li>Finish the remaining designs, run mock interviews, and solve the must-do questions from memory.</li>
+  </ol>
+</dialog>
+<script>
+const filters = document.querySelectorAll('.filters button');
+const guides = document.querySelectorAll('.guide');
+const search = document.querySelector('input');
+function filterGuides() {
+  const active = document.querySelector('[aria-pressed=true]');
+  const query = search.value.trim().toLowerCase();
+  let matches = 0;
+  for (const guide of guides) {
+    const keywords = [guide.textContent, guide.dataset.tags, guide.dataset.group].join(' ');
+    guide.hidden = (active !== filters[0] && guide.dataset.group !== active.textContent)
+      || !keywords.toLowerCase().includes(query);
+    if (!guide.hidden) matches++;
+  }
+  document.getElementById('empty').hidden = matches > 0;
+}
+for (const button of filters) {
+  button.addEventListener('click', () => {
+    for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
+    filterGuides();
+  });
+}
+search.addEventListener('input', filterGuides);
+document.getElementById('plan').addEventListener('click', () => document.querySelector('dialog').showModal());
+</script>
 </body>
 </html>

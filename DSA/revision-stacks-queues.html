@@ -7,11 +7,10 @@
 <title>Stacks &amp; Queues — Interview Revision</title>
 <style>
 :root{
-  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
-  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--violet:#6d28d9;
-  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
-  --code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)
-}
+  --bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;
+  --blue:#5140bc;--green:#067056;--orange:#995007;--violet:#6d28d9;
+  --soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
+  --code:#1b1b33;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
@@ -51,15 +50,37 @@ pre{margin:10px 0;padding:13px 15px;border-radius:8px;background:var(--code);col
 footer{margin-top:36px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 @media(max-width:680px){.shell{padding:16px 12px 56px}.grid{grid-template-columns:1fr}pre{font-size:12px}}
 @media print{body{background:#fff}.shell{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}nav{display:none}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
-<p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="program.html">DSA practice</a></p>
+<p class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="algorithms.html">Algorithms</a> <a href="program.html">DSA practice</a></p>
 <header>
-  <h1>Stacks &amp; Queues: Interview Revision</h1>
-  <p class="subtitle">A pattern-first guide to choosing the right end of the data structure, maintaining useful order, and stating the tradeoff clearly in a Big Tech DSA interview.</p>
-  <div class="lead"><strong>Fast cue:</strong> Need the most recent unfinished item? Use a stack. Need fair first-in-first-out work or shortest unweighted distance? Use a queue. Need nearest greater/smaller or a window extreme? Keep a monotonic stack or deque of candidates.</div>
+  <h1>Stacks &amp; Queues</h1>
+  <p class="subtitle">Use a stack for the most recent unfinished item and a queue for the oldest. A deque lets you discard candidates at both ends.</p>
   <p class="tldr">Snippets use standard .NET collections; assume <code>using System;</code>, <code>using System.Collections.Generic;</code>, and <code>using System.Linq;</code> where needed.</p>
 </header>
 
@@ -134,15 +155,15 @@ front [ 9 ] [ 7 ] back</div>
   <p class="tldr">Scan left to right and let the current value resolve earlier indices that were waiting for a qualifying value.</p>
   <div class="card">
     <div class="diagram" role="img" aria-label="For values 2, 1, 4, the 4 resolves the waiting 2 and 1">values:       2      1      4
-stack before: [2]   [2,1]   [ ]
+stack after:  [2]   [2,1]   [4]
 current 4 resolves 1 → 4, then 2 → 4
 answer:        4      4      -1</div>
-    <p>To find <strong>next strictly greater</strong>, maintain decreasing values in the stack. To find <strong>next strictly smaller</strong>, maintain increasing values. Store indices so answers can be written to the correct position and distances can be computed.</p>
+    <p>To find <strong>next strictly greater</strong>, keep nonincreasing values from bottom to top. To find <strong>next strictly smaller</strong>, keep nondecreasing values. Store indices so answers can be written to the correct position and distances can be computed.</p>
     <pre><code>// Next strictly greater value to the right; -1 if absent.
 int[] NextGreater(int[] nums) {
     int n = nums.Length;
     int[] answer = Enumerable.Repeat(-1, n).ToArray();
-    var waiting = new Stack&lt;int&gt;(); // indices; values decrease bottom → top
+    var waiting = new Stack&lt;int&gt;(); // indices; ties stay on the stack
 
     for (int i = 0; i &lt; n; i++) {
         while (waiting.Count &gt; 0 &amp;&amp; nums[waiting.Peek()] &lt; nums[i])
@@ -170,12 +191,12 @@ int[] NextGreater(int[] nums) {
           ┌───┐│   ││   ││   ││   │
           └───┴───┴───┴───┴───┴───┘
                          area = 5 × 2 = 10</div>
-    <p>Maintain increasing-height bar indices. When a shorter bar arrives, popped bar <code>h</code> is the limiting height; the new top after popping is its left boundary, and the current index is its right boundary.</p>
+    <p>Keep indices in nondecreasing height order. A shorter bar ends each popped rectangle on the right. The new top bounds it on the left. Equal heights stay until popped, so the earliest equal bar gets the full width.</p>
     <pre><code>long LargestRectangle(int[] heights) {
     var increasing = new Stack&lt;int&gt;();
     long best = 0;
 
-    // The final zero flushes bars that reach the end.
+    // The final zero flushes positive bars that reach the end.
     for (int i = 0; i &lt;= heights.Length; i++) {
         int current = i == heights.Length ? 0 : heights[i];
         while (increasing.Count &gt; 0 &amp;&amp; heights[increasing.Peek()] &gt; current) {
@@ -302,7 +323,7 @@ dequeue: A, then B, then C</div>
   </div>
 </section>
 
-<footer>Offline revision notes · No external assets, dependencies, or scripts.</footer>
+<footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </main>
 </body>
 </html>

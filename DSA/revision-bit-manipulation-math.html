@@ -7,10 +7,10 @@
 <title>Bit Manipulation &amp; Useful Math — DSA Revision</title>
 <style>
 :root{
-  --bg:#f7f9fc; --panel:#ffffff; --ink:#172033; --muted:#617086; --line:#dbe3ef;
-  --blue:#2563eb; --green:#12805c; --orange:#b95d05; --red:#b42318; --violet:#6d28d9;
-  --soft-blue:#e8f0ff; --soft-green:#e8f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
-  --code-bg:#0f172a; --code-ink:#e2e8f0; --shadow:0 10px 30px rgba(18,31,54,.07);
+  --bg:#f8f8fc; --panel:#ffffff; --ink:#191932; --muted:#596078; --line:#dfdfeb;
+  --blue:#5140bc; --green:#067056; --orange:#995007; --red:#b42318; --violet:#6d28d9;
+  --soft-blue:#eeedff; --soft-green:#e1f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
+  --code-bg:#1b1b33; --code-ink:#e2e8f0; --shadow:none;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
@@ -71,15 +71,41 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   .bit-diagram{grid-template-columns:repeat(4,1fr)}
 }
 @media print{nav.chips{display:none}.card{break-inside:avoid}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="top">
-  <div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="program.html">Programs</a> · <a href="question-tracker.html">Tracker</a></div>
+  <div class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="algorithms.html">Algorithms</a> <a href="program.html">Programs</a> <a href="question-tracker.html">Tracker</a></div>
   <h1>Bit Manipulation &amp; Useful Math</h1>
-  <p class="subtitle">A compact revision guide for bit tricks, integer arithmetic, and the complexity tradeoffs that matter in software engineering interviews.</p>
-  <div class="howto"><strong>How to use:</strong> Start with the mask operations, then learn which XOR and shift properties remove extra state. Open each section and practice the C# snippets by hand.</div>
+  <p class="subtitle">Use a mask to isolate the bits that matter. Check the integer width before shifting or negating.</p>
 </header>
 
 <nav class="chips" aria-label="Revision sections">
@@ -97,7 +123,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <h2>1. Bit basics and masks</h2>
   <p class="tldr">Represent flags as set bits, then combine whole integer words using constant-time operations.</p>
   <details class="card" open>
-    <summary>Binary positions and compact mask notation <span class="badge must">Must know</span></summary>
+    <summary>Binary positions and compact mask notation</summary>
     <div class="inner">
       <p>Bit <code>i</code> has weight <code>2^i</code>. In C#, use <code>uint</code> when you want predictable unsigned shifting and use <code>int</code> only if the interview also specifies 32-bit signed behavior.</p>
       <div class="bit-head">
@@ -138,10 +164,10 @@ static int ToggleBit(int value, int i)
     =&gt; value ^ (1 &lt;&lt; i);
 
 static int ClearLowestSetBit(int value)
-    =&gt; value &amp; (value - 1);
+    =&gt; value &amp; unchecked(value - 1);
 
 static int LowestSetBit(int value)
-    =&gt; value &amp; -value; // 0 for 0; 32-bit sign interpretation</code></pre>
+    =&gt; value &amp; unchecked(-value); // 0 for 0; 32-bit sign interpretation</code></pre>
       <ul>
         <li><code>n &amp; (n - 1)</code> removes only the lowest set bit.</li>
         <li><code>n &amp; -n</code> keeps only the lowest set bit.</li>
@@ -159,12 +185,11 @@ byte low = (byte)(value &amp; 0xff);
 // Keep bits [high..low], for example bits 4 through 7
 int result = value &amp; (((1 &lt;&lt; 4) - 1) &lt;&lt; 4);
 
-// Clear low i bits
-int cleared = value &amp; ~((1 &lt;&lt; i) - 1);
-
-// Create a mask for i low set bits (i is 0..32)
-uint mask = i == 32 ? uint.MaxValue : (1u &lt;&lt; i) - 1;</code></pre>
-      <p><strong>Review point:</strong> adding 1 when i = 31 can overflow <code>int</code>. Use <code>uint</code> or <code>long</code> for 32-bit and 64-bit masks.</p>
+// Clear the lowest i bits of a 32-bit value.
+if (i &lt; 0 || i &gt; 32) throw new ArgumentOutOfRangeException(nameof(i));
+uint mask = i == 32 ? uint.MaxValue : (1u &lt;&lt; i) - 1;
+uint cleared = unchecked((uint)value) &amp; ~mask;</code></pre>
+      <p>A 32-bit shift uses only the low five bits of the count, so <code>1u &lt;&lt; 32</code> equals 1. Handle a full-width mask separately.</p>
     </div>
   </details>
 </section>
@@ -172,7 +197,7 @@ uint mask = i == 32 ? uint.MaxValue : (1u &lt;&lt; i) - 1;</code></pre>
 <section class="topic" id="xor">
   <h2>2. XOR properties</h2>
   <p class="tldr">XOR cancels pairs and exposes values that appear an odd number of times.</p>
-  <details class="card" open>
+  <details class="card">
     <summary>Useful identities <span class="badge easy">Small set</span></summary>
     <div class="inner">
       <div class="tw">
@@ -201,8 +226,8 @@ public static int SingleNumber(int[] nums) {
 <section class="topic" id="shifts">
   <h2>3. Shifts, overflow, and signedness</h2>
   <p class="tldr">Shifts move bits; they do not automatically preserve a signed or unsigned interpretation.</p>
-  <details class="card" open>
-    <summary>Left and right shift rules <span class="badge must">Must know</span></summary>
+  <details class="card">
+    <summary>Left and right shift rules</summary>
     <div class="inner">
       <ul>
         <li><code>x &lt;&lt; k</code> moves bits toward the most-significant position. For positive powers of two, it equals multiplication by <code>2^k</code> only without overflow.</li>
@@ -211,15 +236,16 @@ public static int SingleNumber(int[] nums) {
       </ul>
 <pre><code>int negative = -8;
 int arithmetic = negative &gt;&gt; 1; // -4
-int logicalAsInt = (int)((uint)negative &gt;&gt;&gt; 1); // 2147483644
+int logicalAsInt = negative &gt;&gt;&gt; 1; // 2147483644
 
 int shifted = 3 &lt;&lt; 4; // 48
 uint magnitude = 8u &gt;&gt; 1; // 4
 
 // C# masks a shift count, so verify the problem range explicitly
-int n = 1 &lt;&lt; (i &amp; 31); // i not negative, but masking hides bugs</code></pre>
+if (i &lt; 0 || i &gt;= 32) throw new ArgumentOutOfRangeException(nameof(i));
+uint bit = 1u &lt;&lt; i;</code></pre>
       <div class="callout warn"><strong>Signedness caution:</strong> do not use <code>&gt;&gt;</code> to divide an arbitrary signed negative value by two; arithmetic division rounding differs in some expressions and overflow is easier to miss.</div>
-      <div class="callout stop"><strong>Checked context:</strong> left shift overflow behavior is implementation behavior in C#; overflow is not guaranteed to throw unless you explicitly validate the result.</div>
+      <div class="callout stop"><strong>Checked context:</strong> C# discards high bits shifted out even in a checked block. Widen before shifting if the result needs more bits.</div>
     </div>
   </details>
 
@@ -232,12 +258,10 @@ int n = 1 &lt;&lt; (i &amp; 31); // i not negative, but masking hides bugs</code
         <li>At shift counts 32 and 64, verify C# operation semantics and validate input before shifting.</li>
         <li>Use <code>checked</code> or explicit range guards in public APIs and interview solutions that may overflow.</li>
       </ul>
-<pre><code>bool fitsInt(int value) =&gt; value &gt;= int.MinValue &amp;&amp; value &lt;= int.MaxValue;
+<pre><code>bool fitsInt(long value) =&gt; value &gt;= int.MinValue &amp;&amp; value &lt;= int.MaxValue;
 
-// Avoid unchecked negation of Int32.MinValue
-long safeAbsolute = value == int.MinValue
-    ? -(long)value
-    : Math.Abs((long)value);</code></pre>
+// Widen before taking the absolute value of an int.
+long safeAbsolute = Math.Abs((long)value);</code></pre>
     </div>
   </details>
 </section>
@@ -246,7 +270,7 @@ long safeAbsolute = value == int.MinValue
   <h2>4. Fast bit patterns</h2>
   <p class="tldr">Know when a loop can be replaced by one expression and what precondition makes it safe.</p>
   <details class="card">
-    <summary>Power of two and trailing zeros <span class="badge must">Common</span></summary>
+    <summary>Power of two and trailing zeros</summary>
     <div class="inner">
 <pre><code>public static bool IsPowerOfTwo(int n) {
     return n &gt; 0 &amp;&amp; (n &amp; (n - 1)) == 0;
@@ -274,7 +298,7 @@ public static int LowestSetBitIndex(uint n) {
     return count;
 }</code></pre>
       <div class="complexity"><span>Popcount loop: O(k), k set bits</span><span>Bitset representation: O(n/word) or O(1) per word</span></div>
-      <p><strong>Interview tradeoff:</strong> built-in population-count intrinsics are fastest, but a loop is clear and portable when the input size is small.</p>
+      <p><strong>Interview tradeoff:</strong> use BitOperations.PopCount when available, but a loop is clear and portable when the input size is small.</p>
     </div>
   </details>
 </section>
@@ -282,7 +306,7 @@ public static int LowestSetBitIndex(uint n) {
 <section class="topic" id="subsets">
   <h2>5. Subset and mask enumeration</h2>
   <p class="tldr">Every subset of an n-element set is a mask of n bits, so there are 2^n states.</p>
-  <details class="card" open>
+  <details class="card">
     <summary>Enumerate all masks <span class="badge must">Classic DP/Backtracking bridge</span></summary>
     <div class="inner">
 <pre><code>public static void PrintMasks(int n) {
@@ -296,7 +320,7 @@ public static int LowestSetBitIndex(uint n) {
 }</code></pre>
       <p>For each mask, checking every selected element costs <code>O(n)</code>, giving <strong>O(n·2^n)</strong>. Iterating set bits or precomputing DP states can remove that extra factor.</p>
 <pre><code>// Enumerate submasks of mask
-for (int sub = mask; sub != 0; sub = (sub - 1) &amp; mask) {
+for (uint sub = mask; sub != 0; sub = (sub - 1) &amp; mask) {
     // 0 is commonly handled separately
 }</code></pre>
       <div class="complexity"><span>All masks: O(2^n)</span><span>All submasks: O(3^n) if run from every mask</span><span>DP state often: O(n·2^n)</span></div>
@@ -308,7 +332,7 @@ for (int sub = mask; sub != 0; sub = (sub - 1) &amp; mask) {
 <section class="topic" id="math">
   <h2>6. GCD, multiplication, and overflow</h2>
   <p class="tldr">Use Euclidean remainder reduction and widen intermediate products before arithmetic.</p>
-  <details class="card" open>
+  <details class="card">
     <summary>Greatest common divisor and least common multiple <span class="badge medium">Useful math</span></summary>
     <div class="inner">
 <pre><code>public static long Gcd(long a, long b) {
@@ -335,7 +359,7 @@ public static long Lcm(long a, long b) {
 }</code></pre>
       <div class="complexity"><span>Time: O(log min(a,b))</span><span>Euclid is typically cheap, including for long inputs</span></div>
       <div class="callout"><strong>Overflow habit:</strong> if <code>a*b</code> can overflow <code>long</code>, divide by the gcd before multiplying. If the result can exceed 64 bits, use <code>BigInteger</code> or reject the input.</div>
-      <div class="callout warn"><strong>Math.Abs(long.MinValue)</strong> throws in many contexts or cannot be represented. Preserve sign or handle that boundary explicitly.</div>
+      <div class="callout warn"><strong>Math.Abs(long.MinValue)</strong> throws because the positive magnitude exceeds long.MaxValue. Preserve sign or handle that boundary explicitly.</div>
     </div>
   </details>
 
@@ -362,8 +386,8 @@ var exact = System.Numerics.BigInteger.Multiply(a, b);</code></pre>
 <section class="topic" id="modular">
   <h2>7. Modular arithmetic</h2>
   <p class="tldr">Reduce after each operation and use <code>long</code> for multiplication to avoid 32-bit overflow.</p>
-  <details class="card" open>
-    <summary>Addition, subtraction, multiplication, and powers <span class="badge must">Must know</span></summary>
+  <details class="card">
+    <summary>Addition, subtraction, multiplication, and powers</summary>
     <div class="inner">
 <pre><code>const long MOD = 1_000_000_007;
 
@@ -406,8 +430,8 @@ static long ModPow(long baseValue, long exponent) {
 <section class="topic" id="pitfalls">
   <h2>8. Complexity and pitfalls</h2>
   <p class="tldr">The fastest operation is not always the clearest; state assumptions and integer width in the answer.</p>
-  <details class="card" open>
-    <summary>Big Tech interview tradeoffs <span class="badge medium">Review</span></summary>
+  <details class="card">
+    <summary>Operation costs</summary>
     <div class="inner">
       <div class="tw">
         <table class="mini">
@@ -434,9 +458,7 @@ static long ModPow(long baseValue, long exponent) {
   </details>
 </section>
 
-<footer>
-  Offline revision: no external resources or scripts. C# code is intended for integer and modular-arithmetic interview reasoning.
-</footer>
+<footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </main>
 </body>
 </html>

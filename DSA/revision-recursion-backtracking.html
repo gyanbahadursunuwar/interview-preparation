@@ -7,11 +7,10 @@
 <title>Recursion &amp; Backtracking — Interview Revision</title>
 <style>
 :root{
-  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
-  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--violet:#6d28d9;
-  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
-  --code-bg:#0f172a;--code-ink:#e2e8f0;--shadow:0 10px 30px rgba(18,31,54,.07)
-}
+  --bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;
+  --blue:#5140bc;--green:#067056;--orange:#995007;--violet:#6d28d9;
+  --soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
+  --code-bg:#1b1b33;--code-ink:#e2e8f0;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
@@ -56,15 +55,37 @@ th{background:#f1f5fb;color:#41516a;font-size:12px;text-transform:uppercase}
 footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 @media(max-width:650px){.shell{padding:16px 12px 56px}.grid{grid-template-columns:1fr}.card{padding:11px 13px}}
 @media print{body{background:#fff}.shell{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}nav{display:none}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
-<p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a></p>
+<p class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a></p>
 <header>
   <h1>Recursion &amp; Backtracking</h1>
-  <p class="subtitle">A compact interview guide to exploring choices, proving a search correct, and deciding when enumeration is the right tool. Focus: constraints, tradeoffs, and clean C# state management.</p>
-  <div class="callout"><strong>Core idea:</strong> Define what one recursive call means, make one choice, solve the smaller remainder, then undo that choice. Backtracking is exhaustive search made practical by early rejection—not a guarantee of polynomial time.</div>
+  <p class="subtitle">Choose one option, explore it, then restore the exact state the next branch needs.</p>
 </header>
 
 <nav aria-label="Page sections">
@@ -131,7 +152,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 
 <section id="patterns">
   <h2>2. Subsets, combinations, permutations</h2>
-  <p class="lead">First identify whether order matters, whether length is fixed, and whether each input item may be reused.</p>
+  <p class="lead">Counts below assume distinct items with no reuse. Check whether order and length matter before choosing a search.</p>
   <div class="card">
     <table>
       <thead><tr><th>Pattern</th><th>Decision / search size</th><th>Typical interview use</th></tr></thead>
@@ -145,7 +166,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
   </div>
   <div class="card">
     <h3>C# example: unique subsets</h3>
-    <p>Sort first so equal values are adjacent. Skip a duplicate only when it would start the same sibling branch; the same value can still be chosen deeper in the path.</p>
+    <p>Sorting changes the input. With [1, 2, 2], start only one branch with 2 at the root, but allow [2, 2] one level deeper. Skip a duplicate only when it would start the same sibling branch; the same value can still be chosen deeper in the path.</p>
     <pre><code>public IList&lt;IList&lt;int&gt;&gt; SubsetsWithDup(int[] nums) {
     Array.Sort(nums);
     var result = new List&lt;IList&lt;int&gt;&gt;();
@@ -157,7 +178,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
             if (i &gt; start &amp;&amp; nums[i] == nums[i - 1]) continue;
             path.Add(nums[i]);           // choose
             Search(i + 1);               // explore; no reuse
-            path.RemoveAt(path.Count - 1);// unchoose
+            path.RemoveAt(path.Count - 1); // undo
         }
     }
 
@@ -209,7 +230,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 </section>
 
 <section id="template">
-  <h2>5. Compact interview decision template</h2>
+  <h2>5. Choosing a search</h2>
   <div class="card">
     <ol>
       <li><strong>Clarify output:</strong> one answer, any answer, count, optimum, or every answer? Are duplicates distinct? Can an item be reused?</li>
@@ -225,7 +246,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 </section>
 
 <section id="pitfalls">
-  <h2>6. Pitfalls interviewers look for</h2>
+  <h2>6. Common mistakes</h2>
   <div class="card">
     <ul class="point">
       <li><strong>Forgetting to undo:</strong> every mutation must be restored after recursion—not only the path, but also <code>used</code>, sums, counters, and board cells.</li>
@@ -238,7 +259,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
   </div>
 </section>
 
-<footer>Self-contained study page. No external assets, network requests, or scripts.</footer>
+<footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </main>
 </body>
 </html>

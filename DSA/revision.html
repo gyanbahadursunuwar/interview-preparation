@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSA Revision Hub — Software Engineering Prep</title>
 <style>
-:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--shadow:0 10px 30px rgba(18,31,54,.07)}
+:root{--bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;--blue:#5140bc;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}
@@ -21,13 +21,33 @@ a.card:hover{transform:translateY(-2px);border-color:#b9c6d8;text-decoration:non
 a.card:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
 a.card h2{margin:0;font-size:16px}
 footer{margin-top:28px;color:var(--muted);font-size:12.5px}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.grid{counter-reset:topic}
+a.card{border-radius:14px;display:flex;align-items:center;gap:12px;counter-increment:topic;padding:17px 14px}
+a.card:before{content:counter(topic,decimal-leading-zero);background:var(--tint);font-weight:700;padding:7px 9px;border-radius:9px;font-size:13px}
+a.card:nth-child(3n+2):before{background:#c6f2e7}
+a.card:nth-child(3n):before{background:#e2dcff}
+a.card:hover{border-color:var(--accent)}
 </style>
 </head>
 <body>
 <main class="shell">
-  <div class="crumbs"><a href="../index.html">Home</a> · <a href="program.html">DSA practice</a></div>
+  <div class="crumbs"><a href="../index.html">← All guides</a> <a href="program.html">DSA practice</a></div>
   <h1>DSA Revision Hub</h1>
-  <p class="subtitle">Choose a topic for focused interview revision.</p>
+  <p class="subtitle">Pick a topic to review its examples, runtime costs and edge cases.</p>
   <nav class="grid" aria-label="DSA revision topics">
     <a class="card" href="revision-trees.html"><h2>Trees</h2></a>
     <a class="card" href="revision-graphs.html"><h2>Graphs</h2></a>
@@ -43,7 +63,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12.5px}
     <a class="card" href="revision-bit-manipulation-math.html"><h2>Bit Manipulation &amp; Math</h2></a>
     <a class="card" href="revision-range-queries.html"><h2>Range Queries</h2></a>
   </nav>
-  <footer>Works fully offline. Return to <a href="../index.html">the interview preparation home page</a>.</footer>
+  <footer><a href="interview-questions.html">Test your algorithm choices</a> · <a href="question-tracker.html">Track practice</a></footer>
 </main>
 </body>
 </html>

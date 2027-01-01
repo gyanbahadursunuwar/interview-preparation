@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zov7mkqiLOTaAehcaCsqA9y6U830oa9oQsD8Lbj0UrE='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ytRw2a8Dd4WkUc0McL2d8OZ4SLdb8Q1JRUyGHxTrhzQ='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C# &amp; .NET Web API — Software Engineering Prep</title>
 <style>
 :root{
-  --bg:#f7f9fc; --panel:#ffffff; --ink:#172033; --muted:#617086; --line:#dbe3ef;
-  --blue:#2563eb; --green:#12805c; --orange:#b95d05; --red:#b42318; --violet:#6d28d9;
-  --soft-blue:#e8f0ff; --soft-green:#e8f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
-  --code-bg:#0f172a; --code-ink:#e2e8f0; --shadow:0 10px 30px rgba(18,31,54,.07);
+  --bg:#f8f8fc; --panel:#ffffff; --ink:#191932; --muted:#596078; --line:#dfdfeb;
+  --blue:#5140bc; --green:#067056; --orange:#995007; --red:#b42318; --violet:#6d28d9;
+  --soft-blue:#eeedff; --soft-green:#e1f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
+  --code-bg:#1b1b33; --code-ink:#e2e8f0; --shadow:none;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
@@ -73,14 +73,55 @@ li{margin:4px 0}
 footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
 @media (max-width:640px){.shell{padding:16px 12px 60px}.card>summary{font-size:14.5px}}
 @media print{.toolbar,nav.chips{display:none}.card,details.fold{border:1px solid #bbb}details[open] summary~*{display:block}}
+
+/* Study layout */
+[hidden]{display:none!important}
+:root{--tint:#dff2bf;--accent:#416415}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+details.card>summary:hover{color:var(--accent)}
+details.fold{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+details.fold>summary{padding:11px 2px}
+details.fold>.fold-body{padding:0 4px 12px;font-size:15px}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
+
+.shell>section{scroll-margin-top:76px}
+.shell>.toolbar{gap:8px;border:0;margin:0 0 8px}
+.toolbar :is(input[type=search],button){border-radius:10px;min-height:40px}
+.toolbar button:hover{color:white;background:var(--accent);border-color:var(--accent)}
+.toolbar .progress{color:var(--accent);padding:6px 11px;background:var(--tint);border-radius:8px}
+details.card:has(input.done:checked)>summary{box-shadow:inset 4px 0 #12805c}
+.done-box{cursor:pointer}
+@media(max-width:640px){.shell>.toolbar{position:static}.toolbar input[type=search]{flex-basis:100%}.toolbar button{padding:5px 8px}.toolbar .progress{font-size:12px;padding:4px}.shell>section{scroll-margin-top:12px}}
 </style>
 </head>
 <body data-progress-key="interview-csharp-v1">
 <main class="shell">
+<div class="crumbs"><a href="../index.html">← All guides</a></div>
 <header class="top">
-  <h1>C# &amp; .NET Web API — Software Engineering Prep</h1>
-  <p class="subtitle">41 interview questions on C# and ASP.NET Core, plus 8 code-output drills. Each topic includes practical examples and step-by-step notes for tracing execution and edge cases.</p>
-  <div class="howto"><strong>How to use:</strong> Try each question out loud first. Then open <em>What the interviewer is really checking</em> and <em>The answer</em>. Build your explanation in this order: define the main idea in plain language, explain how it works, then connect it to the example and mention a practical trade-off. Introduce technical terms only after explaining what they mean. When tracing code, start where execution begins, follow each call in order, and note what changes before predicting the output. A method declaration does not run until the method is called. Watch the variable's declared type, the object's actual type, deferred work, and each <code>await</code>. Unless a sample says it is standalone, treat it as a focused fragment that uses types introduced in that question. Tick <em>Done</em> to track progress (saved in your browser).</div>
+  <h1>C# &amp; .NET Web API</h1>
+  <p class="subtitle">41 questions and 8 output drills. Predict the result before opening each explanation.</p>
+  <div class="howto">Examples are C# fragments with application types and imports omitted. The output drills run independently in a console project with implicit usings.</div>
 </header>
 
 <div class="toolbar">
@@ -90,6 +131,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <span class="progress" id="progress">0 done</span>
 </div>
 
+<p id="noResults" role="status" hidden>No matches. Try a shorter search or clear the filter.</p>
 <nav class="chips" id="chips">
   <a href="#sec-oop">OOP in C#</a>
   <a href="#sec-lang">Language &amp; runtime</a>
@@ -99,39 +141,31 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
 
 <section class="topic" id="sec-oop">
   <h2>1. OOP in C#</h2>
-  <p class="tldr">Start with the four OOP basics and explain them using realistic service examples, such as payment processing or repositories.</p>
   <details class="card" data-id="oop-pillars">
     <summary>
       The 4 pillars of OOP — explain each with a real C# example
       <span class="badge easy">Easy</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Explain each pillar in plain language, then show how it helps in production code.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Can you name all four unprompted, each with a one-line "why it matters"?</li>
-        <li>Are your examples from real systems (payments, repositories), not <code>Animal</code>/<code>Dog</code>?</li>
-        <li>Do you tie them to design goals: protect invariants, swap implementations, open/closed?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Trace one payment through checkout. Which part protects the card number, and which selects the provider?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><strong>Encapsulation</strong> hides state behind a boundary so invalid state cannot exist: <code>PaymentCard</code> keeps the card number private and exposes only <code>Masked</code>. <strong>Abstraction</strong> exposes <em>what</em> an operation does, not <em>how</em>: callers depend on <code>IPaymentProcessor</code>, never on a gateway SDK. <strong>Inheritance</strong> shares one implementation across related types: a base processor owns validate-then-send. <strong>Polymorphism</strong> is one call site, many behaviours: <code>ProcessAsync</code> dispatches to different payment providers at run time.</p>
-        <p>Close with the design point: the first two <strong>shrink what callers depend on</strong>; the last two let you <strong>add behaviour without touching call sites</strong> (<strong>open/closed</strong>). Default to <strong>composition over inheritance</strong>; inherit only for a true is-a with shared invariants.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
-        <p>These are connected pieces of one checkout flow, plus one separate card-validation example. Follow the flow in this order: <code>Checkout</code> receives the selected processor, calls the interface, the base class validates the payment, and the provider-specific override sends it to the gateway. <code>PaymentCard</code> separately shows how an object protects sensitive state and rejects invalid input.</p>
+        <p>Checkout calls the selected provider. The base class validates the payment before dispatching to the override. The separate card example assumes a Luhn validator.</p>
         <pre><code>// Abstraction: callers depend on this contract, not a gateway SDK.
 public interface IPaymentProcessor
 {
     Task&lt;PaymentResult&gt; ProcessAsync(Payment payment);
 }
 
-// Encapsulation: reject malformed PANs before storing them; never expose the raw value.
+// Encapsulation: retain only a masked value after validation.
 public class PaymentCard(string pan)
 {
-    private readonly string _pan = ValidatePan(pan);
-    public string Masked =&gt; $"****{_pan[^4..]}";
+    public string Masked { get; } = $"****{ValidatePan(pan)[^4..]}";
 
     private static string ValidatePan(string value)
     {
@@ -164,10 +198,10 @@ public class CardProcessor : PaymentProcessorBase
     protected override Task&lt;PaymentResult&gt; SendToGatewayAsync(Payment p)
         =&gt; Task.FromResult(PaymentResult.Ok()); // replace with card payment API call
 }
-public class another payment providerProcessor : PaymentProcessorBase
+public class WalletProcessor : PaymentProcessorBase
 {
     protected override Task&lt;PaymentResult&gt; SendToGatewayAsync(Payment p)
-        =&gt; Task.FromResult(PaymentResult.Ok()); // replace with another payment provider API call
+        =&gt; Task.FromResult(PaymentResult.Ok()); // replace with wallet API call
 }
 
 // Composition + polymorphism: inject the ONE provider selected by configuration.
@@ -180,10 +214,10 @@ public class Checkout(IPaymentProcessor paymentProcessor)
 }</code></pre>
         <p><strong>Edge cases:</strong> malformed or too-short card numbers are rejected before the last-four slice is used. At startup, register one selected <code>IPaymentProcessor</code> for checkout; injecting every processor and charging through all of them is not a safe fallback strategy.</p>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why does modern C# favour composition over inheritance?"</strong> — With inheritance, a child class depends on how its parent works; changing the parent can unexpectedly break children (the “fragile base class” problem). With composition, a checkout service can receive an <code>IPaymentProcessor</code> and swap a card payment processor for a test processor without changing its own code.</li>
         <li><strong>"How does the runtime implement polymorphism?"</strong> — Think of a base-typed variable as a label on an object: when you call a virtual method, .NET checks the object's actual type and runs that type's version. The JIT can sometimes optimize away this lookup when it knows the exact type; <code>sealed</code> can make that easier.</li>
-        <li><strong>"Is subtype polymorphism the only kind?"</strong> — No. With a generic method such as <code>List&lt;T&gt;</code>, one piece of code works with many types; that is often called parametric polymorphism. With overloaded methods such as <code>Print(string)</code> and <code>Print(int)</code>, the compiler chooses a version based on the input; that is ad-hoc polymorphism.</li>
+        <li><strong>"Is subtype polymorphism the only kind?"</strong> — No. With a generic type such as <code>List&lt;T&gt;</code>, one piece of code works with many types; that is often called parametric polymorphism. With overloaded methods such as <code>Print(string)</code> and <code>Print(int)</code>, the compiler chooses a version based on the input; that is ad-hoc polymorphism.</li>
         <li><strong>Pitfall:</strong> a mutable <code>protected</code> field lets every child class change the parent's internal state. Prefer a method or property that checks the value before changing it, just as you would for public data.</li>
       </ul></div></details>
     </div>
@@ -195,16 +229,11 @@ public class Checkout(IPaymentProcessor paymentProcessor)
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Compare what each type is for, including the default methods interfaces can provide in modern C#.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you know interfaces can carry code since C# 8?</li>
-        <li>Can you name the real differentiators: instance state, constructors, single vs multiple inheritance?</li>
-        <li>Do you end with a decision rule, not a feature list?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">When would you share a base implementation instead of adding a default interface method?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>An <strong>abstract class</strong> is a partly built base for one family of related types: it can hold fields, run a constructor, and share code. An <strong>interface</strong> describes a capability that different types can provide, such as sending a notification or writing a log. A class can inherit from only one base class, but it can implement several interfaces.</p>
         <p>Since C# 8, an interface can include a <strong>default interface method</strong>: an interface member with a method body that supplies a fallback implementation. For example, <code>INotifier.SendBatchAsync</code> can send to each recipient by calling the required <code>SendAsync</code> method. An implementing class gets this behavior when used through an <code>INotifier</code> reference, but the default method does not become a normal public member of the concrete class. This lets a library add useful behavior to an interface while existing classes that implement it can keep working. Interfaces still cannot store per-object fields or define instance constructors.</p>
         <p><strong>Decision rule:</strong> use an interface to describe what a service can do and to let callers swap implementations; use an abstract class when related types need both shared code and shared instance state. Use a default interface method for a small shared fallback, not as a substitute for a class when the behavior needs state.</p>
@@ -289,7 +318,7 @@ public abstract class ExportJob
     protected virtual void Close() { }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Two interfaces provide a default for the same member — which one runs?"</strong> — “Most specific” means the implementation supplied by the most-derived interface in that inheritance chain (the child interface closest to the implementing class) for that exact method signature. For example, if <code>IRetryingNotifier</code> inherits <code>INotifier</code> and provides its own <code>SendBatchAsync</code> default, a class implementing <code>IRetryingNotifier</code> uses the <code>IRetryingNotifier</code> version. If two unrelated interfaces provide competing defaults, neither is more specific, so the CLR cannot choose one; provide a matching method on the class (or explicit implementations for the interfaces) to make the behavior clear and avoid an <code>AmbiguousImplementationException</code> during interface dispatch.</li>
         <li><strong>"Why can't you call a default member on the class instance?"</strong> — The method belongs to the interface contract, not the class's own member list. Call it through an interface-typed variable, such as <code>INotifier notifier = new EmailNotifier()</code>, so C# knows which interface default to use.</li>
         <li><strong>"When do you use explicit interface implementation?"</strong> — When a class implements two interfaces that use the same method name but need different behavior, or when a method should only appear when the object is used through a particular interface. For example, an order could implement <code>IOrderSummary.GetSummary()</code> for a customer and <code>IOrderAudit.GetSummary()</code> for internal diagnostics; callers choose the intended behavior by using the matching interface.</li>
@@ -303,17 +332,11 @@ public abstract class ExportJob
       virtual, override, new (hiding) and sealed — what actually gets called?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Use the example to distinguish a method chosen by the object's actual type from one chosen by the variable's declared type.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Given <code>Base b = new Derived()</code>, which method runs for a virtual member vs a hidden one?</li>
-        <li>What is the CS0108 "use the new keyword" warning telling you?</li>
-        <li>What <code>sealed</code> means for API design and for the JIT.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> A virtual method lets a derived object provide its own behavior. A hidden method is a separate method, so the variable's declared type determines which one is called.</p>
+      <p class="statement">A base variable points to a derived object. Which methods change when you cast the variable?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><code>virtual</code> gives a method a slot in the type's <strong>vtable</strong>; <code>override</code> replaces that slot. A virtual call uses <strong>virtual dispatch</strong>: the <strong>run-time type</strong> of the object decides, even through a base-typed reference. <code>new</code> is <strong>method hiding</strong>: it declares an unrelated member and leaves the slot alone, so the <strong>compile-time type</strong> of the reference decides.</p>
         <p class="callout">Rule: <strong>virtual → run-time type wins; hiding → declared variable type wins.</strong></p>
         <p><strong><code>sealed</code></strong> stops the chain: <code>sealed override</code> blocks further overrides; a <code>sealed</code> class cannot be inherited. Both enable JIT <strong>devirtualization</strong>. Hiding is almost always an accident (CS0108 warns): override if you meant polymorphism, otherwise rename.</p>
@@ -349,9 +372,9 @@ class Program
 }</code></pre>
         <p><strong>Output, in order:</strong> <code>Card</code>, <code>Payment receipt</code>, <code>Card receipt</code>, <code>Payment</code>. A cast only changes the reference's declared type; it does not change the object. Casting an unrelated object to <code>CardPayment</code> would throw <code>InvalidCastException</code>.</p>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why is calling a virtual method from a constructor dangerous?"</strong> — The run-time type dispatches even inside the base constructor, so the derived override runs before the derived constructor body and sees half-initialized state.</li>
-        <li><strong>"Why are so many BCL types sealed?"</strong> — An API statement: the type is not an extension point. The JIT also inlines calls on it.</li>
+        <li><strong>"Why are so many BCL types sealed?"</strong> — An API statement: the type is not an extension point. The JIT may be able to inline more calls.</li>
         <li><strong>"Can you override a non-virtual method?"</strong> — No; only <code>virtual</code>/<code>abstract</code>/<code>override</code> members have vtable slots. The best you can do is hide it with <code>new</code>.</li>
         <li><strong>"Covariant return types?"</strong> — Since C# 9 an override may return a <em>more derived</em> type, e.g. <code>public override CardReceipt GetReceipt()</code>.</li>
       </ul></div></details>
@@ -363,16 +386,11 @@ class Program
       Overloading vs overriding — when does each bind?
       <span class="badge easy">Easy</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">A definitions check with a twist: can you prove the difference with a two-line snippet?</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>The phrase they want: overloading binds at <em>compile time</em> by signature; overriding at <em>run time</em> by object type.</li>
-        <li>Do you know return type alone cannot distinguish overloads?</li>
-        <li>What runs when the static type is <code>object</code> but the run-time type is <code>string</code>?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Which decision does the compiler make, and which can depend on the runtime type?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><strong>Overloading</strong>: same name, different parameter lists. The compiler picks one at compile time (<strong>compile-time binding</strong> via <strong>overload resolution</strong>) from the <strong>static type of the reference</strong> you pass; most specific wins. Return type is not part of the <strong>signature</strong>, so it cannot distinguish overloads. <strong>Overriding</strong>: a derived class re-implements a virtual method. The CLR picks the implementation at run time from the object's actual type (<strong>run-time binding</strong>). The signature must match, the base member must be <code>virtual</code>/<code>abstract</code>/<code>override</code>, and accessibility cannot change.</p>
         <p>They compose: overload resolution picks a method <em>slot</em> at compile time; if that slot is virtual, run-time dispatch decides <em>whose override</em> runs.</p>
       </div></details>
@@ -402,7 +420,7 @@ public class Circle(double radius) : Shape
     public override double Area() =&gt; Math.PI * radius * radius;
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"How does <code>dynamic</code> change the picture?"</strong> — A dynamic argument defers overload resolution to run time with run-time types (the DLR); flexible, but slower and with no compile-time safety.</li>
         <li><strong>"Can two overloads differ only by ref/out?"</strong> — By-value vs <code>ref</code> yes; <code>ref</code> vs <code>out</code> no: same signature at the CLR level.</li>
         <li><strong>Pitfall:</strong> adding a more specific overload silently rebinds existing call sites on recompile: a source-breaking change with no diff at the call site.</li>
@@ -415,16 +433,11 @@ public class Circle(double radius) : Shape
       Constructors: instance, static, private, and C# 12 primary constructors — what runs in what order?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Tests initialization order and what a primary constructor does and does not generate.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>The exact order for <code>new Derived()</code>, including field initializers.</li>
-        <li>When a static constructor runs, and how many times.</li>
-        <li>Primary-constructor parameters are <em>not</em> properties on a class.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Trace initialization from a derived constructor to its base. Which primary constructor parameters become properties?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><strong>Constructor chaining</strong>: <code>: this(...)</code> forwards to another constructor of the same type; <code>: base(...)</code> picks the base constructor. A <strong>static constructor</strong> (the <strong>type initializer</strong>) runs once per type, before the first instance or static-member access; it has no parameters and you never call it. A <strong>private constructor</strong> blocks outside <code>new</code>, so a static <strong>factory</strong> method or a <strong>singleton</strong> controls creation. A <strong>primary constructor (C# 12)</strong> puts parameters on the class declaration; they are in scope in every member and become hidden fields only if used after construction. On a class they are <em>not</em> properties; on a record they are.</p>
         <p class="callout">Order for <code>new Derived()</code>: <strong>derived field initializers → base field initializers → base constructor body → derived constructor body.</strong> Yes: <strong>field initializers run before the base constructor</strong>.</p>
       </div></details>
@@ -469,7 +482,7 @@ public class Money
         d &gt;= 0 ? new Money(d) : throw new ArgumentOutOfRangeException(nameof(d));
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"What if a static constructor throws?"</strong> — <code>TypeInitializationException</code>, and the type is dead for the rest of the process; the CLR never retries it.</li>
         <li><strong>"Primary constructor pitfalls?"</strong> — Captured parameters are mutable with no <code>readonly</code>; assigning one to a property <em>and</em> using it later stores the value twice, so declare an explicit field.</li>
         <li><strong>"Why chain <code>this(...)</code>?"</strong> — One canonical constructor holds all validation; the others forward to it, so rules cannot drift apart.</li>
@@ -482,18 +495,13 @@ public class Money
       Properties, init-only setters, and records vs classes — when do you reach for a record?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Checks you know what the compiler generates for a record and where value equality helps or hurts.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>What the compiler generates for a <code>record</code>.</li>
-        <li><code>set</code> vs <code>init</code> vs <code>required</code>.</li>
-        <li>The rule: records for values and DTOs, classes for entities.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Two records contain separate lists with the same entries. Are the records equal?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><strong>Rule:</strong> records for data defined by its contents (DTOs, API contracts, <code>Money</code>); classes for identity and mutable lifecycle (EF Core entities, services). Two orders with identical fields are still different orders; two <code>Money(10, "USD")</code> are the same value.</p>
-        <p>A <strong>record</strong> is a class (or <code>record struct</code>) where the compiler generates <strong>value equality</strong> (<code>Equals</code>, <code>GetHashCode</code>, <code>==</code>), <code>ToString</code>, and the <strong>with-expression</strong> for non-destructive mutation. A <strong>positional record</strong> also generates init-only properties and <code>Deconstruct</code> from its parameter list, giving <strong>immutability</strong> by default.</p>
+        <p>A <strong>record</strong> is a class (or <code>record struct</code>) where the compiler generates <strong>value equality</strong> (<code>Equals</code>, <code>GetHashCode</code>, <code>==</code>), <code>ToString</code>, and the <strong>with-expression</strong> for non-destructive mutation. Positional records also generate <code>Deconstruct</code>. Their properties are init-only for record classes and readonly record structs, but mutable for ordinary record structs. Equality uses each field’s own comparer, so two separate <code>List&lt;T&gt;</code> instances compare unequal even with identical items.</p>
         <p>An <strong>auto-property</strong> is a compiler-generated backing field plus accessors; the <strong><code>field</code> keyword (C# 14)</strong> lets an accessor validate without declaring that field. An <strong>init-only setter</strong> allows assignment only during construction, object initializers, and <code>with</code>-expressions. <strong><code>required</code></strong> (C# 11) forces the caller to set it at creation.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
@@ -520,7 +528,7 @@ public class OrderEntity
     } = "New";
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why are records awkward as EF Core entities?"</strong> — Entities need identity and in-place mutation for change tracking; <code>with</code> creates untracked copies.</li>
         <li><strong>"Is <code>with</code> a deep copy?"</strong> — No, shallow: reference-typed members are shared, so mutating a <code>List</code> inside the copy leaks into the original.</li>
         <li><strong>"record struct vs readonly record struct?"</strong> — Plain <code>record struct</code> positional properties are mutable; <code>readonly record struct</code> makes them init-only, so prefer it.</li>
@@ -533,19 +541,14 @@ public class OrderEntity
       struct vs class — memory, boxing/unboxing, and when a struct is the right call
       <span class="badge medium">Medium</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">The memory-model litmus test: allocation, copying, and boxing costs.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Copy vs reference semantics on assignment.</li>
-        <li>Where structs live (not only the stack).</li>
-        <li>What casting a struct to <code>object</code> does.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">What gets copied on assignment? What changes if you pass a struct as an object?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>A <strong>class</strong> is a <strong>reference type</strong>: assignment copies the reference, so two variables share one heap object. A <strong>struct</strong> is a <strong>value type</strong>: the variable <em>is</em> the data, so assignment and passing copy the bytes. A struct lives wherever its container lives: on the stack as a local, inline on the heap as a class field or <code>List&lt;Point&gt;</code> element. Structs cannot inherit but can implement interfaces.</p>
         <p><strong>Boxing</strong> casts a struct to <code>object</code> or an interface: allocate a heap box, copy the value in; <strong>unboxing</strong> type-checks and copies it back out. The cost is GC pressure, and you mutate the copy, not the box.</p>
-        <p><strong>Use a struct when</strong> it is <strong>small</strong> (16 bytes or less), one logical value, <strong>immutable</strong>, and <strong>short-lived</strong>: <code>DateTime</code>, <code>decimal</code>, IDs. Declare it <strong><code>readonly struct</code></strong> (or <strong><code>readonly record struct</code></strong> for value equality) so the compiler skips defensive copies. A <strong><code>ref struct</code></strong> such as <strong><code>Span&lt;T&gt;</code></strong> is stack-only: it cannot be boxed or stored on the heap.</p>
+        <p><strong>Use a struct when</strong> it is <strong>small</strong> (roughly 16 bytes is a guideline), one logical value, <strong>immutable</strong>, and cheap to copy: <code>DateTime</code>, <code>decimal</code>, IDs. Declare it <strong><code>readonly struct</code></strong> (or <strong><code>readonly record struct</code></strong> for value equality) so the compiler skips defensive copies. A <strong><code>ref struct</code></strong> such as <strong><code>Span&lt;T&gt;</code></strong> is stack-only: it cannot be boxed or stored on the heap.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
         <pre><code>int n = 42;
@@ -569,7 +572,7 @@ public readonly record struct Money(decimal Amount, string Currency)
     public Money Add(Money other) =&gt; new(Amount + other.Amount, Currency);
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Where does boxing hide?"</strong> — Interface casts, <code>object</code> parameters like <code>string.Format</code>, and calling <code>ToString</code>/<code>Equals</code> on a struct that does not override them.</li>
         <li><strong>"What is a defensive copy?"</strong> — Calling a method on a <code>readonly</code> field of a non-readonly struct type copies the struct first, in case the method mutates it; <code>readonly struct</code> removes that copy.</li>
         <li><strong>"How do generics avoid boxing?"</strong> — <code>List&lt;int&gt;</code> stores ints inline, and the JIT compiles a specialised body per value type, so interface calls on <code>T</code> never box.</li>
@@ -582,15 +585,11 @@ public readonly record struct Money(decimal Amount, string Currency)
       Access modifiers — including protected internal vs private protected
       <span class="badge easy">Easy</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Quick filter: the pair everyone confuses is <code>protected internal</code> (OR) vs <code>private protected</code> (AND).</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>The OR vs AND pair.</li>
-        <li>Defaults for members and top-level types.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Can a derived class in another assembly see a protected internal member? What about a private protected one?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Access modifiers enforce <strong>encapsulation</strong>: each member gets the narrowest scope that works.</p>
         <table class="mini">
           <tr><th>Modifier</th><th>Who can access</th></tr>
@@ -625,7 +624,7 @@ file static class LocalHelpers
     public static string Mask(string s) =&gt; s.Length &gt; 4 ? s[^4..] : s;
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why default to internal in libraries?"</strong> — Every <code>public</code> member is a contract you must keep compatible forever; <code>internal</code> plumbing stays free to refactor.</li>
         <li><strong>"Can an override change accessibility?"</strong> — No. Interface members are implicitly <code>public</code>.</li>
         <li><strong>"Where is <code>file</code> useful?"</strong> — Source generators: emitted helper types cannot collide with user code names.</li>
@@ -640,16 +639,11 @@ file static class LocalHelpers
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">"Two <code>Money</code> objects with the same amount and currency compare unequal — why, and how do you fix it properly?" A favourite because it touches reference vs value semantics, hashing and records in one go.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you know that classes get <strong>reference equality</strong> by default and structs get slow reflection-based value equality?</li>
-        <li>Can you state the contract: equal objects <strong>must</strong> return the same <code>GetHashCode</code>?</li>
-        <li>Do you know when to reach for a <code>record</code> instead of hand-written overrides?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Two Money objects hold the same amount and currency. How can they behave as one dictionary key?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>For a <strong>class</strong>, <code>Equals</code> and <code>==</code> mean <strong>reference equality</strong> — same object — so two <code>Money</code> instances with identical fields are "different". To get value semantics, override <code>Equals(object)</code>, implement <code>IEquatable&lt;T&gt;</code> (avoids boxing and is what <code>List.Contains</code>, <code>Dictionary</code> and LINQ call), override <code>GetHashCode</code> from the same fields, and overload <code>==</code>/<code>!=</code> if you want operators to match. The <strong>contract</strong>: if <code>a.Equals(b)</code> then <code>a.GetHashCode() == b.GetHashCode()</code> — break it and the object silently goes missing in a <code>HashSet</code> or <code>Dictionary</code>.</p>
         <p>The modern answer: make it a <strong><code>record</code></strong> (or <code>readonly record struct</code>) and the compiler generates all of it — field-wise equality, hash code, operators and <code>ToString</code>. Hand-write only when equality is a subset of the fields (e.g. identity = <code>Id</code> only). For <strong>strings</strong>, <code>==</code> already compares contents (ordinal); choose the comparison explicitly with <code>string.Equals(a, b, StringComparison.OrdinalIgnoreCase)</code>.</p>
       </div></details>
@@ -695,7 +689,7 @@ public static class EqualityDemo
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why must the hash code use the same fields as Equals?"</strong> — A dictionary first jumps to the bucket by hash, then calls <code>Equals</code> inside it. Different hashes for equal objects means it looks in the wrong bucket and never finds the key.</li>
         <li><strong>"What breaks if a key is mutable?"</strong> — Changing a field that feeds <code>GetHashCode</code> after insertion strands the entry in the old bucket. Keys should be immutable; that is why records and <code>init</code> fit so well.</li>
         <li><strong>"Record class vs record struct?"</strong> — Both have value equality; <code>record struct</code> avoids allocation for small data, and <code>readonly record struct</code> stops defensive copies.</li>
@@ -710,16 +704,11 @@ public static class EqualityDemo
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">"How do you design exception handling in a service? When would you not throw?" Expect follow-ups on <code>throw</code> vs <code>throw ex</code>, exception filters and the cost of exceptions.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you use exceptions for <strong>exceptional</strong> situations and return types/results for expected outcomes?</li>
-        <li>Do you know that <code>throw ex;</code> destroys the stack trace?</li>
-        <li>Can you explain <code>when</code> filters, <code>finally</code> vs <code>using</code>, and wrapping with an inner exception?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">When should a service throw? How do you preserve the original stack trace?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Throw for things the caller <strong>cannot reasonably expect</strong> — a broken invariant, an unreachable dependency, a bug — and model <strong>expected outcomes</strong> (not found, validation failed, insufficient funds) as return values: <code>bool Try…(out T)</code>, a <code>Result</code> type, or a nullable. Exceptions are <strong>expensive</strong> (stack unwinding, stack-trace capture: roughly tens of microseconds each) and they break control flow, so they are not an <code>if</code>.</p>
         <p>When you do throw: use the built-in types first (<code>ArgumentException</code>, <code>InvalidOperationException</code>, <code>KeyNotFoundException</code>); create a <strong>custom exception</strong> only when callers need to catch it specifically (<code>PaymentDeclinedException</code>) and give it the data they need. Catch at the <strong>boundary</strong> that can actually handle it (a retry policy, the global error middleware), not in every method. Rethrow with <code>throw;</code> — <code>throw ex;</code> resets the stack trace. Use <strong>exception filters</strong> (<code>catch (SqlException e) when (e.Number == 1205)</code>) to catch selectively without rethrowing, and wrap lower-level failures with an <strong>inner exception</strong> so the root cause survives.</p>
       </div></details>
@@ -768,10 +757,10 @@ public sealed class PaymentService(IPaymentGateway gateway, ILogger&lt;PaymentSe
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Where do exceptions get turned into HTTP responses?"</strong> — In one place: <code>IExceptionHandler</code> / the exception-handler middleware producing a <strong>ProblemDetails</strong> body. Controllers should not <code>try/catch</code> everything.</li>
         <li><strong>"finally vs using vs await using?"</strong> — All run cleanup on the way out; <code>using</code> is <code>try/finally</code> + <code>Dispose</code>; <code>await using</code> calls <code>DisposeAsync</code>. Never throw from a <code>finally</code>/<code>Dispose</code>: it replaces the original exception.</li>
-        <li><strong>"What about async?"</strong> — An exception inside an <code>async</code> method is stored on the returned <code>Task</code> and rethrown at <code>await</code>; an <code>async void</code> method's exception crashes the process. <code>Task.WhenAll</code> surfaces only the first exception unless you inspect <code>task.Exception</code> (an <code>AggregateException</code>).</li>
+        <li><strong>"What about async?"</strong> — An exception inside an <code>async</code> method is stored on the returned <code>Task</code> and rethrown at <code>await</code>; an <code>async void</code> exception goes to the captured context and can terminate the process if unhandled. <code>Task.WhenAll</code> surfaces one exception when awaited unless you inspect <code>task.Exception</code> (an <code>AggregateException</code>).</li>
         <li><strong>"OperationCanceledException?"</strong> — Expected when a <code>CancellationToken</code> fires; let it propagate (ASP.NET Core maps it to a client-disconnect), do not log it as an error.</li>
       </ul></div></details>
     </div>
@@ -782,16 +771,11 @@ public sealed class PaymentService(IPaymentGateway gateway, ILogger&lt;PaymentSe
       Static classes, extension methods and C# 14 extension members
       <span class="badge easy">Easy</span>
       <span class="badge pattern">OOP</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">"How does LINQ add <code>Where</code> to every <code>IEnumerable&lt;T&gt;</code> without touching the interface?" and "what is new in C# 14 here?" — a quick check that you know how extension methods resolve and when to use them.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you know extension methods are <strong>static methods with syntax sugar</strong> — no access to private members, resolved at compile time, instance methods win?</li>
-        <li>Can you say when they are a good idea (extending types you don't own, fluent APIs) and when not (hiding state, "utility dumping grounds")?</li>
-        <li>Have you seen the C# 14 <strong><code>extension</code> block</strong> (extension properties and static extension members)?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">How does LINQ add Where without changing IEnumerable? What happens if an instance method also matches?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>An <strong>extension method</strong> is a <code>static</code> method in a <code>static</code> class whose first parameter is marked <code>this</code>. The compiler rewrites <code>list.Where(...)</code> into <code>Enumerable.Where(list, ...)</code>, so it is pure <strong>compile-time sugar</strong>: no virtual dispatch, no access to non-public members, and if the type later gains a real instance method with the same signature, the instance method wins. That is exactly how LINQ adds 100+ operators to every <code>IEnumerable&lt;T&gt;</code>.</p>
         <p>Use them to extend types you don't own (<code>string</code>, framework types), to build <strong>fluent APIs</strong> (<code>services.AddMyFeature()</code>), and to keep interfaces small while offering convenience overloads. Don't use them to hide state or as a dumping ground for unrelated helpers. <strong>C# 14</strong> adds <strong>extension members</strong>: an <code>extension(T receiver) { … }</code> block inside a static class can declare extension <em>properties</em> and <em>static</em> extension members, not just methods — the old <code>this</code>-parameter form still works and is what you will see in most codebases.</p>
       </div></details>
@@ -838,7 +822,7 @@ public static class ExtensionDemo
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Can an extension method be called on null?"</strong> — Yes: <code>((string)null).IsBlank()</code> is a normal static call, so it runs and must guard <code>s == null</code> itself. That surprises people who expect a <code>NullReferenceException</code>.</li>
         <li><strong>"Extension method vs inheritance vs decorator?"</strong> — Extensions add behaviour without state; inheritance changes the type; a decorator wraps an interface and can add state and interception (logging, caching). Pick by whether you need state and polymorphism.</li>
         <li><strong>"Why are static classes sealed and abstract?"</strong> — The compiler emits them as <code>abstract sealed</code>: cannot instantiate, cannot derive; all members must be static. Use them for pure functions and extension containers; avoid static <em>mutable</em> state — it is a hidden global and a test-isolation problem.</li>
@@ -850,22 +834,16 @@ public static class ExtensionDemo
 
 <section class="topic" id="sec-lang">
   <h2>2. Language &amp; runtime</h2>
-  <p class="tldr">Learn what happens when C# code runs: how it handles values, collections, asynchronous work, memory, and cleanup.</p>
   <details class="card" data-id="lang-value-reference">
     <summary>
       Value types vs reference types — and why is string immutable? When do you need StringBuilder?
       <span class="badge easy">Easy</span>
       <span class="badge pattern">Language</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">The base for boxing, equality and EF change tracking; a shaky answer here caps the interview early.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Copy the data vs copy the reference.</li>
-        <li>Why <code>string</code> can safely act like a value.</li>
-        <li>Where the O(n²) concat loop wastes work.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">After assigning one variable to another, when can a mutation be visible through both?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Value types (<code>int</code>, <code>struct</code>, <code>enum</code>) hold their data in the variable; reference types (<code>class</code>, <code>string</code>, arrays, delegates) hold a reference to an object on the heap — the <strong>stack vs heap</strong> shorthand. <strong>Copy semantics</strong> follow: assigning a value type copies the bytes; assigning a reference type copies the reference, so both variables see one object. Parameters work the same way; <code>ref</code>/<code>out</code> pass the variable itself.</p>
         <p><code>string</code> is a reference type with <strong>immutability</strong>: <code>+=</code>, <code>Replace</code> and <code>ToUpper</code> return a new string. That makes it thread-safe, a safe dictionary key, and enables <strong>string interning</strong>: identical literals share one instance. The cost: <code>+=</code> in a loop copies the whole string every pass, O(n²). <strong><code>StringBuilder</code></strong> appends into a growable buffer (<strong>amortized</strong> O(1) per append) and allocates the final string once. For hot paths, format into a <strong><code>Span&lt;char&gt;</code></strong> or build in place with <strong><code>string.Create</code></strong>.</p>
       </div></details>
@@ -886,7 +864,7 @@ string composed = prefix + "pi";                   // built at runtime
 Console.WriteLine(composed == a);                  // True  — == compares VALUE
 Console.WriteLine(ReferenceEquals(composed, a));   // False — different objects</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why does <code>==</code> work for strings?"</strong> — <code>string</code> overloads <code>==</code> to compare contents (ordinal); your own classes keep reference equality unless you overload it.</li>
         <li><strong>"What breaks if string were mutable?"</strong> — Dictionary keys whose hash changes, validate-then-use (TOCTOU) bugs, no interning.</li>
         <li><strong>"When is StringBuilder overkill?"</strong> — Small fixed concatenations: the compiler folds <code>a + b + c</code> into one <code>string.Concat</code> call. Use it for loops or unknown counts.</li>
@@ -899,16 +877,11 @@ Console.WriteLine(ReferenceEquals(composed, a));   // False — different object
       Delegates, events, Func/Action/Predicate — how does an event encapsulate a delegate?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Language</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Delegates sit under LINQ, events and every callback; interviewers check you know what one is underneath, not just lambda syntax.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>A delegate is an <em>object</em> (target + method), not a function name.</li>
-        <li>What outside code can do to a delegate field vs an event.</li>
-        <li>Multicast: what happens to return values and exceptions?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Who can raise an event? What happens if one handler throws?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>A <strong>delegate</strong> is a <strong>type-safe method reference</strong>: an immutable object holding a method plus its target. It is <strong>multicast</strong>: <code>+=</code> builds an invocation list; invoking runs every handler in order, only the last return value is observed, and an exception in one stops the rest. <strong><code>Func</code></strong> (returns a value), <strong><code>Action</code></strong> (void) and <strong><code>Predicate&lt;T&gt;</code></strong> (bool) are the built-in generic delegates.</p>
         <p>An <strong>event</strong> is an <strong>encapsulated delegate</strong>: outside the declaring class you can only <strong><code>+=</code> / <code>-=</code></strong>; you cannot invoke it, read the list or overwrite it with <code>=</code>. Only the publisher raises; no subscriber can clobber the others. Declare it as <strong><code>EventHandler&lt;TEventArgs&gt;</code></strong> and raise with <code>OrderPlaced?.Invoke(this, args)</code> (null when nobody subscribed). The publisher holds a strong reference to each subscriber, so a long-lived publisher causes a <strong>subscriber leak</strong> unless handlers unsubscribe in <code>Dispose</code>.</p>
       </div></details>
@@ -940,7 +913,7 @@ public class OrderService
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Is <code>Handler?.Invoke</code> thread-safe?"</strong> — Yes: <code>?.</code> reads the field once and delegates are immutable, so a concurrent unsubscribe cannot null-ref you; a handler may still run just after unsubscribing.</li>
         <li><strong>"What does a lambda capture?"</strong> — Variables, not values: captured locals are lifted into a heap-allocated closure class, so a captured <code>for</code> variable is shared across iterations.</li>
         <li><strong>"Delegate vs interface for callbacks?"</strong> — Delegate for one ad-hoc method (composable with <code>+=</code>); interface when the callbacks are cohesive or stateful.</li>
@@ -953,16 +926,11 @@ public class OrderService
       Generics: constraints, and covariance vs contravariance — why is IEnumerable&lt;string&gt; an IEnumerable&lt;object&gt; but List&lt;string&gt; not a List&lt;object&gt;?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Language</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">A classic senior filter: many memorise "out = covariant" but cannot explain <em>why</em> List&lt;T&gt; must be invariant.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Which constraints you reach for and what each unlocks.</li>
-        <li>Reading can safely widen; writing can safely narrow; both = neither.</li>
-        <li>Counterexample: a list of card payments seen as a list of payments would accept a cash payment.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Why can you read strings through IEnumerable&lt;object&gt; but cannot treat List&lt;string&gt; as List&lt;object&gt;?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Generics give <strong>type safety without boxing</strong>: <code>List&lt;int&gt;</code> stores ints directly and rejects a string at compile time. .NET generics are <strong>reified</strong> (<strong>no erasure</strong>, unlike Java): the runtime knows <code>T</code> and JIT-compiles a specialised body per value type. <strong>Constraints</strong> say what <code>T</code> supports and unlock its members: <code>class</code>, <code>struct</code>, <code>new()</code>, <code>notnull</code>, <code>unmanaged</code>, a base class or an interface.</p>
         <p><strong>Variance</strong> applies only to interfaces and delegates, and only to reference types. <code>out T</code> is <strong>covariance</strong>: <code>T</code> only comes out, so a producer of strings is safely a producer of objects (<code>IEnumerable&lt;out T&gt;</code>). <code>in T</code> is <strong>contravariance</strong>: <code>T</code> only goes in, so a consumer of objects can stand in for a consumer of strings (<code>Action&lt;in T&gt;</code>).</p>
         <p><code>List&lt;T&gt;</code> is <strong>invariant</strong> because <code>T</code> flows both ways: in via <code>Add</code>, out via the indexer. If <code>List&lt;string&gt;</code> were a <code>List&lt;object&gt;</code> you could <code>Add(42)</code> through the object view and fail on read.</p>
@@ -987,7 +955,7 @@ static T CreateAndTrack&lt;T&gt;(List&lt;T&gt; store) where T : class, new()
     return item;
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why no variance for value types?"</strong> — int → object boxes each element, so it is not a free reference reinterpretation and is not allowed.</li>
         <li><strong>"Arrays are covariant — why was that a mistake?"</strong> — <code>string[]</code> is assignable to <code>object[]</code>, so every array write is runtime-checked and can throw <code>ArrayTypeMismatchException</code>; generic variance checks at compile time.</li>
         <li><strong>"How does the CLR share generic code?"</strong> — One native body for all reference-type arguments (<code>__Canon</code>); each value type gets its own specialised body, so <code>List&lt;int&gt;</code> never boxes.</li>
@@ -1000,16 +968,11 @@ static T CreateAndTrack&lt;T&gt;(List&lt;T&gt; store) where T : class, new()
       Extension methods &amp; LINQ essentials — what does deferred execution mean, and where does it bite?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Language</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Everyone writes LINQ; interviewers test whether you know <em>when</em> it runs — deferred execution and multiple enumeration are staple production incidents.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>A LINQ query is a description, not a result — which operators force it to run?</li>
-        <li>What happens if you enumerate it twice?</li>
-        <li>How do extension methods make LINQ work on any <code>IEnumerable&lt;T&gt;</code>?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">A list changes after you build a query. What will the next enumeration see?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>LINQ is a set of <strong>extension methods</strong> on <code>IEnumerable&lt;T&gt;</code>: static methods whose first parameter is marked <code>this</code>, so they chain like instance calls. <strong>Query vs method syntax</strong>: <code>from … where … select</code> compiles to the same <code>Where</code> call.</p>
         <p><strong>Deferred execution</strong>: building the query runs nothing. Operators are iterators built with <strong><code>yield return</code></strong> — <strong>lazy evaluation</strong> — so work happens only when something enumerates: <code>foreach</code>, <code>ToList()</code>, <code>Count()</code>, <code>First()</code>. So the query sees the data as it is at enumeration time, and enumerating twice runs the chain twice — <strong>multiple enumeration</strong>: <code>Any()</code> then <code>First()</code> re-runs everything, two queries against a database. Fix: <strong>materialize</strong> once with <code>ToList()</code> when you will reuse the results.</p>
       </div></details>
@@ -1046,7 +1009,7 @@ min = 2;                                  // this change occurs before enumerati
 Console.WriteLine(atLeastMin.Count());     // uses min == 2</code></pre>
         <p><strong>Edge case to mention:</strong> materialization avoids rerunning a query, but it also allocates memory and freezes the result at that moment. For a database query, keep composing filters before calling <code>ToListAsync()</code>; do not load an entire table just to get a snapshot.</p>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"How does <code>yield return</code> actually work?"</strong> — The compiler turns the method into a state-machine class; each <code>MoveNext()</code> runs to the next <code>yield</code> and pauses.</li>
         <li><strong>"First vs Single vs FirstOrDefault?"</strong> — <code>Single</code> asserts exactly one match and scans for a second (heavier SQL); say the semantic you mean.</li>
         <li><strong>Pitfall:</strong> returning a lazy query from a method whose <code>using</code> disposes the source — it is enumerated after the resource is gone.</li>
@@ -1060,17 +1023,11 @@ Console.WriteLine(atLeastMin.Count());     // uses min == 2</code></pre>
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Language</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Explain where filtering happens and why the choice matters when a query reads from a database.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li><code>Func</code> (compiled code) vs <code>Expression&lt;Func&gt;</code> (data) — why does it matter?</li>
-        <li>Where does <code>Where</code> run for each: app memory or the database?</li>
-        <li>What goes wrong if you call <code>AsEnumerable()</code>/<code>ToList()</code> too early?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> A filter can run in your application or be sent to the database. Keeping a query as data lets a provider such as EF Core translate it into SQL, so the database can return only matching rows.</p>
+      <p class="statement">Move AsEnumerable before a filter. How many rows now cross the network?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><code>IEnumerable&lt;T&gt;</code> filters in your process; <code>IQueryable&lt;T&gt;</code> filters in the database — <strong>server-side vs client-side evaluation</strong>. The difference is <strong><code>Func</code> vs <code>Expression&lt;Func&gt;</code></strong>: <code>IEnumerable</code> operators take a compiled delegate and run it over in-memory items; <code>IQueryable</code> operators take an <strong>expression tree</strong> — the lambda as data — which the <strong><code>IQueryProvider</code></strong> (EF Core) walks for <strong>SQL translation</strong>, so only matching rows cross the wire.</p>
         <p>The classic bug: calling <code>AsEnumerable()</code>/<code>ToList()</code> — or typing a <code>DbSet</code> as <code>IEnumerable</code> — <em>before</em> filtering. Everything after that runs client-side: the whole table streams into memory. Compose on <code>IQueryable</code> until the query is complete, then materialize; drop to <code>AsEnumerable()</code> only for logic EF cannot translate.</p>
       </div></details>
@@ -1090,7 +1047,7 @@ var admins2 = await q.Where(u =&gt; u.IsAdmin)
 // IEnumerable: Where(Func&lt;T, bool&gt;)                  — compiled code
 // IQueryable:  Where(Expression&lt;Func&lt;T, bool&gt;&gt;) — code AS data</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"What if EF can't translate my lambda?"</strong> — Since EF Core 3 it throws <code>InvalidOperationException</code> instead of silently pulling data (only the final <code>Select</code> may run on the client). Rewrite it or switch to <code>AsEnumerable()</code> on purpose.</li>
         <li><strong>"What is an expression tree really?"</strong> — Code as data: nodes like parameter, member access, binary-equals; you can build one at runtime for dynamic filters and <code>.Compile()</code> it.</li>
         <li><strong>"How do you stream large results?"</strong> — <code>IAsyncEnumerable&lt;T&gt;</code> with <code>await foreach</code>: rows are processed as they arrive instead of buffering the full list.</li>
@@ -1104,23 +1061,16 @@ var admins2 = await q.Where(u =&gt; u.IsAdmin)
       <span class="badge hard">Hard</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Runtime</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Explain how <code>await</code> lets a request continue while I/O is in progress, and why blocking on a task can hurt a busy service.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Can you say "state machine" and explain what happens at the first incomplete await?</li>
-        <li>Does await block a thread? If not, what does it do instead?</li>
-        <li>Why is <code>.Result</code> dangerous in classic ASP.NET vs ASP.NET Core?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> Asynchronous code lets a method pause while waiting for I/O without keeping a thread busy. When the I/O finishes, the method continues and completes its task.</p>
+      <p class="statement">What happens if the awaited operation has already finished? What if it is still pending?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>The compiler rewrites an async method into a <strong>state machine</strong>; each <code>await</code> is a state boundary. An already-complete awaitable just continues (fast path). Otherwise the method registers the rest of itself as a <strong>continuation</strong>, returns an incomplete <strong><code>Task</code></strong> to its caller and frees the thread — <strong>no thread is blocked during I/O</strong>. On completion the continuation resumes on the captured <strong><code>SynchronizationContext</code></strong> if there is one; ASP.NET Core has none, so any pool thread resumes it.</p>
         <p><strong>Sync-over-async</strong> (<code>.Result</code>, <code>.Wait()</code>) deadlocks in UI apps and classic ASP.NET: the blocked thread is the one the continuation needs. ASP.NET Core does not deadlock, but each call parks a pool thread — <strong>thread-pool starvation</strong> under load.</p>
-        <p class="callout"><strong>Rules to say out loud:</strong> async all the way down; <strong><code>ConfigureAwait(false)</code></strong> in library code; <strong><code>async void</code></strong> only for event handlers — callers cannot await it and its exceptions crash the process; <strong><code>ValueTask</code></strong> only when the result is usually synchronous, awaited exactly once.</p>
+        <p class="callout"><strong>Guidelines:</strong> async all the way down; <strong><code>ConfigureAwait(false)</code></strong> in library code; <strong><code>async void</code></strong> only for event handlers — callers cannot await it and its exceptions crash the process; <strong><code>ValueTask</code></strong> only when the result is usually synchronous, awaited exactly once.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
-        <p>Trace the caller and the async method together. Calling an async method starts it immediately and runs synchronously up to its first incomplete <code>await</code>; then the caller continues while I/O is pending. When the request completes, the method resumes and finishes its returned task. If the task is already complete at the await, there may be no pause at all.</p>
         <pre><code>public async Task&lt;string&gt; GetUserAsync(int id)
 {
     // Step 1: start the HTTP request. This await may complete immediately
@@ -1156,9 +1106,8 @@ public Task&lt;string&gt; Get() =&gt; GetAsync();
 
 // Library code can avoid resuming on a caller's context when it is unnecessary.
 var bytes = await stream.ReadAsync(buffer).ConfigureAwait(false);</code></pre>
-        <p><strong>When explaining it aloud:</strong> say what happens before the first incomplete <code>await</code>, what the caller can do while I/O is pending, and how both successful completion and cancellation/failure return through the task. Avoid saying that <code>await</code> always switches threads.</p>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"What thread does the I/O while you await?"</strong> — None. The OS signals completion (I/O completion ports on Windows) and a pool thread picks up the continuation; that is why async servers scale.</li>
         <li><strong>"Is ConfigureAwait(false) pointless in ASP.NET Core?"</strong> — For deadlocks yes; libraries still use it because they may run under WPF/WinForms, and skipping the context check is a small perf win.</li>
         <li><strong>"When can you return the Task without awaiting?"</strong> — Pure pass-through methods only. Never inside <code>using</code>/<code>try</code>: the resource is disposed before the task finishes, and exceptions surface at call time instead of await time.</li>
@@ -1168,21 +1117,16 @@ var bytes = await stream.ReadAsync(buffer).ConfigureAwait(false);</code></pre>
 
   <details class="card" data-id="lang-task-thread">
     <summary>
-      Task vs Thread vs ThreadPool — plus CancellationToken and Task.WhenAll done right
+      Task, Thread and ThreadPool — cancellation and Task.WhenAll
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Runtime</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Checks you know what runs your code and can fan out and cancel work cleanly.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>A Task is a promise, not a thread.</li>
-        <li>Why is <code>new Thread()</code> almost always wrong in a web app?</li>
-        <li><code>Task.WhenAll</code>: three tasks fail. Which exception does <code>await</code> throw?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p>A <strong>Thread</strong> is an OS thread: ~1 MB stack, costly to create and switch. The <strong>ThreadPool</strong> is the runtime's self-tuning set of worker threads. A <strong>Task</strong> is a promise of a result, not a thread. Use <strong><code>Task.Run</code> for CPU-bound</strong> work; it runs on a pool thread. An <strong>I/O-bound task needs no thread</strong> while it waits, which is why async servers scale.</p>
-        <p><strong>CancellationToken</strong> is <strong>cooperative cancellation</strong>: the caller creates a <code>CancellationTokenSource</code> and passes the token down; callees call <code>ThrowIfCancellationRequested()</code> or hand it to I/O APIs. Nothing is killed. In ASP.NET Core, <code>HttpContext.RequestAborted</code> signals client disconnect. <strong><code>Task.WhenAll</code></strong> completes when all tasks finish; its task holds an <strong><code>AggregateException</code></strong> with every failure, but <code>await</code> rethrows only the first. <strong><code>Task.WhenEach</code> (.NET 9)</strong> yields tasks as each completes, for <code>await foreach</code>.</p>
+      <p class="statement">Two tasks fail and a third is cancelled. How can you inspect all failures?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
+        <p>A <strong>Thread</strong> is an OS thread: its stack size depends on the platform. The <strong>ThreadPool</strong> is the runtime's self-tuning set of worker threads. A <strong>Task</strong> is a promise of a result, not a thread. Use <strong><code>Task.Run</code> for CPU-bound</strong> work; it runs on a pool thread. An <strong>I/O-bound task needs no thread</strong> while it waits, which is why async servers scale.</p>
+        <p><strong>CancellationToken</strong> is <strong>cooperative cancellation</strong>: the caller creates a <code>CancellationTokenSource</code> and passes the token down; callees call <code>ThrowIfCancellationRequested()</code> or hand it to I/O APIs. Nothing is killed. In ASP.NET Core, <code>HttpContext.RequestAborted</code> signals client disconnect. <strong><code>Task.WhenAll</code></strong> completes when all tasks finish; on failure its <code>Exception</code> aggregates the faults. Awaiting it throws one of them. With cancellation alone, <code>Exception</code> is null. <strong><code>Task.WhenEach</code> (.NET 9)</strong> yields tasks as each completes, for <code>await foreach</code>.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
         <pre><code>public async Task&lt;Report&gt; BuildAsync(CancellationToken ct)
@@ -1196,10 +1140,10 @@ var bytes = await stream.ReadAsync(buffer).ConfigureAwait(false);</code></pre>
     {
         await all;
     }
-    catch
+    catch when (all.Exception is not null)
     {
-        // await rethrows only the FIRST failure; the task holds them all
-        foreach (var ex in all.Exception!.InnerExceptions)
+        // Cancellation alone bypasses this handler.
+        foreach (var ex in all.Exception.InnerExceptions)
             _log.LogError(ex, "load failed");
         throw;
     }
@@ -1223,7 +1167,7 @@ public async Task LogAsTheyFinishAsync(Task[] tasks)
         _log.LogInformation("finished: {Status}", t.Status);
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why is Task.Run inside a request handler an anti-pattern?"</strong> — It moves work from one pool thread to another: no extra throughput, extra scheduling cost. Use it only for deliberate CPU parallelism.</li>
         <li><strong>"WhenAll vs WaitAll?"</strong> — <code>WaitAll</code> blocks the calling thread (sync-over-async); <code>WhenAll</code> returns an awaitable.</li>
         <li><strong>"How do you fan out with a throttle?"</strong> — <code>Parallel.ForEachAsync</code> with <code>MaxDegreeOfParallelism</code>, or a <code>SemaphoreSlim</code>; never fire 10,000 unthrottled tasks at a dependency.</li>
@@ -1236,17 +1180,12 @@ public async Task LogAsTheyFinishAsync(Task[] tasks)
       Thread safety: lock, SemaphoreSlim, Interlocked, ConcurrentDictionary — which tool when?
       <span class="badge hard">Hard</span>
       <span class="badge pattern">Runtime</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">DI singletons share state across requests; this checks you can protect it without deadlocking async code.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>What does <code>lock</code> compile to, and why can't you <code>await</code> inside it?</li>
-        <li>Name an async-safe mutual-exclusion tool.</li>
-        <li>The <code>GetOrAdd</code> trap: can the value factory run twice?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p>A <strong>race condition</strong> is two threads touching shared state, at least one writing. <strong><code>lock</code> / <code>Monitor</code></strong>: <code>lock</code> compiles to <code>Monitor.Enter</code>/<code>Exit</code> in a try/finally, so one thread at a time, released even on exceptions. On .NET 10 / C# 14 lock on a private <strong><code>System.Threading.Lock</code> (C# 13)</strong> field, never on <code>this</code>, a string or a <code>Type</code>. You cannot <code>await</code> inside <code>lock</code>: the continuation may resume on another thread. Use <strong><code>SemaphoreSlim(1, 1)</code> for async</strong> critical sections, <code>await WaitAsync()</code> then <code>Release()</code> in finally.</p>
+      <p class="statement">Two requests update one singleton. How do you guard an increment versus a refresh that awaits I/O?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
+        <p>A <strong>race condition</strong> occurs when correctness depends on timing. If two threads both read 7 and write 8, one increment is lost. <strong><code>lock</code> / <code>Monitor</code></strong>: <code>lock</code> compiles to <code>Monitor.Enter</code>/<code>Exit</code> in a try/finally, so one thread at a time, released even on exceptions. For a <code>System.Threading.Lock</code> field, C# 13+ uses <code>EnterScope()</code> instead. Use a private lock object and avoid locking <code>this</code>, a string or a <code>Type</code>. You cannot <code>await</code> inside <code>lock</code>: the continuation may resume on another thread. Use <strong><code>SemaphoreSlim(1, 1)</code> for async</strong> critical sections, <code>await WaitAsync()</code> then <code>Release()</code> in finally.</p>
         <p><strong><code>Interlocked</code></strong> gives <strong>atomic</strong> increment, exchange and compare-exchange without a lock. <strong><code>ConcurrentDictionary</code></strong> locks internally, but <code>GetOrAdd</code> runs the value factory <em>outside</em> the lock, so two threads can both run it; store <code>Lazy&lt;T&gt;</code> values so the work runs once. Cheapest is <strong>immutability</strong>: records and <code>FrozenDictionary</code> need no lock. A <strong>deadlock</strong> is two locks taken in opposite orders; prevent it with one lock order and never holding a lock across an <code>await</code>.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
@@ -1265,7 +1204,8 @@ public async Task RefreshAsync()
 }
 
 // Lock-free atomic counter
-Interlocked.Increment(ref _count);
+private int _atomicCount;
+public int IncrementAtomic() =&gt; Interlocked.Increment(ref _atomicCount);
 
 // GetOrAdd pitfall: factory may run on BOTH racing threads…
 // …so cache Lazy&lt;T&gt;: creating Lazy is cheap; .Value runs once
@@ -1274,7 +1214,7 @@ public Session GetSession(string key) =&gt;
     _sessions.GetOrAdd(key,
         k =&gt; new Lazy&lt;Session&gt;(() =&gt; CreateExpensiveSession(k))).Value;</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Interlocked vs volatile?"</strong> — <code>volatile</code> only guarantees visibility of single reads/writes; <code>x++</code> is read-modify-write, so it needs <code>Interlocked</code>.</li>
         <li><strong>"Double-checked locking?"</strong> — Don't hand-roll it; <code>Lazy&lt;T&gt;</code> and static initializers are already thread-safe.</li>
         <li><strong>"Higher-level alternative?"</strong> — <code>System.Threading.Channels</code>: a bounded channel replaces hand-rolled queue + lock + signal code.</li>
@@ -1287,16 +1227,11 @@ public Session GetSession(string key) =&gt;
       IDisposable, using / await using, and the dispose pattern — why not just let the GC handle it?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Runtime</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Checks you understand deterministic cleanup of scarce handles and why finalizers are a last resort.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>The GC frees memory; what does it <em>not</em> release promptly?</li>
-        <li>What does <code>using</code> compile to?</li>
-        <li>Why is a finalizer expensive, and what replaces it (<code>SafeHandle</code>)?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">How does a using block release a resource when the method returns early?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>The GC frees <em>memory</em>, when it chooses. <strong>Unmanaged resources</strong> (connections, sockets, file handles) are scarce and must be released now: that is <strong>deterministic cleanup</strong>, and <code>IDisposable.Dispose()</code> is its contract. <strong><code>using</code> / <code>await using</code></strong> compile to try/finally, so Dispose runs even on an exception; <code>await using</code> calls <strong><code>IAsyncDisposable</code></strong>.<code>DisposeAsync()</code> when cleanup itself does I/O, like flushing a stream.</p>
         <p>The full <strong>dispose pattern</strong> (<code>protected virtual Dispose(bool disposing)</code> plus a <strong>finalizer</strong>) is only for classes that own a raw handle directly, which is rare: wrap the handle in a <code>SafeHandle</code> and write a simple, idempotent <code>Dispose</code> that forwards. Avoid finalizers: a finalizable object survives an extra GC and runs at an unpredictable time. If you have one, <code>Dispose</code> calls <strong><code>GC.SuppressFinalize(this)</code></strong> so the GC skips it.</p>
       </div></details>
@@ -1322,15 +1257,17 @@ public Session GetSession(string key) =&gt;
     }
 }
 
-// using declaration (C# 8): disposed at the end of the enclosing scope
-using var w = new ReportWriter();
-
-// async disposal
-await using var w2 = new ReportWriter();
-
-// Both compile to try/finally: cleanup runs even on exceptions.</code></pre>
+public static class Example
+{
+    public static async Task WriteAsync()
+    {
+        // Separate scopes release the first file handle before reopening it.
+        using (var w = new ReportWriter()) { /* synchronous work */ }
+        await using var w2 = new ReportWriter(); // disposed at scope exit
+    }
+}</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Who disposes services in DI?"</strong> — The container, when the scope ends (singletons at shutdown). Trap: transient disposables resolved from the root provider live until shutdown, a slow leak.</li>
         <li><strong>"Why SafeHandle over an IntPtr + finalizer?"</strong> — Its critical finalizer guarantees release even on harsh unloads, and reference counting prevents handle-recycling races in P/Invoke.</li>
         <li><strong>"What can a finalizer do wrong?"</strong> — Touch other finalizable objects (order is undefined), block the single finalizer thread, or resurrect the object.</li>
@@ -1343,16 +1280,11 @@ await using var w2 = new ReportWriter();
       The garbage collector: generations 0/1/2, the LOH, Server vs Workstation — what gets objects promoted?
       <span class="badge hard">Hard</span>
       <span class="badge pattern">Runtime</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Expect this for any high-throughput API role; it shows whether you have debugged a leaking service.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>The generational hypothesis in one sentence: most objects die young.</li>
-        <li>What promotes an object? What lands on the LOH and why does that hurt?</li>
-        <li>GC vs Dispose: which problem does each solve?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Why can a cache grow even while garbage collections run?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>.NET has a <strong>generational GC</strong> because most objects die young. <strong>Gen 0/1/2</strong>: new objects start in gen 0, collected often and cheaply; <strong>promotion by surviving a collection</strong> moves them to gen 1, then gen 2, where full collections are expensive. Objects of <strong>85,000 bytes</strong> or more (large arrays) go straight to the <strong>LOH</strong>, collected only with gen 2 and not compacted by default, so it fragments: "memory grows but the heap looks empty".</p>
         <p><strong>Workstation vs Server GC</strong>: Workstation is the runtime default, tuned for responsiveness; Server GC (the ASP.NET Core default) uses a heap and GC thread per core for throughput at the cost of memory. <strong>Background GC</strong> is on by default and runs gen 2 concurrently with your code. <strong>DATAS</strong> is the default for Server GC since .NET 9: the heap count adapts to the load instead of one per core. The GC frees memory; <code>Dispose</code> frees resources: an unreferenced <code>SqlConnection</code> keeps its pooled connection until finalized, Dispose returns it now.</p>
       </div></details>
@@ -1363,13 +1295,14 @@ static readonly List&lt;byte[]&gt; Cache = [];
 byte[] big = new byte[100_000];   // ≥ 85,000 bytes → Large Object Heap
 
 // GC vs Dispose: memory vs resources
-using var conn = new SqlConnection(cs);   // pooled connection returned NOW
+using var conn = new SqlConnection(cs);
+conn.Open();   // Dispose returns the connection to the pool at scope exit
 
 // Server GC (the ASP.NET Core default; DATAS comes with it since .NET 9)
 // explicit in csproj:
 // &lt;ServerGarbageCollection&gt;true&lt;/ServerGarbageCollection&gt;</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"How would you hunt a managed memory leak?"</strong> — <code>dotnet-counters</code> for gen sizes and allocation rate, <code>dotnet-gcdump</code> to diff object counts. Usual suspects: unbounded static caches, unsubscribed event handlers, <code>IMemoryCache</code> without a size limit.</li>
         <li><strong>"When is GC.Collect() justified?"</strong> — Almost never; you fight the self-tuning heuristics. Rare case: right after releasing a huge known object graph.</li>
         <li><strong>"How do you avoid LOH churn?"</strong> — Rent large temporary buffers from <code>ArrayPool&lt;T&gt;.Shared</code> and return them; Kestrel does exactly this.</li>
@@ -1384,16 +1317,11 @@ using var conn = new SqlConnection(cs);   // pooled connection returned NOW
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Language</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">"What does <code>string?</code> actually do at run time?" and "rewrite this if/else chain with pattern matching" — both show up in code-review style screens and in live coding.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you know nullable reference types are <strong>compile-time annotations only</strong> — no run-time checks, and <code>Nullable&lt;T&gt;</code> for value types is a different thing?</li>
-        <li>Can you use <code>is</code> patterns, <code>switch</code> expressions, property/positional/list patterns fluently?</li>
-        <li>Do you know <code>!</code> (null-forgiving) is a smell, and <code>required</code> / <code>ArgumentNullException.ThrowIfNull</code> are the fixes?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Does string? change the runtime type? How would you handle missing values with patterns?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><strong>Nullable reference types</strong> (<code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code>, the default for new projects) make <code>string</code> mean "never null" and <code>string?</code> mean "may be null". The compiler does <strong>flow analysis</strong> and warns when you dereference a maybe-null value; at run time nothing changes — a <code>string?</code> is still just a <code>string</code>. Contrast with <code>int?</code>, which is a real struct <code>Nullable&lt;int&gt;</code>. Handle nulls with <code>?.</code>, <code>??</code>, <code>??=</code>, <code>is null</code>/<code>is not null</code>, <code>ArgumentNullException.ThrowIfNull(x)</code> at public boundaries, and the <code>required</code> modifier for properties that must be set in an initializer. The <code>!</code> operator only silences the warning — use it rarely and comment why.</p>
         <p><strong>Pattern matching</strong> replaces type-check-then-cast and nested <code>if</code>s: <code>if (shape is Circle { Radius: &gt; 0 } c)</code> (type + property pattern + declaration), <strong><code>switch</code> expressions</strong> returning a value with relational (<code>&gt; 100</code>), logical (<code>and</code>/<code>or</code>/<code>not</code>), positional (deconstruct) and <strong>list patterns</strong> (<code>[first, .., last]</code>). The compiler warns when a switch expression is not exhaustive. Say the benefit: intent-revealing branches, no casts, no <code>default</code> fall-through bugs.</p>
       </div></details>
@@ -1442,7 +1370,7 @@ public static class Patterns
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why can a non-nullable property still be null at run time?"</strong> — Deserialization, reflection, EF Core materialization and older callers bypass the compiler. That is why you still validate at system boundaries (<code>ThrowIfNull</code>, model validation) even with NRT on.</li>
         <li><strong>"What is a definite-assignment / flow-state issue?"</strong> — After <code>if (x is null) return;</code> the compiler knows <code>x</code> is non-null for the rest of the method. Helpers get that knowledge via attributes like <code>[NotNullWhen(true)]</code> and <code>[MemberNotNull]</code>.</li>
         <li><strong>"switch statement vs switch expression?"</strong> — The expression must produce a value and the compiler checks exhaustiveness; the statement is for side effects. Patterns work in both and in <code>is</code>.</li>
@@ -1456,16 +1384,11 @@ public static class Patterns
       Strings, StringBuilder and Span&lt;T&gt; — allocations and the performance questions
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Runtime</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">"Why is string immutable, and what does that cost in a loop?" then "what is <code>Span&lt;T&gt;</code> and when would you use it?" — the standard pair of performance questions in .NET loops.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you know <code>+=</code> in a loop allocates a new string each time (O(n²) copying) and <code>StringBuilder</code> fixes it?</li>
-        <li>Can you explain <strong>string interning</strong>, ordinal vs culture comparison and why <code>==</code> on strings is ordinal?</li>
-        <li>Do you know <code>Span&lt;T&gt;</code> is a <strong>stack-only view</strong> over memory (no copy, no allocation) and its limits (<code>ref struct</code>: no fields, no async, no boxing)?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Where do repeated concatenation and substring extraction allocate memory?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><code>string</code> is <strong>immutable</strong>: every "modification" (<code>+</code>, <code>Replace</code>, <code>Substring</code>, <code>ToUpper</code>) allocates a new object. That gives thread safety, safe hashing (dictionary keys), and <strong>interning</strong> of literals — but concatenating in a loop copies the growing string each time, O(n²). Use <strong><code>StringBuilder</code></strong> (amortized O(n)), <code>string.Join</code>, <code>string.Concat(IEnumerable)</code> or interpolated strings (which the compiler turns into an efficient handler). Compare with an explicit <code>StringComparison</code>: <strong>Ordinal</strong> for keys/identifiers (fast, culture-free), <code>OrdinalIgnoreCase</code> for case-insensitive, culture-aware only for UI sorting.</p>
         <p><strong><code>Span&lt;T&gt;</code></strong> / <code>ReadOnlySpan&lt;T&gt;</code> is a <code>ref struct</code> that points at a slice of an array, a string, <code>stackalloc</code> memory or native memory — <strong>zero-copy slicing</strong>: <code>text.AsSpan(3, 5)</code> or <code>input[..idx]</code> on a span allocates nothing where <code>Substring</code> would. Because it lives only on the stack it cannot be a field, boxed, captured by a lambda or used across <code>await</code>; <strong><code>Memory&lt;T&gt;</code></strong> is the heap-friendly equivalent for async code. Typical wins: parsing (<code>int.Parse(span)</code>), splitting without allocating, buffers via <code>ArrayPool&lt;T&gt;</code>.</p>
       </div></details>
@@ -1492,6 +1415,8 @@ public static class Patterns
     public static (double Lat, double Lon) ParsePoint(ReadOnlySpan&lt;char&gt; text)
     {
         int comma = text.IndexOf(',');
+        if (comma &lt;= 0 || comma == text.Length - 1 || text[(comma + 1)..].Contains(','))
+            throw new FormatException("Expected lat,lon");
         var lat = text[..comma];                  // slices: views, not copies
         var lon = text[(comma + 1)..];
         return (double.Parse(lat, System.Globalization.CultureInfo.InvariantCulture),
@@ -1513,7 +1438,7 @@ public static class Patterns
         string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why can't a Span be used in an async method?"</strong> — An <code>async</code> method's locals are hoisted into a heap-allocated state machine; a <code>ref struct</code> must never live on the heap because it may point into the stack. Use <code>Memory&lt;T&gt;</code> and call <code>.Span</code> inside synchronous sections.</li>
         <li><strong>"How does string interpolation avoid allocations?"</strong> — Since C# 10, <code>$"..."</code> compiles to <code>DefaultInterpolatedStringHandler</code>, which formats into a pooled buffer and allocates only the final string; for <code>ILogger</code> prefer message templates (<code>Log("User {Id}", id)</code>) so formatting is skipped when the level is off.</li>
         <li><strong>"ArrayPool?"</strong> — <code>ArrayPool&lt;byte&gt;.Shared.Rent(n)</code> reuses large buffers instead of allocating them on the Large Object Heap; always <code>Return</code> in a <code>finally</code>.</li>
@@ -1527,18 +1452,13 @@ public static class Patterns
       Producer/consumer and throttling — Channel&lt;T&gt;, SemaphoreSlim, Parallel.ForEachAsync
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Concurrency</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">"Process 10,000 items, calling an external API, but never more than 8 at a time" — the classic concurrency exercise. Also asked as "how would you implement an in-process queue between a producer and workers?"</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you reach for the right primitive: <code>SemaphoreSlim</code> (async-aware throttle), <code>Channel&lt;T&gt;</code> (async queue with back-pressure), <code>Parallel.ForEachAsync</code> (bounded parallel loop)?</li>
-        <li>Do you know <code>lock</code> cannot be held across <code>await</code> and why <code>Task.WhenAll</code> over 10,000 HTTP calls is a bad idea?</li>
-        <li>Can you talk about back-pressure, bounded capacity and graceful shutdown with a <code>CancellationToken</code>?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p>Firing <code>Task.WhenAll</code> over everything starts 10,000 requests at once and overwhelms the downstream (and the socket pool). To <strong>throttle</strong>, use <strong><code>SemaphoreSlim(8)</code></strong> with <code>await WaitAsync()</code> around each call — a <code>lock</code> cannot be awaited inside, but a semaphore can. For a simple bounded loop, <strong><code>Parallel.ForEachAsync</code></strong> with <code>MaxDegreeOfParallelism</code> does the same with less code. For a long-running pipeline, <strong><code>Channel&lt;T&gt;</code></strong> is the in-process queue: producers <code>WriteAsync</code>, N consumers <code>ReadAllAsync</code>; a <strong>bounded</strong> channel gives <strong>back-pressure</strong> (writers wait when full) so memory stays flat; <code>Complete()</code> ends the stream cleanly and consumers drain and exit.</p>
-        <p>State the rule of thumb: CPU-bound → <code>Parallel.For</code> / PLINQ sized by cores; I/O-bound → async + a concurrency limit sized by what the dependency can take. Always thread a <code>CancellationToken</code> through so shutdown is graceful.</p>
+      <p class="statement">Process 10,000 requests with at most eight in flight. What if the producer outpaces the workers?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
+        <p>Creating 10,000 HTTP tasks can overwhelm the dependency. <code>Task.WhenAll</code> waits for them without limiting concurrency. To <strong>throttle</strong>, use <strong><code>SemaphoreSlim(8)</code></strong> with <code>await WaitAsync()</code> around each call — a <code>lock</code> cannot be awaited inside, but a semaphore can. For a simple bounded loop, <strong><code>Parallel.ForEachAsync</code></strong> with <code>MaxDegreeOfParallelism</code> does the same with less code. For a long-running pipeline, <strong><code>Channel&lt;T&gt;</code></strong> is the in-process queue: producers <code>WriteAsync</code>, N consumers <code>ReadAllAsync</code>; a <strong>bounded</strong> channel gives <strong>back-pressure</strong> (writers wait when full) so memory stays flat; <code>Complete()</code> ends the stream cleanly and consumers drain and exit.</p>
+        <p>CPU-bound → <code>Parallel.For</code> / PLINQ sized by cores; I/O-bound → async + a concurrency limit sized by what the dependency can take. Always thread a <code>CancellationToken</code> through so shutdown is graceful.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
         <pre><code>public sealed class Throttling
@@ -1563,7 +1483,11 @@ public static class Patterns
     public Task WarmCachesAsync(IEnumerable&lt;string&gt; urls, CancellationToken ct) =&gt;
         Parallel.ForEachAsync(urls,
             new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = ct },
-            async (url, token) =&gt; await _http.GetAsync(url, token));
+            async (url, token) =&gt;
+            {
+                using var response = await _http.GetAsync(url, token);
+                response.EnsureSuccessStatusCode();
+            });
 
     // 3. Channel&lt;T&gt;: producer -&gt; bounded queue -&gt; N consumers, with back-pressure
     public async Task ProcessStreamAsync(IAsyncEnumerable&lt;string&gt; source, int workers, CancellationToken ct)
@@ -1573,25 +1497,45 @@ public static class Patterns
             FullMode = BoundedChannelFullMode.Wait          // producer waits when 100 are queued
         });
 
-        var producer = Task.Run(async () =&gt;
-        {
-            await foreach (var item in source.WithCancellation(ct))
-                await channel.Writer.WriteAsync(item, ct);
-            channel.Writer.Complete();                      // no more items: let consumers finish
-        }, ct);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(workers);
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        var token = stop.Token;
 
-        var consumers = Enumerable.Range(0, workers).Select(_ =&gt; Task.Run(async () =&gt;
+        async Task ProduceAsync()
         {
-            await foreach (var item in channel.Reader.ReadAllAsync(ct))
-                await _http.PostAsync("https://example.test/ingest", new StringContent(item), ct);
-        }, ct));
+            try
+            {
+                await foreach (var item in source.WithCancellation(token))
+                    await channel.Writer.WriteAsync(item, token);
+            }
+            finally { channel.Writer.TryComplete(); } // unblock readers even on failure
+        }
 
-        await Task.WhenAll(consumers.Append(producer));
+        async Task ConsumeAsync()
+        {
+            try
+            {
+                await foreach (var item in channel.Reader.ReadAllAsync(token))
+                {
+                    using var body = new StringContent(item);
+                    using var response = await _http.PostAsync("https://example.test/ingest", body, token);
+                    response.EnsureSuccessStatusCode();
+                }
+            }
+            catch
+            {
+                stop.Cancel(); // unblock a producer waiting on a full channel
+                throw;
+            }
+        }
+
+        var consumers = Enumerable.Range(0, workers).Select(_ =&gt; ConsumeAsync()).ToArray();
+        await Task.WhenAll(consumers.Append(ProduceAsync()));
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
-        <li><strong>"What if one item throws?"</strong> — In <code>WhenAll</code> the first exception propagates and the rest keep running; decide per item (<code>try/catch</code> inside the lambda, return a result object) so one bad record does not abort the batch.</li>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
+        <li><strong>"What if one item throws?"</strong> — <code>WhenAll</code> waits for all tasks and does not cancel siblings when one fails. To handle partial success, decide per item (<code>try/catch</code> inside the lambda, return a result object) so one bad record does not abort the batch.</li>
         <li><strong>"Channel vs BlockingCollection vs a real queue?"</strong> — <code>BlockingCollection</code> blocks threads; <code>Channel</code> is async and allocation-light. Both are in-process and lose data on crash — for durability or multiple processes use Azure Service Bus / Storage Queues.</li>
         <li><strong>"Where does this live in a web app?"</strong> — A <code>BackgroundService</code> owns the consumers; a singleton wrapping the channel is injected into controllers to enqueue work (see the Web API section).</li>
         <li><strong>"Why not ThreadPool.QueueUserWorkItem or new Thread?"</strong> — Unbounded, no back-pressure, no cancellation and no result; and for I/O-bound work threads sit idle. Async + a limit is cheaper and safer.</li>
@@ -1602,24 +1546,17 @@ public static class Patterns
 
 <section class="topic" id="sec-webapi">
   <h2>3. ASP.NET Core Web API</h2>
-  <p class="tldr">Core ideas for building Web APIs: request handling, dependency injection, data access, security, reliability, and API design.</p>
   <details class="card" data-id="api-middleware">
     <summary>
       The middleware pipeline — why does order matter, and how do you write custom middleware?
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Explain how requests pass through middleware and why the order affects error handling, CORS, and security.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Can you give a correct order and justify two placements?</li>
-        <li>Do you know middleware can short-circuit?</li>
-        <li>Can you write custom middleware inline and as a class?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> Middleware are ordered steps that handle a request. Each step can pass the request along, change the response, or end the pipeline early.</p>
+      <p class="statement">Trace a request and its response through the pipeline. What changes if middleware skips next?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Middleware are components chained into one <strong>request pipeline</strong>. Each is a <strong><code>RequestDelegate</code></strong>: it sees the request, calls <code>next</code>, then sees the response. Skipping <code>next</code> <strong>short-circuits</strong> the pipeline, as static files do for <code>wwwroot</code> hits.</p>
         <p><strong>Order matters</strong> because each middleware depends on what the ones before it did: <em>exception handler → HSTS → HTTPS redirection → static files → routing → CORS → authentication → authorization → endpoints</em>. The exception handler is first so it wraps everything. <strong><code>UseRouting</code> → <code>UseAuthentication</code> → <code>UseAuthorization</code></strong> is fixed: routing selects the endpoint and exposes its metadata, authentication fills <code>HttpContext.User</code>, authorization checks that user against the endpoint's <code>[Authorize]</code>.</p>
         <p><strong><code>Use</code></strong> adds middleware that can call <code>next</code>; <strong><code>Run</code></strong> adds a <strong>terminal middleware</strong> that never does; <strong><code>Map</code></strong> branches by path prefix. Custom middleware: inline <code>app.Use(async (ctx, next) =&gt; …)</code>, or a class with a <code>RequestDelegate</code> constructor parameter and <code>InvokeAsync(HttpContext)</code>. The class is built <strong>once</strong>, so scoped services are <code>InvokeAsync</code> parameters, not constructor ones.</p>
@@ -1675,7 +1612,7 @@ public class TimingMiddleware(RequestDelegate next,
 // including when no controller endpoint matches and the response is a 404.</code></pre>
         <p><strong>Edge case:</strong> middleware that writes to the response before calling <code>next</code> may prevent later code from changing headers once the response has started. Put response-header logic before <code>next</code>; put elapsed-time logging after it so the final status and duration are available.</p>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Scoped service in a middleware class?"</strong> — Take it as an <code>InvokeAsync</code> parameter, or implement <code>IMiddleware</code> for per-request activation.</li>
         <li><strong>"Map vs UseWhen?"</strong> — <code>Map</code> branches into a separate sub-pipeline that never rejoins; <code>UseWhen</code> rejoins the main pipeline afterwards.</li>
         <li><strong>"CORS after authorization?"</strong> — Preflight OPTIONS requests carry no credentials, so authorization rejects them and the browser blocks every cross-origin call.</li>
@@ -1689,17 +1626,11 @@ public class TimingMiddleware(RequestDelegate next,
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Define each service lifetime and explain why a long-lived service should not keep a request-scoped dependency.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>One sentence per lifetime, anchored to a request.</li>
-        <li>What goes wrong when a singleton takes a scoped <code>DbContext</code>?</li>
-        <li>How do you use a scoped service in a background service?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> A dependency-injection lifetime controls how long an object is reused. Transient objects are created each time they are requested, scoped objects are reused within one request, and singleton objects are reused for the whole application.</p>
+      <p class="statement">What breaks if a singleton stores a request-scoped service?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>A <strong>transient</strong> service is created each time it is requested, so it suits lightweight helpers. A <strong>scoped</strong> service is shared during one request; <code>DbContext</code> and repositories commonly use this lifetime. A <strong>singleton</strong> is shared for the application's lifetime, so it must be thread-safe.</p>
         <p>A <strong>captive dependency</strong> is a long-lived service holding a shorter-lived one: a singleton whose constructor takes a scoped <code>DbContext</code>. It is injected once, so every concurrent request shares one <code>DbContext</code>, which is not thread-safe; production fails intermittently. <strong>Scope validation</strong> (<code>ValidateScopes</code>, on in Development) throws on this. Fix: inject <strong><code>IServiceScopeFactory</code></strong> and create a scope per unit of work — mandatory in a <code>BackgroundService</code>, since hosted services are singletons. <strong>Keyed services</strong> (.NET 8) pick one of several implementations: <code>AddKeyedSingleton("redis", …)</code> + <code>[FromKeyedServices("redis")]</code>.</p>
       </div></details>
@@ -1727,7 +1658,7 @@ public class OutboxWorker(IServiceScopeFactory scopeFactory) : BackgroundService
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Who disposes what?"</strong> — The container disposes what it created when the scope ends, singletons at shutdown; transient <code>IDisposable</code>s resolved from the root leak until shutdown.</li>
         <li><strong>"ValidateScopes vs ValidateOnBuild?"</strong> — The first throws when a scoped service is resolved from the root; the second checks the whole graph can be built at startup.</li>
         <li><strong>"Multiple registrations of one interface?"</strong> — Last wins for a single injection; inject <code>IEnumerable&lt;IHandler&gt;</code> for all; <code>TryAdd</code> registers only if absent.</li>
@@ -1740,15 +1671,11 @@ public class OutboxWorker(IServiceScopeFactory scopeFactory) : BackgroundService
       Controllers vs Minimal APIs — when would you choose each?
       <span class="badge easy">Easy</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Minimal APIs are common in new services, so interviewers check you know the actual trade-offs.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you know only the endpoint programming model differs?</li>
-        <li>Name two concrete differences (filter pipeline, Native AOT).</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">When would you choose a controller over a minimal endpoint?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Both share hosting, routing, middleware, DI and auth; only the endpoint programming model differs. <strong>Controllers</strong> (MVC) are classes with attribute routing and the MVC pipeline: <strong>model binding</strong> into <code>ModelState</code>, automatic 400s from <strong><code>[ApiController]</code></strong>, and <strong>action filters</strong>. <strong>Minimal APIs</strong> are lambdas on a <strong><code>MapGroup</code></strong> returning <strong><code>TypedResults</code></strong>: less ceremony, lower overhead, and the only model that supports <strong>Native AOT</strong> (MVC needs runtime reflection). Cross-cutting logic uses <strong>endpoint filters</strong> (<code>IEndpointFilter</code>) on the group instead of MVC filters. Since .NET 10, <code>AddValidation()</code> gives minimal APIs the same automatic 400 from DataAnnotations.</p>
         <p>Choose minimal APIs for new services; controllers for large established APIs built on the MVC filter pipeline. Both can live in one app.</p>
       </div></details>
@@ -1778,7 +1705,7 @@ public class ProductsController(AppDbContext db) : ControllerBase
         await db.Products.FindAsync(id) is { } p ? Ok(p) : NotFound();
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Results vs TypedResults?"</strong> — <code>TypedResults</code> returns concrete types: tests assert on the type and OpenAPI metadata is inferred; <code>Results&lt;Ok&lt;T&gt;, NotFound&gt;</code> declares the response set in the signature.</li>
         <li><strong>"How does minimal API parameter binding work?"</strong> — By inference: route/query for simple types, JSON body for complex types, DI services automatically; <code>[AsParameters]</code> bundles query objects.</li>
         <li><strong>"What filters exist for minimal APIs?"</strong> — Only endpoint filters; no exception or resource filters, so global concerns go to middleware or <code>IExceptionHandler</code>.</li>
@@ -1791,16 +1718,11 @@ public class ProductsController(AppDbContext db) : ControllerBase
       Model binding &amp; validation — [FromBody] vs [FromQuery] vs [FromRoute], and where do automatic 400s come from?
       <span class="badge easy">Easy</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Bread-and-butter correctness: interviewers check you know where each value comes from and what <code>[ApiController]</code> silently does on your behalf.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Binding sources and the <code>[ApiController]</code> inference rules.</li>
-        <li>Why only one <code>[FromBody]</code> per action.</li>
-        <li>What produces the automatic 400?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Which values come from the route, query and body? What happens if validation fails?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Model binding fills action parameters from <strong>binding sources</strong>: <strong><code>[FromRoute]</code></strong>, <strong><code>[FromQuery]</code></strong>, <code>[FromHeader]</code>, <code>[FromForm]</code>, <strong><code>[FromBody]</code></strong> (JSON) and <code>[FromServices]</code>. Only <strong>one <code>[FromBody]</code> per action</strong>, because the body stream is read once. With <strong><code>[ApiController]</code></strong> the source is inferred: complex types from the body, simple types from route or query.</p>
         <p>Validation runs after binding. <strong>DataAnnotations</strong> (<code>[Required]</code>, <code>[Range]</code>, <code>[StringLength]</code>) fill <code>ModelState</code>, and <code>[ApiController]</code> returns an <strong>automatic 400</strong> with a <strong><code>ValidationProblemDetails</code></strong> body before the action runs — no <code>ModelState.IsValid</code> check needed. Minimal APIs get the same in .NET 10 via <strong><code>AddValidation()</code></strong>. Cross-field or database rules: <code>IValidatableObject</code> or FluentValidation.</p>
       </div></details>
@@ -1838,7 +1760,7 @@ public class OrdersController : ControllerBase
 // builder.Services.AddValidation();
 // app.MapPost("/api/orders", (CreateOrderDto dto) =&gt; TypedResults.Created("/api/orders/42", dto));</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why does <code>[Required]</code> on an <code>int</code> do nothing?"</strong> — A value type is never null (default 0); use <code>int?</code> + <code>[Required]</code>, or <code>[Range(1, …)]</code>.</li>
         <li><strong>"What is overposting?"</strong> — Binding straight onto an EF entity lets a request set <code>IsAdmin</code>; bind to purpose-built DTOs.</li>
         <li><strong>"Can you customize the automatic 400?"</strong> — Yes: <code>ApiBehaviorOptions.InvalidModelStateResponseFactory</code>, or suppress it and handle <code>ModelState</code> in a filter.</li>
@@ -1851,16 +1773,11 @@ public class OrdersController : ControllerBase
       Filters vs middleware — both intercept requests, so when do you pick which?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Tests whether you know the MVC filter pipeline sits <em>inside</em> the middleware pipeline.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>What a filter can see that middleware cannot.</li>
-        <li>The five filter types, in order.</li>
-        <li>Exception filter vs exception middleware: which catches more?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Which parts of a request can an MVC filter see that middleware cannot?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Middleware sees only <code>HttpContext</code>. The <strong>filter pipeline</strong> runs inside MVC, after routing, so a filter also sees the action, its arguments and the <code>IActionResult</code>; it is <strong>MVC only</strong>. Execution <strong>order</strong>:</p>
         <table class="mini">
           <tr><th>Filter</th><th>Use</th></tr>
@@ -1897,7 +1814,7 @@ builder.Services.AddControllers(o =&gt; o.Filters.Add&lt;AuditActionFilter&gt;()
 // Or per-action, still with DI:
 // [ServiceFilter(typeof(AuditActionFilter))]</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"How do filters get constructor dependencies?"</strong> — Global filters are DI-activated; attributes are not, so use <code>[ServiceFilter]</code> or <code>[TypeFilter]</code>.</li>
         <li><strong>"What controls filter ordering?"</strong> — Scope by default (global → controller → action); <code>IOrderedFilter.Order</code> overrides scope; around stages nest like onions.</li>
         <li><strong>"How does a filter short-circuit?"</strong> — Set <code>context.Result</code> in an authorization or resource filter; the action never runs.</li>
@@ -1910,16 +1827,11 @@ builder.Services.AddControllers(o =&gt; o.Filters.Add&lt;AuditActionFilter&gt;()
       Configuration &amp; the Options pattern — IOptions vs IOptionsSnapshot vs IOptionsMonitor
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Checks the layering order, the reload semantics of the three interfaces, and where secrets belong.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Which provider wins?</li>
-        <li>One sentence per interface: lifetime plus reload behaviour.</li>
-        <li>Where secrets live.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Two providers supply the same key. Which value wins, and when will a service see a change?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Configuration is a stack of <strong>configuration providers</strong>; <strong>layering</strong> means the later one wins: <code>appsettings.json</code> → <code>appsettings.{Environment}.json</code> → user secrets (dev) → environment variables → command line. The <strong>Options pattern</strong> binds a section to a typed class and injects it, so no raw <code>config["Payments:BaseUrl"]</code> strings. Three ways to consume it:</p>
         <table class="mini">
           <tr><th>Interface</th><th>Lifetime</th><th>Reload</th><th>Use in</th></tr>
@@ -1956,7 +1868,7 @@ public class RatesWorker(IOptionsMonitor&lt;PaymentOptions&gt; monitor)
         TimeSpan.FromSeconds(monitor.CurrentValue.TimeoutSeconds);
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"What happens if you inject IOptionsSnapshot into a singleton?"</strong> — Captive dependency: scope validation throws at startup in Development. That is why <code>IOptionsMonitor</code> exists.</li>
         <li><strong>"Named options?"</strong> — <code>Configure&lt;T&gt;("tenantA", …)</code> plus <code>monitor.Get("tenantA")</code>; <code>IOptions&lt;T&gt;</code> cannot.</li>
         <li><strong>"Why options over raw IConfiguration?"</strong> — Typing, validation, reload semantics, testability; raw reads belong only in startup code.</li>
@@ -1970,17 +1882,11 @@ public class RatesWorker(IOptionsMonitor&lt;PaymentOptions&gt; monitor)
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">EF Core</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Focus on how EF Core tracks changes, how to avoid extra database queries, and when a transaction is needed.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Why is <code>DbContext</code> scoped, and what does "not thread-safe" forbid?</li>
-        <li>Spot the N+1 in a loop; give both fixes.</li>
-        <li>Is <code>SaveChanges</code> atomic? When is an explicit transaction needed?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> EF Core's <code>DbContext</code> manages database work for a unit of work. It tracks changes so they can be saved together, but it should not be used by multiple operations at the same time.</p>
+      <p class="statement">How do you spot N+1 queries and decide when to track results?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><strong><code>DbContext</code> is scoped</strong> (one per request): it is a <strong>unit of work</strong>, cheap and not thread-safe, so one operation at a time, never shared across tasks. The <strong>change tracker</strong> snapshots each loaded entity so <code>SaveChanges</code> can diff it; read paths add <strong><code>AsNoTracking()</code></strong> to skip that.</p>
         <p><strong>N+1</strong>: load N orders, then touch <code>order.Lines</code> in a loop: with lazy loading that is one extra query per order. <strong>Include vs projection</strong>: <code>Include</code> eager-loads the tracked graph; a projection (<code>Select</code> into a DTO) fetches only the needed columns, untracked, in one query, so prefer it for reads. Two collection <code>Include</code>s multiply rows; <strong><code>AsSplitQuery()</code></strong> runs one query per collection.</p>
         <p><strong>Migrations</strong>: <code>dotnet ef migrations add X</code> scaffolds a schema diff you review and commit; <code>dotnet ef database update</code> applies it. <strong><code>SaveChanges</code> is a transaction</strong> (all or nothing); <code>BeginTransaction</code> only spans several saves. <strong><code>ExecuteUpdate</code></strong>/<code>ExecuteDelete</code> (EF Core 7+) run one set-based statement without loading entities.</p>
@@ -2014,7 +1920,7 @@ db.Add(order);    await db.SaveChangesAsync();
 db.Add(auditRow); await db.SaveChangesAsync();
 await tx.CommitAsync();</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Two parallel queries on one context?"</strong> — <code>InvalidOperationException</code>. For real parallelism use <code>IDbContextFactory</code>, one context per task.</li>
         <li><strong>"DbContext pooling?"</strong> — <code>AddDbContextPool</code> recycles instances on hot APIs; keep no state on the context.</li>
         <li><strong>"Migrations in CI/CD?"</strong> — Idempotent scripts or bundles as a deployment step; <code>Migrate()</code> at startup races across instances.</li>
@@ -2028,17 +1934,11 @@ await tx.CommitAsync();</code></pre>
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Security</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Start by distinguishing how an API identifies a caller from how it decides what that caller may do.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Open with authentication vs authorization and 401 vs 403.</li>
-        <li>The three JWT parts, and what the signature does not protect.</li>
-        <li>Roles vs policies vs claims.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> Authentication checks who the caller is. Authorization checks whether that caller is allowed to perform a specific action.</p>
+      <p class="statement">Why might a request with a valid access token still receive 403?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><strong>Authentication vs authorization</strong>: who you are (401) vs what you may do (403). The client logs in once, gets a <strong>JWT</strong>, and sends it on every request as a <strong>bearer token</strong> (<code>Authorization: Bearer …</code>). A JWT is <strong><code>header.payload.signature</code></strong>: the payload holds <strong>claims</strong> (<code>sub</code>, <code>exp</code>, <code>iss</code>, <code>aud</code>, roles); the signature is HMAC or RSA over header and payload with the <strong>signing key</strong>. The bearer middleware checks <strong><code>TokenValidationParameters</code></strong> — <strong>issuer, audience, lifetime, signature</strong> — and puts a <code>ClaimsPrincipal</code> in <code>HttpContext.User</code>. The token is self-contained, so the API is <strong>stateless</strong>: no session store. The payload is base64, not encrypted: the signature proves integrity, not secrecy.</p>
         <p>A stolen token works until expiry, so keep access tokens short (minutes) and pair them with a <strong>refresh token</strong>: long-lived, stored server-side, revocable, rotated on each use.</p>
         <p>Authorization: <code>[Authorize(Roles = "Admin")]</code> for coarse checks; <strong>policies</strong> for anything real: requirements over claims (<code>RequireClaim</code>) or a custom <code>IAuthorizationHandler</code>. Claims are the facts both are built from.</p>
@@ -2074,7 +1974,7 @@ public IActionResult Delete(int id) =&gt; NoContent();
 [HttpPost("{id}/refund")]
 public IActionResult Refund(int id) =&gt; Accepted();</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"How do you revoke a JWT?"</strong> — Not without losing statelessness; use short expiry plus refresh-token revocation, or a <code>jti</code> denylist (per-request state again).</li>
         <li><strong>"Symmetric vs asymmetric signing?"</strong> — HS256: one shared secret. RS256: private key signs, public key (JWKS) validates; the microservices default.</li>
         <li><strong>"Resource-based authorization?"</strong> — When the rule depends on the data, inject <code>IAuthorizationService</code> and call <code>AuthorizeAsync(user, document, policy)</code> in the action; attributes cannot see the resource.</li>
@@ -2087,16 +1987,11 @@ public IActionResult Refund(int id) =&gt; Accepted();</code></pre>
       Error handling: exception middleware, ProblemDetails, IExceptionHandler — why not try/catch in every action?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Checks you design for consistency: one global error boundary with a standard body, instead of forty slightly different catch blocks.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Standard error body: ProblemDetails, RFC 9457.</li>
-        <li><code>IExceptionHandler</code>, the hook behind <code>UseExceptionHandler</code>.</li>
-        <li>What must never reach the client.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">How can every endpoint return consistent errors without exposing internal exceptions?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>One <strong>exception-handling middleware</strong> at the top of the pipeline, not try/catch per action: per-action catches drift into different shapes and miss exceptions thrown outside actions (model binding, filters). Implement <strong><code>IExceptionHandler</code></strong> (.NET 8), register it with <code>AddExceptionHandler&lt;T&gt;()</code> and <strong><code>AddProblemDetails()</code></strong>; <code>UseExceptionHandler()</code> runs handlers until one returns <code>true</code>.</p>
         <p>Respond with <strong>ProblemDetails (RFC 9457)</strong>: <code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>, <code>instance</code>, plus <code>traceId</code>. That gives every client one <strong>consistent error contract</strong>. Map known domain exceptions to 404/409/422; anything else is a logged 500 with a generic body. <strong>Never leak internals</strong>: no stack traces, SQL or connection strings in production.</p>
       </div></details>
@@ -2133,7 +2028,7 @@ builder.Services.AddProblemDetails();
 // …
 app.UseExceptionHandler();   // first middleware in the pipeline</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Exceptions as control flow?"</strong> — Throwing is expensive and hides intent; for expected outcomes (not found, validation) return result types / <code>TypedResults</code>.</li>
         <li><strong>"Exception filter vs middleware?"</strong> — Filters see only MVC-stage exceptions; middleware is the safety net for everything.</li>
         <li><strong>"Cancelled requests?"</strong> — <code>OperationCanceledException</code> via <code>RequestAborted</code> is not an error: no 500, no error log.</li>
@@ -2147,16 +2042,11 @@ app.UseExceptionHandler();   // first middleware in the pipeline</code></pre>
       REST API design &amp; status codes — resources, idempotency, and picking the right 4xx
       <span class="badge easy">Easy</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Design-round staple: they want disciplined URLs, honest verb semantics, and no blank stare at 409 vs 422.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Nouns for resources, verbs from HTTP, which verbs are idempotent.</li>
-        <li>401 vs 403, 409 vs 422 one-liners.</li>
-        <li>Pagination: capped page size, cursor.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Design routes for creating, listing and replacing orders. Which calls can a client safely repeat?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p><strong>Resources as nouns</strong>, plural (<code>/api/orders/42/items</code>); the <strong>HTTP verbs</strong> are the actions. <code>GET</code> is <strong>safe</strong> (no side effects). <code>PUT</code> (full replace) and <code>DELETE</code> are <strong>idempotent</strong>: repeating the call leaves the same state, which makes retries safe. <code>POST</code> creates or acts and is not idempotent; <code>PATCH</code> is a partial update. <strong>Versioning</strong> goes in the URL (<code>/api/v1/orders</code>), bumped only for breaking changes.</p>
         <table class="mini">
           <tr><th>Code</th><th>Meaning</th><th>Use</th></tr>
@@ -2213,7 +2103,7 @@ public class OrdersController(IOrderService service) : ControllerBase
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"PUT vs PATCH?"</strong> — PUT sends the whole representation; PATCH a diff (JSON Patch / merge patch), smaller but harder to keep idempotent.</li>
         <li><strong>"Offset vs cursor?"</strong> — OFFSET is O(n) at depth and shifts under inserts; keyset (<code>WHERE id &gt; last</code>) is stable and index-friendly.</li>
         <li><strong>"404 vs 403 as a leak?"</strong> — 404 for resources the caller may not see avoids confirming they exist; be consistent.</li>
@@ -2227,16 +2117,11 @@ public class OrdersController(IOrderService service) : ControllerBase
       API versioning &amp; OpenAPI/Swagger — URL vs header vs query string, and how do you wire it?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Evolving an API without breaking clients is an SDE-2 ownership concern; they want trade-offs, not just "put v1 in the URL".</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Three placements, one trade-off each.</li>
-        <li>Version only for breaking changes.</li>
-        <li><code>Asp.Versioning</code> and one OpenAPI document per version.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
+      <p class="statement">Which API changes break existing callers? How would you keep an older client working?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Version only for a <strong>breaking</strong> change: renaming or removing fields, changing semantics. Additive changes (new optional fields, new endpoints) need no new version.</p>
         <table class="mini">
           <tr><th>Placement</th><th>Example</th><th>Trade-off</th></tr>
@@ -2283,7 +2168,7 @@ public class OrdersController : ControllerBase
     public IActionResult GetV2() =&gt; Ok(new { shape = "v2", extra = true });
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Default version for unversioned callers?"</strong> — <code>AssumeDefaultVersionWhenUnspecified</code> eases migration but pins old clients to v1 forever; explicit-only fails fast.</li>
         <li><strong>"How do you retire v1?"</strong> — Advertise deprecation (<code>api-deprecated-versions</code>, <code>Sunset</code> header), watch per-version traffic, then remove: a process, not a flag.</li>
         <li><strong>"Minimal APIs?"</strong> — <code>Asp.Versioning.Http</code>: <code>NewVersionedApi()</code> / <code>WithApiVersionSet</code> on route groups.</li>
@@ -2296,22 +2181,16 @@ public class OrdersController : ControllerBase
       Caching: IMemoryCache vs IDistributedCache, response vs output caching — and the stampede problem
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Compare local and shared caches, then explain how to prevent many simultaneous requests from rebuilding the same value.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>In-process vs distributed: what changes at three instances?</li>
-        <li><code>GetOrCreateAsync</code> does <em>not</em> lock the factory.</li>
-        <li>Response caching (headers) vs output caching (server): which can you invalidate?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> A cache stores a result temporarily so it can be reused instead of recomputed or fetched again. Decide who can share it, how long it stays valid, and how it is refreshed.</p>
-        <p><strong><code>IMemoryCache</code></strong> is <strong>in-process</strong>: fastest, but per instance and on your heap. <strong><code>IDistributedCache</code></strong> (<strong>Redis</strong>) is shared across instances, at the cost of a network hop and serialization. <strong><code>HybridCache</code></strong> (GA March 2025) is the modern answer: <strong>L1</strong> memory over <strong>L2</strong> Redis with built-in <strong>stampede protection</strong>. <strong>Response caching</strong> sets <code>Cache-Control</code> <strong>HTTP headers</strong>; clients and proxies cache, and you cannot recall it. <strong>Output caching</strong> (ASP.NET Core 7+) caches <strong>server-side</strong> with tags, so you can evict after a write.</p>
+      <p class="statement">A popular cache entry expires during a traffic spike. How many requests rebuild it?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
+        <p><strong><code>IMemoryCache</code></strong> is <strong>in-process</strong>: fastest, but per instance and on your heap. <strong><code>IDistributedCache</code></strong> (<strong>Redis</strong>) is shared across instances, at the cost of a network hop and serialization. <strong><code>HybridCache</code></strong> combines local memory with an optional distributed cache. Concurrent misses for a key share one load per process. <strong>Response caching</strong> sets <code>Cache-Control</code> <strong>HTTP headers</strong>; clients and proxies cache, and you cannot recall it. <strong>Output caching</strong> (ASP.NET Core 7+) caches <strong>server-side</strong> with tags, so you can evict after a write.</p>
         <p><strong>Cache stampede</strong>: a hot key expires and hundreds of concurrent misses all run the expensive factory. <code>GetOrCreateAsync</code> does not lock, so guard the key with a <code>SemaphoreSlim</code> (one flight regenerates) or use <code>HybridCache</code>, and jitter the <strong>TTL</strong> so keys do not expire together. <strong>Invalidation</strong>: TTL, evict on write (<strong>cache-aside</strong>), tags for groups. Keys must include whatever varies the result (tenant, locale, filters).</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
-        <pre><code>// IMemoryCache: GetOrCreateAsync does not lock — guard the hot key yourself
+        <pre><code>// IMemoryCache: share this gate across all requests for the catalog key
 private readonly SemaphoreSlim _gate = new(1, 1);
 
 public async Task&lt;Catalog&gt; GetCatalogAsync()
@@ -2330,7 +2209,7 @@ public async Task&lt;Catalog&gt; GetCatalogAsync()
     finally { _gate.Release(); }
 }
 
-// HybridCache (GA 2025): L1 memory + L2 IDistributedCache, stampede-safe
+// HybridCache: L1 memory + L2 IDistributedCache, one loader per key per process
 builder.Services.AddHybridCache();
 builder.Services.AddStackExchangeRedisCache(o =&gt; o.Configuration = "redis:6379"); // L2
 
@@ -2352,7 +2231,7 @@ app.UseOutputCache();
 app.MapGet("/products", GetProducts).CacheOutput("Products");
 // after a write: await outputCacheStore.EvictByTagAsync("products", ct);</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Cache-aside vs write-through?"</strong> — Cache-aside (miss → load → set; write → update DB, evict) is the default; write-through stays warm but slows every write.</li>
         <li><strong>"Consistency with the database?"</strong> — No shared transaction: evict <em>after</em> commit and accept a short stale window.</li>
         <li><strong>"What should you not cache?"</strong> — Per-user, high-cardinality responses (low hit rate) and anything whose staleness is a bug: balances, permissions.</li>
@@ -2365,23 +2244,17 @@ app.MapGet("/products", GetProducts).CacheOutput("Products");
       HttpClientFactory &amp; resiliency — why is new HttpClient() per request a production bug?
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Explain how to manage HTTP connections safely and how retries and circuit breakers help with temporary failures.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Two failure modes: per-request client (socket exhaustion) <em>and</em> static client (stale DNS).</li>
-        <li>What does the factory recycle? Handlers, not clients.</li>
-        <li>Retries need backoff + jitter; a breaker stops hammering a dead dependency.</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> <code>HttpClient</code> sends requests, while its handler manages network connections. Reusing and periodically refreshing handlers helps avoid connection exhaustion and outdated DNS information.</p>
-        <p><code>HttpClient</code> wraps an <code>HttpMessageHandler</code> that owns the connections. <strong>New client per request</strong>: each one opens fresh sockets, and on dispose they sit in TIME_WAIT until ports run out — <strong>socket exhaustion</strong>. <strong>One static client forever</strong>: connections never recycle, so a DNS failover is never seen — <strong>stale DNS</strong>. <strong><code>IHttpClientFactory</code></strong> fixes both: it pools handlers and recycles them every 2 minutes. No DI? One static client over <strong><code>SocketsHttpHandler</code></strong> with <strong><code>PooledConnectionLifetime</code></strong>. Prefer a <strong>typed client</strong> (<code>AddHttpClient&lt;CatalogClient&gt;</code>) over a <strong>named client</strong> (<code>CreateClient("catalog")</code>): no magic strings.</p>
-        <p><strong>Resiliency</strong>: <strong>retry</strong> transient faults (timeouts, 5xx, 429) with exponential backoff + jitter, idempotent calls only; a <strong>circuit breaker</strong> opens after repeated failures so callers fail fast and the dependency recovers. the HTTP resilience package (Polly v8) ships both as <strong><code>AddStandardResilienceHandler()</code></strong>: rate limiter → total timeout 30 s → retry ×3 → circuit breaker → attempt timeout 10 s.</p>
+      <p class="statement">How can a client reuse connections and still pick up a DNS change? Which requests can it retry?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
+        <p>Each new default <code>HttpClient</code> owns a connection pool. Creating one per request can exhaust ports. A long-lived pool can keep using an old DNS address until a connection closes. Use short-lived clients from <code>IHttpClientFactory</code> to reuse and rotate handlers, or set <code>PooledConnectionLifetime</code> on a shared client.</p>
+        <p><strong>Resiliency</strong>: <strong>retry</strong> transient faults (timeouts, 5xx, 429) with exponential backoff + jitter, idempotent calls only; a <strong>circuit breaker</strong> opens after repeated failures so callers fail fast and the dependency recovers. The HTTP resilience package (Polly v8) ships both as <strong><code>AddStandardResilienceHandler()</code></strong>: rate limiter → total timeout 30 s → retry ×3 → circuit breaker → attempt timeout 10 s.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
         <pre><code>// ❌ new HttpClient() per request → socket exhaustion (TIME_WAIT pile-up)
-// ❌ one static HttpClient forever → never sees DNS changes
+// ❌ a long-lived connection can outlast a DNS change
 
 // ✅ Typed client via IHttpClientFactory — handlers pooled and recycled (~2 min)
 builder.Services.AddHttpClient&lt;CatalogClient&gt;(c =&gt;
@@ -2405,12 +2278,15 @@ public class CatalogClient(HttpClient http)
 // IHttpClientFactory.CreateClient("catalog") — strings, not types.
 
 // No DI? One static client with the same recycling:
-private static readonly HttpClient Shared = new(new SocketsHttpHandler
+public static class Clients
 {
-    PooledConnectionLifetime = TimeSpan.FromMinutes(2)
-});</code></pre>
+    public static readonly HttpClient Shared = new(new SocketsHttpHandler
+    {
+        PooledConnectionLifetime = TimeSpan.FromMinutes(2)
+    });
+}</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why is blindly retrying a POST dangerous?"</strong> — It is not idempotent: you may create two orders. Retry idempotent verbs only, or send an idempotency key.</li>
         <li><strong>"Circuit breaker states?"</strong> — Closed → open (fail fast past the failure threshold) → half-open (probe) → closed.</li>
         <li><strong>"How do timeouts layer?"</strong> — Attempt &lt; total pipeline &lt; <code>HttpClient.Timeout</code> (default 100 s); always pass the <code>CancellationToken</code>.</li>
@@ -2423,17 +2299,12 @@ private static readonly HttpClient Shared = new(new SocketsHttpHandler
       Concurrency &amp; idempotency in APIs — optimistic concurrency with rowversion/ETags, idempotency keys for POST
       <span class="badge hard">Hard</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Two users edit the same order; a client retries a POST. Prevent both lost updates and duplicates.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Name the failure: the lost update (read-modify-write race).</li>
-        <li>The rowversion → ETag → <code>If-Match</code> → 412/409 flow.</li>
-        <li>How does an idempotency key make POST retry-safe?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p><strong>Lost update</strong>: two clients read, both write, the second silently overwrites the first. <strong>Optimistic concurrency</strong> fixes it without locks: a <strong><code>rowversion</code></strong> column (<code>[Timestamp]</code> in EF Core) and every UPDATE adds <code>WHERE RowVersion = original</code>. Zero rows affected throws <strong><code>DbUpdateConcurrencyException</code></strong>; return <strong>409 Conflict</strong> so the client re-reads and merges. Over HTTP the version is the <strong>ETag</strong>: reads return it, writes send it in <strong><code>If-Match</code></strong>, a stale tag gets <strong>412 Precondition Failed</strong>.</p>
+      <p class="statement">Two users edit one order and a client retries a POST. How do you prevent lost updates and duplicates?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
+        <p><strong>Lost update</strong>: two clients read, both write, the second silently overwrites the first. <strong>Optimistic concurrency</strong> detects stale writes without holding a lock between requests: a <strong><code>rowversion</code></strong> column (<code>[Timestamp]</code> in EF Core) and every UPDATE adds <code>WHERE RowVersion = original</code>. Zero rows affected throws <strong><code>DbUpdateConcurrencyException</code></strong>; a conflict without HTTP preconditions can return <strong>409 Conflict</strong>. Over HTTP the version is the <strong>ETag</strong>: reads return it, writes send it in <strong><code>If-Match</code></strong>, a stale tag gets <strong>412 Precondition Failed</strong>.</p>
         <p><strong>Idempotency for POST</strong>: a retry can double-submit. The client sends an <strong>idempotency key</strong> header; the server inserts it under a <strong>unique constraint</strong> in the same transaction as the work and stores the response; a replay returns the <em>stored</em> response. Queues are <strong>at-least-once</strong>, so consumers dedupe the same way; the <strong>outbox pattern</strong> makes DB write and message publish atomic.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
@@ -2454,18 +2325,19 @@ public async Task&lt;IActionResult&gt; Update(int id, OrderDto dto,
     if (order is null) return NotFound();
 
     // Precondition: the client must prove it saw the current version
-    if (etag != Convert.ToBase64String(order.RowVersion))
+    // This endpoint requires a single quoted strong ETag.
+    if (etag is null) return StatusCode(428);
+    if (etag != $"\"{Convert.ToBase64String(order.RowVersion)}\"")
         return StatusCode(StatusCodes.Status412PreconditionFailed);
 
     order.Status = dto.Status;
     try { await db.SaveChangesAsync(); }
     catch (DbUpdateConcurrencyException)     // lost the race after the check
     {
-        return Conflict(new ProblemDetails
-        { Title = "Order was modified by another request." });
+        return StatusCode(StatusCodes.Status412PreconditionFailed);
     }
 
-    Response.Headers.ETag = Convert.ToBase64String(order.RowVersion);
+    Response.Headers.ETag = $"\"{Convert.ToBase64String(order.RowVersion)}\"";
     return NoContent();
 }
 
@@ -2474,10 +2346,10 @@ public async Task&lt;IActionResult&gt; Update(int id, OrderDto dto,
 // 2. do the work + store the response, same transaction
 // 3. commit → replays now return the stored response</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"What do you do after a 409 besides erroring?"</strong> — A product decision: client-wins (retry with the fresh version), server-wins (reject), or field-level merge.</li>
         <li><strong>"Two concurrent requests with the same idempotency key?"</strong> — The unique insert lets one proceed; the loser waits and replays the stored response, or gets 409 "in progress".</li>
-        <li><strong>"Optimistic vs pessimistic?"</strong> — Optimistic by default: no locks, scales. Pessimistic row locks only for short, hot critical sections.</li>
+        <li><strong>"Optimistic vs pessimistic?"</strong> — Optimistic checks are useful when conflicts are rare. Pessimistic row locks only for short, hot critical sections.</li>
       </ul></div></details>
     </div>
   </details>
@@ -2489,19 +2361,13 @@ public async Task&lt;IActionResult&gt; Update(int id, OrderDto dto,
       <span class="badge medium">Medium</span>
       <span class="badge must">Must-do</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">If a request should return quickly but follow-up work takes longer, explain how to queue that work and what happens if the application stops.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you know <code>Task.Run</code> inside a request is wrong (no tracking, dies on shutdown, lost exceptions, scoped services disposed)?</li>
-        <li>Can you describe <code>IHostedService</code> / <code>BackgroundService</code> and how a request hands work to it (a queue)?</li>
-        <li>Do you know the <strong>scope</strong> trap: a singleton background service must create its own <code>IServiceScope</code> to use scoped services like a <code>DbContext</code>?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> Background work runs outside the request that started it. The request can return quickly, while a worker processes queued jobs separately.</p>
+      <p class="statement">What does a 202 response promise if the queue lives in memory and the process stops?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Return fast by <strong>enqueueing</strong> the work and processing it in a <strong><code>BackgroundService</code></strong> — a singleton the host starts with the app and stops gracefully on shutdown (it gets the <code>stoppingToken</code>). The request writes to an in-process queue (a <code>Channel&lt;T&gt;</code> wrapped in a singleton); the service loops over the queue. Never fire-and-forget with <code>Task.Run</code>: nothing observes the exception, the host does not wait for it on shutdown, and any scoped dependency you captured (<code>DbContext</code>) is already disposed. Inside the service, create a scope per unit of work with <code>IServiceScopeFactory</code> and resolve scoped services from it.</p>
-        <p>Then state the limit: an in-process queue is lost if the process dies and cannot be shared across instances. For anything that must not be lost (payments, emails that matter), publish to a durable queue (Azure Service Bus / Storage Queue) and run the worker as a separate service, possibly with the <strong>outbox pattern</strong> so the DB write and the message are atomic.</p>
+        <p>An in-process queue is lost if the process dies and cannot be shared across instances. For anything that must not be lost (payments, emails that matter), publish to a durable queue (Azure Service Bus / Storage Queue) and run the worker as a separate service, possibly with the <strong>outbox pattern</strong> to store the business change and the pending message in one transaction. A worker publishes the message later.</p>
       </div></details>
       <details class="fold sol"><summary>Code example</summary><div class="fold-body">
         <pre><code>public sealed record EmailJob(string To, string Subject, string Body);
@@ -2530,7 +2396,7 @@ public sealed class EmailWorker(EmailQueue queue, IServiceScopeFactory scopes, I
             try { await sender.SendAsync(job, stoppingToken); }
             catch (Exception e) when (e is not OperationCanceledException)
             {
-                logger.LogError(e, "Email to {To} failed", job.To);   // one bad job must not kill the loop
+                logger.LogError(e, "Email delivery failed");   // one bad job must not kill the loop
             }
         }
     }
@@ -2547,7 +2413,7 @@ public static class BackgroundWiring
 
     public static void MapEndpoints(WebApplication app)
     {
-        // Request returns 202 Accepted immediately; the worker does the slow part
+        // Return 202 after enqueueing. A full queue makes this request wait.
         app.MapPost("/orders", async (EmailQueue queue, CancellationToken ct) =&gt;
         {
             await queue.EnqueueAsync(new EmailJob("a@b.test", "Order placed", "Thanks!"), ct);
@@ -2561,7 +2427,7 @@ public sealed class SmtpEmailSender : IEmailSender
     public Task SendAsync(EmailJob job, CancellationToken ct) =&gt; Task.CompletedTask;   // SMTP call here
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"What happens on deploy / scale-in?"</strong> — The host calls <code>StopAsync</code>, cancels <code>stoppingToken</code> and waits up to the shutdown timeout (default 30 s); anything still queued in memory is lost. Durable queue + idempotent handlers fix that.</li>
         <li><strong>"Periodic jobs?"</strong> — A <code>BackgroundService</code> with <code>PeriodicTimer</code>; for many instances make sure only one runs the job (a lease/blob lock), or use Azure Functions timer triggers.</li>
         <li><strong>"IHostedService vs BackgroundService?"</strong> — <code>IHostedService</code> is the interface (<code>StartAsync</code>/<code>StopAsync</code>); <code>BackgroundService</code> is the base class that runs one long <code>ExecuteAsync</code> loop for you. Hosted services start in registration order, before the app serves requests.</li>
@@ -2575,17 +2441,11 @@ public sealed class SmtpEmailSender : IEmailSender
       Observability — structured logging, health checks, OpenTelemetry and correlation
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Explain how logs, metrics, and traces help find the cause of a slow request, and how health checks support deployment.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you use <strong>structured logging</strong> with message templates and scopes, not string concatenation?</li>
-        <li>Can you name the three pillars (<strong>logs, metrics, traces</strong>) and the standard: <strong>OpenTelemetry</strong>?</li>
-        <li>Do you know what a <strong>correlation / trace id</strong> is, how <code>HttpClient</code> propagates it, and the difference between liveness and readiness health checks?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> Logs record events, metrics show how values change over time, and traces follow one request across services. Together, they help identify where a problem occurs.</p>
+      <p class="statement">How would you trace a slow request across services and distinguish readiness from liveness?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Three pillars. <strong>Logs</strong>: <code>ILogger&lt;T&gt;</code> with <strong>message templates</strong> (<code>"Order {OrderId} failed"</code>) so properties are indexed, not baked into text; <code>BeginScope</code> attaches context (tenant, user) to every line; <code>LogLevel</code> filters per category in configuration. <strong>Metrics</strong>: <code>System.Diagnostics.Metrics</code> counters/histograms (request duration, queue depth) — ASP.NET Core emits them built-in. <strong>Traces</strong>: <code>Activity</code> spans, exported with <strong>OpenTelemetry</strong> to Application Insights / Jaeger; each incoming request gets a <strong>trace id</strong> that <code>HttpClient</code> forwards automatically in the <code>traceparent</code> header, so one slow request can be followed across services. Return the trace id in error responses (ProblemDetails) so support can search for it.</p>
         <p><strong>Health checks</strong>: <code>/health/live</code> ("the process is up", no dependencies) for Kubernetes/App Service restarts, and <code>/health/ready</code> (DB, cache, queue reachable) for load-balancer routing. Answer the slow-request question with: open the trace, see which span (DB query? downstream HTTP?) carries the time, then look at that dependency's metrics and logs filtered by the trace id.</p>
       </div></details>
@@ -2635,7 +2495,7 @@ app.Run();</code></pre>
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why not log everything at Information?"</strong> — Cost and noise. Log state changes and failures, with properties; use Debug/Trace for diagnostics you can switch on per category at run time via configuration reload.</li>
         <li><strong>"What is sampling?"</strong> — At high QPS you keep a percentage of traces (plus all error traces). Metrics are aggregated so they are cheap and always on; that is why alerts come from metrics, not logs.</li>
         <li><strong>"How do you avoid logging PII?"</strong> — Never log raw request bodies; mask in a custom <code>ToString</code>/destructuring policy; the compile-time <code>[LoggerMessage]</code> source generator also removes boxing and makes the message set reviewable.</li>
@@ -2649,17 +2509,11 @@ app.Run();</code></pre>
       Testing a Web API — unit tests, WebApplicationFactory integration tests, fakes vs mocks
       <span class="badge medium">Medium</span>
       <span class="badge pattern">Web API</span>
-      <span class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</span>
+      <label class="done-box"><input type="checkbox" class="done" aria-label="mark done">Done</label>
     </summary>
     <div class="inner">
-      <p class="statement">Distinguish tests of one unit of business logic from tests that exercise the Web API pipeline and its integrations.</p>
-      <details class="fold hint"><summary>What the interviewer is really checking</summary><div class="fold-body"><ul>
-        <li>Do you design for testability: dependencies behind interfaces, injected through the constructor, no statics / <code>DateTime.Now</code> / <code>new HttpClient()</code> inside logic?</li>
-        <li>Do you know <code>WebApplicationFactory&lt;Program&gt;</code> spins up the real pipeline in memory so you test routing, filters, model binding and auth together?</li>
-        <li>Can you say when to mock (an external gateway) and when not to (your own DB logic — use a real test DB or a container)?</li>
-      </ul></div></details>
-      <details class="fold explain"><summary>The answer — say this</summary><div class="fold-body">
-        <p class="callout"><strong>Quick concept:</strong> A unit test checks one piece of logic in isolation. An integration test checks that several real parts work together, such as routing, validation, and serialization.</p>
+      <p class="statement">Which failures need a real request through the API pipeline to catch?</p>
+      <details class="fold explain"><summary>Explanation</summary><div class="fold-body">
         <p>Two layers. <strong>Unit tests</strong> (xUnit/NUnit) hit the service or handler class directly with fakes/mocks (NSubstitute, Moq) for its interfaces — fast, no I/O, many of them; they test business rules. Inject <strong><code>TimeProvider</code></strong> instead of <code>DateTime.UtcNow</code> so time is controllable. <strong>Integration tests</strong> use <strong><code>WebApplicationFactory&lt;Program&gt;</code></strong>: it boots the real <code>Program.cs</code> in memory, gives you an <code>HttpClient</code>, and you override only what must not be real (replace the payment gateway with a fake, point EF Core at a test database or a <strong>Testcontainers</strong> SQL instance). They cover routing, validation, filters, auth and serialization — the things unit tests cannot.</p>
         <p>Rules of thumb: mock at <strong>process boundaries</strong> you don't own (payment API, email), use real implementations for your own code, do not mock <code>DbContext</code> (query translation differs — use SQLite in-memory or a container), and keep each test independent (fresh data, no shared static state). Name the pyramid: many unit, fewer integration, very few end-to-end.</p>
       </div></details>
@@ -2726,7 +2580,7 @@ public class CheckoutEndpointTests : IClassFixture&lt;WebApplicationFactory&lt;P
     }
 }</code></pre>
       </div></details>
-      <details class="fold sol2"><summary>Senior-level follow-ups</summary><div class="fold-body"><ul>
+      <details class="fold sol2"><summary>Follow-up questions</summary><div class="fold-body"><ul>
         <li><strong>"Why not the EF Core in-memory provider?"</strong> — It is not relational: no constraints, no transactions, different LINQ translation, so tests pass and production fails. Use SQLite in-memory for quick runs or a real SQL Server in Testcontainers for fidelity.</li>
         <li><strong>"How do you test auth?"</strong> — In <code>WebApplicationFactory</code> add a test authentication handler that issues a fixed principal; test both "no token → 401" and "wrong role → 403".</li>
         <li><strong>"Mocks vs fakes vs stubs?"</strong> — Stub returns canned data, mock verifies interactions, fake is a working lightweight implementation (in-memory repository). Over-verifying interactions makes tests brittle; assert outcomes.</li>
@@ -2738,7 +2592,6 @@ public class CheckoutEndpointTests : IClassFixture&lt;WebApplicationFactory&lt;P
 
 <section class="topic" id="sec-output-drills">
   <h2>4. C# output-prediction drills</h2>
-  <p class="tldr">Try each snippet before opening its answer. Trace from the call site, write down the object's actual type and current variable values, and follow execution in order. Each snippet is standalone; use the answer to check both the output and the reasoning.</p>
 
   <details class="card quiz-card">
     <summary>
@@ -2772,7 +2625,7 @@ class Program
         Console.WriteLine(new Payment().Gateway());
     }
 }</code></pre>
-      <details class="fold sol"><summary>Answer and step-by-step trace</summary><div class="fold-body">
+      <details class="fold sol"><summary>Output and trace</summary><div class="fold-body">
         <pre><code>Card
 Payment receipt
 Card receipt
@@ -2821,7 +2674,7 @@ class Program
         Console.WriteLine(secondCounter.Value);
     }
 }</code></pre>
-      <details class="fold sol"><summary>Answer and step-by-step trace</summary><div class="fold-body">
+      <details class="fold sol"><summary>Output and trace</summary><div class="fold-body">
         <pre><code>2
 1
 2</code></pre>
@@ -2865,7 +2718,7 @@ class Program
             action();
     }
 }</code></pre>
-      <details class="fold sol"><summary>Answer and step-by-step trace</summary><div class="fold-body">
+      <details class="fold sol"><summary>Output and trace</summary><div class="fold-body">
         <pre><code>3
 3
 3
@@ -2905,7 +2758,7 @@ class Program
         Console.WriteLine(string.Join(", ", snapshot));
     }
 }</code></pre>
-      <details class="fold sol"><summary>Answer and step-by-step trace</summary><div class="fold-body">
+      <details class="fold sol"><summary>Output and trace</summary><div class="fold-body">
         <pre><code>2, 3, 4
 2, 3, 4</code></pre>
         <ol>
@@ -2937,7 +2790,7 @@ class Program
         Console.WriteLine(ReferenceEquals(first, second));
     }
 }</code></pre>
-      <details class="fold sol"><summary>Answer and step-by-step trace</summary><div class="fold-body">
+      <details class="fold sol"><summary>Output and trace</summary><div class="fold-body">
         <pre><code>True
 False</code></pre>
         <ol>
@@ -2969,7 +2822,7 @@ False</code></pre>
         Console.WriteLine($"stock={stock}");
     }
 }</code></pre>
-      <details class="fold sol"><summary>Answer and step-by-step trace</summary><div class="fold-body">
+      <details class="fold sol"><summary>Output and trace</summary><div class="fold-body">
         <pre><code>first=1
 second=3
 stock=3</code></pre>
@@ -2989,7 +2842,7 @@ stock=3</code></pre>
       <span class="badge medium">Async</span>
     </summary>
     <div class="inner">
-      <p class="statement">Put the five lines in order. The <code>Task.Yield()</code> deliberately makes this method pause and return control to its caller.</p>
+      <p class="statement">Which two lines can swap places in this console app?</p>
       <pre><code>class Program
 {
     static async Task&lt;string&gt; LoadAsync()
@@ -3009,7 +2862,7 @@ stock=3</code></pre>
         Console.WriteLine($"result: {result}");
     }
 }</code></pre>
-      <details class="fold sol"><summary>Answer and step-by-step trace</summary><div class="fold-body">
+      <details class="fold sol"><summary>Output and trace</summary><div class="fold-body">
         <pre><code>before call
 1: started
 after call
@@ -3018,8 +2871,8 @@ result: done</code></pre>
         <ol>
           <li><code>Main</code> prints <code>before call</code>, then calls <code>LoadAsync</code>.</li>
           <li><code>LoadAsync</code> starts immediately and prints <code>1: started</code> before reaching its first <code>await</code>.</li>
-          <li><code>Task.Yield()</code> makes the method schedule its continuation and return an incomplete task, so <code>Main</code> continues and prints <code>after call</code>.</li>
-          <li><code>Main</code> awaits that task. The continuation prints <code>3: resumed</code>, returns <code>done</code>, and completes the task.</li>
+          <li><code>Task.Yield()</code> queues a continuation. On a thread pool it can print <code>3: resumed</code> before or after <code>Main</code> prints <code>after call</code>. The output above shows one possible run.</li>
+          <li>The continuation must finish before <code>await task</code> can produce the result.</li>
           <li><code>Main</code> resumes and prints the result.</li>
         </ol>
         <p><strong>Edge case:</strong> an <code>await</code> on an already-completed task can continue synchronously. Do not assume every await switches threads or yields to the caller.</p>
@@ -3053,7 +2906,7 @@ result: done</code></pre>
         Console.WriteLine(GetPaymentStatus());
     }
 }</code></pre>
-      <details class="fold sol"><summary>Answer and step-by-step trace</summary><div class="fold-body">
+      <details class="fold sol"><summary>Output and trace</summary><div class="fold-body">
         <pre><code>Release transaction resources
 Paid</code></pre>
         <ol>
@@ -3084,7 +2937,6 @@ Paid</code></pre>
     saved = new Set(Array.isArray(stored) ? stored.filter(function(id) { return typeof id === "string"; }) : []);
   } catch (e) { saved = new Set(); }
   var cards = Array.prototype.slice.call(document.querySelectorAll("details.card[data-id]"));
-  var practiceCards = Array.prototype.slice.call(document.querySelectorAll("details.quiz-card"));
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input.done"));
   function updateProgress(){
     var total = cards.length, done = 0;
@@ -3101,26 +2953,28 @@ Paid</code></pre>
     });
   });
   var search = document.getElementById("search");
-  search.addEventListener("input", function(){
-    var q = search.value.trim().toLowerCase();
-    cards.forEach(function(c){
-      c.style.display = !q || c.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+  const sections = document.querySelectorAll('section.topic');
+  const studyCards = document.querySelectorAll('details.card');
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
+    studyCards.forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(query);
+      if (!card.hidden) matches++;
     });
-    practiceCards.forEach(function(c){
-      c.style.display = !q || c.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    sections.forEach(section => {
+      section.hidden = !!query && !section.querySelector('details.card:not([hidden])');
     });
-    Array.prototype.forEach.call(document.querySelectorAll("section.topic"), function(s){
-      var visible = s.querySelector("details.card[data-id]:not([style*='none']), details.quiz-card:not([style*='none'])");
-      s.style.display = visible || !q ? "" : "none";
+    document.querySelectorAll('#chips a').forEach(link => {
+      link.hidden = document.getElementById(link.hash.slice(1)).hidden;
     });
+    document.getElementById('noResults').hidden = matches > 0;
   });
-  document.getElementById("expandAll").addEventListener("click", function(){
-    cards.forEach(function(c){ c.open = true; });
-    practiceCards.forEach(function(c){ c.open = true; });
+  document.getElementById('expandAll').addEventListener('click', () => {
+    studyCards.forEach(card => { if (!card.hidden) card.open = true; });
   });
-  document.getElementById("collapseAll").addEventListener("click", function(){
-    cards.forEach(function(c){ c.open = false; });
-    practiceCards.forEach(function(c){ c.open = false; });
+  document.getElementById('collapseAll').addEventListener('click', () => {
+    studyCards.forEach(card => { card.open = false; });
   });
   updateProgress();
 })();

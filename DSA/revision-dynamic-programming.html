@@ -7,11 +7,10 @@
 <title>Dynamic Programming — Interview Revision</title>
 <style>
 :root{
-  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
-  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--violet:#6d28d9;
-  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
-  --code-bg:#0f172a;--code-ink:#e2e8f0;--shadow:0 10px 30px rgba(18,31,54,.07)
-}
+  --bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;
+  --blue:#5140bc;--green:#067056;--orange:#995007;--violet:#6d28d9;
+  --soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--soft-violet:#f1e9ff;
+  --code-bg:#1b1b33;--code-ink:#e2e8f0;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}
@@ -56,25 +55,47 @@ th{background:#eef3fb;color:#41516a;font-size:12px;text-transform:uppercase}
 footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 @media(max-width:640px){.shell{padding:16px 12px 54px}.grid{grid-template-columns:1fr}.card{padding:11px 12px}}
 @media print{body{background:#fff}.shell{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}nav{display:none}a{color:inherit}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
-  <p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a></p>
+  <p class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a></p>
 <header>
   <h1>Dynamic Programming</h1>
-  <p class="subtitle">An interview revision sheet for turning repeated choices into a precise state, a recurrence, and a provably efficient evaluation order.</p>
-  <div class="callout"><strong>Interview framing:</strong> State the brute-force choices first, identify repeated subproblems, define exactly what one DP entry means, then explain transitions, order, complexity, and any space tradeoff.</div>
+  <p class="subtitle">If two paths lead to the same remaining choices, store that state once and reuse its answer.</p>
 </header>
 
 <nav aria-label="Page sections">
   <a href="#recognize">Recognize</a><a href="#recipe">Build a recurrence</a><a href="#approaches">Memo vs tabulation</a>
-  <a href="#families">State families</a><a href="#reconstruct">Reconstruct</a><a href="#space">Space</a><a href="#pitfalls">Pitfalls</a>
+  <a href="#families">State families</a><a href="#reconstruct">Reconstruct</a><a href="#space">Space</a><a href="#complexity">Complexity</a><a href="#pitfalls">Pitfalls</a>
 </nav>
 
 <section id="recognize">
   <h2>1. Is this a DP problem?</h2>
-  <p class="lead">DP is most useful when a problem has both of these properties:</p>
+  <p class="lead">For optimization problems, look for these two properties. For counting problems, add the counts of disjoint choices instead of picking a best choice.</p>
   <div class="grid">
     <article class="card"><span class="tag">Overlapping subproblems</span>
       <p>Different choices lead back to the same smaller question. A recursion tree repeats work, such as asking for <code>F(5)</code> through several paths.</p>
@@ -87,12 +108,12 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
 </section>
 
 <section id="recipe">
-  <h2>2. Build the recurrence: five interview steps</h2>
+  <h2>2. Build a recurrence</h2>
   <ol>
     <li><strong>Define the state.</strong> Say in one sentence what <code>dp[...]</code> represents. Include every detail that changes future choices (position, remaining capacity, previous choice, etc.).</li>
     <li><strong>Choose the final decision.</strong> What are the possible last moves or choices? Each should lead to a smaller state.</li>
     <li><strong>Write the transition.</strong> Combine predecessor states with <code>min</code>, <code>max</code>, sum, or a feasibility test. Account for the cost/value of the choice.</li>
-    <li><strong>Set base cases.</strong> Handle the smallest valid states and impossible states explicitly. Match the identity to the operation: zero for sums, a suitable infinity for minima, and negative infinity for impossible maxima.</li>
+    <li><strong>Set base cases.</strong> Handle the smallest valid states and impossible states explicitly. For counting, an impossible state has zero ways, while the empty solution often has one. Guard impossible minima or maxima before adding a cost.</li>
     <li><strong>Pick an order and answer.</strong> Evaluate a state only after all states it depends on. Identify which entry (or combination of entries) is the requested result.</li>
   </ol>
   <figure class="diagram">
@@ -130,7 +151,7 @@ footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:v
   <div class="grid">
     <article class="card">
       <h3>Memoized Fibonacci</h3>
-      <pre><code>// Precondition: n is nonnegative and memo has at least n + 1 entries.
+      <pre><code>// Precondition: 0 ≤ n ≤ 46. Fill n + 1 memo entries with −1.
 int Fib(int n, int[] memo) {
     if (n &lt;= 1) return n;
     if (memo[n] != -1) return memo[n];
@@ -151,7 +172,7 @@ int Fib(int n, int[] memo) {
 }</code></pre>
     </article>
   </div>
-  <p class="lead">Both are <strong>O(n) time</strong>; these versions use <strong>O(n) space</strong>. Assume <code>n ≥ 0</code>; in production code, consider integer overflow if the input can be large.</p>
+  <p class="lead">Both are <strong>O(n) time</strong>; these versions use <strong>O(n) space</strong>. Use <code>0 ≤ n ≤ 46</code> for these snippets. F(47) = 2,971,215,073 exceeds the signed 32-bit limit.</p>
 </section>
 
 <section id="families">
@@ -251,7 +272,7 @@ string lcs = new string(chars.ToArray());</code></pre>
   <div class="card good"><strong>Thirty-second recap:</strong> “<code>dp[state]</code> means __. The base states are __. From each state, I consider __ transitions. I evaluate in __ order because __. There are __ states and __ work per state, so time is __ and space is __. To return the actual answer, I __.”</div>
 </section>
 
-<footer>Keep the state definition and recurrence visible in your explanation; they are the core of the solution, not just the code.</footer>
+<footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </main>
 </body>
 </html>

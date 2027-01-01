@@ -7,11 +7,10 @@
 <title>Search, Sort &amp; Selection — Interview Revision</title>
 <style>
 :root{
-  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
-  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;
-  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;
-  --soft-violet:#f1e9ff;--code-bg:#0f172a;--code-ink:#e2e8f0;--shadow:0 10px 30px rgba(18,31,54,.07)
-}
+  --bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;
+  --blue:#5140bc;--green:#067056;--orange:#995007;--red:#b42318;--violet:#6d28d9;
+  --soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;
+  --soft-violet:#f1e9ff;--code-bg:#1b1b33;--code-ink:#e2e8f0;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
@@ -61,15 +60,37 @@ li{margin:4px 0}
 footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 @media(max-width:640px){.shell{padding:16px 12px 48px}.points{grid-template-columns:1fr}.card h3{font-size:15px}th,td{padding:6px 7px}}
 @media print{body{background:#fff}.shell{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}nav{display:none}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header>
-  <p class="crumbs"><a href="../index.html">Home</a> / <a href="revision.html">DSA Revision Hub</a> / <a href="program.html">DSA prep</a></p>
+  <p class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="program.html">DSA prep</a></p>
   <h1>Search, Sort &amp; Selection</h1>
-  <p class="subtitle">A compact interview refresher: preserve a precise search invariant, choose a sorting strategy by its guarantees, and avoid sorting everything when only a rank or top K is needed.</p>
-  <div class="howto"><strong>Use it as a decision guide:</strong> identify the input order, required output, stability needs, and worst-case constraints before choosing an algorithm. Snippets use modern C# and assume valid inputs unless a guard is shown.</div>
+  <p class="subtitle">Decide how much order you need. Finding a boundary, selecting a rank and sorting the full input have different costs.</p>
 </header>
 
 <nav aria-label="Page sections">
@@ -92,7 +113,7 @@ footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);color:v
         <div class="point"><strong>Progress</strong>Start with <code>[0, n)</code>. Set <code>mid = lo + (hi - lo) / 2</code>; keep the half that could contain the first qualifying index. When <code>lo == hi</code>, that boundary is the answer.</div>
       </div>
       <figure class="diagram">
-        <figcaption>Example: lower bound for 12. Search space shrinks while the boundary remains in the blue interval.</figcaption>
+        <figcaption>The blue interval contains untested indices. For target 12, the first qualifying index is 4. The boundary can equal hi.</figcaption>
         <svg viewBox="0 0 720 145" role="img" aria-labelledby="search-title search-desc">
           <title id="search-title">Half-open binary search interval</title>
           <desc id="search-desc">Indices zero to seven. Indices before lo are known too small, indices at or after hi are known large enough, and the candidate interval is lo inclusive to hi exclusive.</desc>
@@ -104,7 +125,7 @@ footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);color:v
             <g fill="#617086" font-size="11"><text x="56" y="101">0</text><text x="140" y="101">1</text><text x="224" y="101">2</text><text x="308" y="101">3</text><text x="392" y="101">4</text><text x="476" y="101">5</text><text x="560" y="101">6</text><text x="644" y="101">7</text></g>
           </g>
           <path d="M186 121 v8 H514 v-8" fill="none" stroke="#2563eb" stroke-width="2"/>
-          <text x="350" y="143" fill="#2563eb" font-size="12" text-anchor="middle" font-family="Arial">candidate interval [lo, hi)</text>
+          <text x="350" y="143" fill="#2563eb" font-size="12" text-anchor="middle" font-family="Arial">untested indices [lo, hi)</text>
           <text x="18" y="119" fill="#617086" font-size="11" font-family="Arial">known &lt; target</text>
           <text x="590" y="119" fill="#617086" font-size="11" font-family="Arial">known ≥ target</text>
         </svg>
@@ -162,7 +183,7 @@ static int BinarySearch(int[] a, int target)
     }
     return lo;
 }</code></pre>
-      <p>For an exact match, compute the lower bound then check the value. For the inclusive range of equal values use <code>[LowerBound(a, x), UpperBound(a, x))</code>. Both searches return a valid insertion index even when the target is absent.</p>
+      <p>For an exact match, compute the lower bound then check the value. The half-open range of equal values is <code>[LowerBound(a, x), UpperBound(a, x))</code>. For [1, 3, 3, 5], the bounds for 3 are 1 and 3, so the matches occupy indices 1 and 2. An absent key gives equal bounds.</p>
       <div class="cue"><strong>Boundary check:</strong> lower bound advances past values strictly smaller than the target; upper bound advances past values less than or equal to it. That single strictness difference prevents most duplicate bugs.</div>
     </div>
   </div>
@@ -232,11 +253,10 @@ static int BinarySearch(int[] a, int target)
     <div class="inner">
       <pre><code>static int KthSmallest(int[] a, int k)
 {
-          if (a is null)
-              throw new ArgumentNullException(nameof(a));
-          if ((uint)k &gt;= (uint)a.Length)
-              throw new ArgumentOutOfRangeException(nameof(k));
-          // k is a zero-based rank.
+    if (a is null) throw new ArgumentNullException(nameof(a));
+    // k is zero-based. For the third smallest, pass 2.
+    if (k &lt; 0 || k &gt;= a.Length)
+        throw new ArgumentOutOfRangeException(nameof(k));
     int left = 0, right = a.Length; // Active range [left, right)
     while (true)
     {
@@ -295,7 +315,7 @@ static int BinarySearch(int[] a, int target)
         <li><strong>Sorted array, rotated array, or monotone predicate?</strong> Binary search may apply. For a rotated array with duplicates, explain that worst-case time can degrade to O(n).</li>
         <li><strong>First/last occurrence, insertion point, or duplicate count?</strong> Use lower/upper bound rather than returning an arbitrary match.</li>
         <li><strong>Minimum capacity / maximum achievable score?</strong> Prove the feasibility direction is monotone, derive tight valid bounds, then use answer-space search.</li>
-        <li><strong>Need stable ordering or worst-case predictability?</strong> Prefer merge sort or a guarded library sort; mention its memory tradeoff.</li>
+        <li><strong>Need stable ordering or worst-case predictability?</strong> Use a stable merge for equal keys. Introsort bounds runtime but can reorder ties.</li>
         <li><strong>Only a rank or a few extreme items?</strong> Compare quickselect with a size-k heap; full sorting may do unnecessary work.</li>
       </ul>
       <div class="points">

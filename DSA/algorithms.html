@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IZ95XHE95zQnep+L9P9eyzWJlgL3dJnWPRtjn8ox1Wo='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DxNnz5mqxxuDBj+zZs+S/4zABUEp9TzERrF/lAbWpps='; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSA Algorithms — Visual Guide</title>
 <style>
 :root{
-  --bg:#f7f9fc; --panel:#ffffff; --ink:#172033; --muted:#617086; --line:#dbe3ef;
-  --blue:#2563eb; --green:#12805c; --orange:#b95d05; --red:#b42318; --violet:#6d28d9; --teal:#0f766e;
-  --soft-blue:#e8f0ff; --soft-green:#e8f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
-  --code-bg:#0f172a; --code-ink:#e2e8f0; --shadow:0 10px 30px rgba(18,31,54,.07);
-  --cur:#2563eb; --cur-bg:#dce8ff; --cmp:#c2410c; --cmp-bg:#ffe8cc; --ok:#12805c; --ok-bg:#d3f2e2;
+  --bg:#f8f8fc; --panel:#ffffff; --ink:#191932; --muted:#596078; --line:#dfdfeb;
+  --blue:#5140bc; --green:#067056; --orange:#995007; --red:#b42318; --violet:#6d28d9; --teal:#0f766e;
+  --soft-blue:#eeedff; --soft-green:#e1f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
+  --code-bg:#1b1b33; --code-ink:#e2e8f0; --shadow:none;
+  --cur:#5140bc; --cur-bg:#dce8ff; --cmp:#c2410c; --cmp-bg:#ffe8cc; --ok:#067056; --ok-bg:#d3f2e2;
   --bad:#b42318; --bad-bg:#ffdcd6; --vis:#6d28d9; --vis-bg:#ece2ff; --win:#8fb0f2; --win-bg:#eaf2ff;
   --cell-line:#c6d2e3; --stage:#fcfdff; --k:1; --gap:4px;
 }
@@ -37,7 +37,7 @@ details.panel>.inner{padding:2px 16px 14px;border-top:1px solid var(--line)}
 .toolbar button:hover{border-color:var(--blue);color:var(--blue)}
 .progress{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;color:#33415c;margin:4px 0 6px}
-.legend .lt{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.colour-key summary{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .sw{display:inline-block;width:15px;height:15px;border-radius:4px;border:2px solid;vertical-align:-3px;margin-right:5px}
 .sw.cur{background:var(--cur-bg);border-color:var(--cur)} .sw.cmp{background:var(--cmp-bg);border-color:var(--cmp)}
 .sw.ok{background:var(--ok-bg);border-color:var(--ok)} .sw.bad{background:var(--bad-bg);border-color:var(--bad)}
@@ -269,21 +269,60 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
 @media (max-width:640px){:root{--k:.8}.shell{padding:16px 16px 60px}.card>summary{font-size:14.5px}.spd{margin-left:0}.card .inner{padding:2px 12px 14px}.pl-left,.pl-right{padding:10px}.toolbar{position:static}pre.code{font-size:11.2px}pre.code .ln{flex-wrap:wrap}pre.code .cd{white-space:pre-wrap;flex:0 1 auto;max-width:calc(100% - 3.3em)}pre.code .cm{flex:1 1 100%;min-width:0;margin-left:calc(3.3em + var(--ind,0) * 1ch)}pre.code .cm.solo{flex:1 1 0;margin-left:0}.inp input.wide{min-width:0;width:100%}.inp label{flex:1 1 140px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.toolbar,nav.chips,.player{display:none}.card,details.fold{border:1px solid #bbb}}
+
+/* Study layout */
+[hidden]{display:none!important}
+:root{--tint:#c6f2e7;--accent:#006b59}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+details.card>summary:hover{color:var(--accent)}
+details.fold{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+details.fold>summary{padding:11px 2px}
+details.fold>.fold-body{padding:0 4px 12px;font-size:15px}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
+
+.shell>section{scroll-margin-top:76px}
+.shell>.toolbar{gap:8px;border:0;margin:0 0 8px}
+.toolbar :is(input[type=search],button){border-radius:10px;min-height:40px}
+.toolbar button:hover{color:white;background:var(--accent);border-color:var(--accent)}
+.toolbar .progress{color:var(--accent);padding:6px 11px;background:var(--tint);border-radius:8px}
+details.card:has(input.done:checked)>summary{box-shadow:inset 4px 0 #12805c}
+.done-box{cursor:pointer}
+@media(max-width:640px){.shell>.toolbar{position:static}.toolbar input[type=search]{flex-basis:100%}.toolbar button{padding:5px 8px}.toolbar .progress{font-size:12px;padding:4px}.shell>section{scroll-margin-top:12px}}
 </style>
 </head>
 <body data-progress-key="dsa-algorithms-visual-v1">
 <main class="shell">
 <header class="top">
-  <p class="crumbs"><a href="../index.html">← Prep home</a> · <a href="program.html">DSA problems in C#</a> · <a href="question-tracker.html">Question tracker</a></p>
-  <h1>DSA Algorithms — Visual Guide</h1>
-  <p class="subtitle">28 common interview algorithms and patterns, explained in plain words with animations and C#-style pseudocode.</p>
-  <div class="howto"><strong>How to use:</strong> Go top to bottom — it's a learning path. In each card, read the idea and the key points (goal, tools, assumptions, and steps), then press <b>▶ Play</b> (or step with ◀ ▶ / arrow keys) and watch the glowing pseudocode line. Try your own input, solve 2–3 practice problems, then tick <b>Done</b>. Progress is saved in this browser.</div>
+  <p class="crumbs"><a href="../index.html">← All guides</a> <a href="program.html">Practice</a> <a href="question-tracker.html">Tracker</a></p>
+  <h1>Algorithm animations</h1>
+  <p class="subtitle">Play a trace or step through it with the arrow keys. Change the input and predict the next highlighted line.</p>
 </header>
 
-<details class="panel" open>
-  <summary>🔎 Which algorithm? — read the clue, pick the tool</summary>
+<details class="panel">
+  <summary>Choose a pattern</summary>
   <div class="inner">
-    <p class="note">Interviewers hide the pattern inside the wording. Match the clue, then open that card.</p>
+    <p class="note">Use these clues to shortlist patterns. Check the assumptions before choosing one.</p>
     <div class="tw"><table class="mini">
       <tr><th>If the problem says…</th><th>Reach for</th></tr>
       <tr><td>"find a pair / complement", "seen before", "count how many", "group the same"</td><td><a href="#algo-hash-map">1 · Hash Map</a></td></tr>
@@ -304,7 +343,7 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
       <tr><td>"islands", "regions", "connected", "flood fill"</td><td><a href="#algo-graph-dfs">18 · Graph DFS</a></td></tr>
       <tr><td>"prerequisites", "order of tasks", "dependencies"</td><td><a href="#algo-topo-sort">19 · Topological Sort</a></td></tr>
       <tr><td>"are A and B connected?", "merge groups", "redundant edge"</td><td><a href="#algo-union-find">20 · Union-Find</a></td></tr>
-      <tr><td>"cheapest / fastest route" with weights (costs, times)</td><td><a href="#algo-dijkstra">21 · Dijkstra</a></td></tr>
+      <tr><td>"cheapest / fastest route" with nonnegative weights</td><td><a href="#algo-dijkstra">21 · Dijkstra</a></td></tr>
       <tr><td>"all combinations / permutations / subsets", "generate every"</td><td><a href="#algo-backtracking">22 · Backtracking</a></td></tr>
       <tr><td>"number of ways", "min cost", "max profit", "can you make"</td><td><a href="#algo-dp-1d">23 · DP 1D</a> / <a href="#algo-dp-2d">24 · DP 2D</a></td></tr>
       <tr><td>"overlapping intervals", "meetings", "schedule"</td><td><a href="#algo-intervals">25 · Merge Intervals</a></td></tr>
@@ -316,44 +355,43 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
 </details>
 
 <details class="panel">
-  <summary>⏱️ Big-O in plain words — how fast is fast enough?</summary>
+  <summary>Compare growth rates</summary>
   <div class="inner">
-    <p class="note">Big-O counts how the number of steps grows as the input size <b>n</b> grows. A computer does roughly 100 million simple steps per second.</p>
+    <p class="note">Big-O bounds growth as n increases. The figures below illustrate scale. Actual runtime depends on the work per step.</p>
     <div class="tw"><table class="mini">
-      <tr><th>Big-O</th><th>Name</th><th>Steps when n = 1,000,000</th><th>Typical source</th></tr>
-      <tr><td>O(1)</td><td>constant</td><td>1</td><td>hash map lookup, array index</td></tr>
+      <tr><th>Big-O</th><th>Name</th><th>Scale at n = 1,000,000</th><th>Typical source</th></tr>
+      <tr><td>O(1)</td><td>constant</td><td>1</td><td>average hash lookup, array index</td></tr>
       <tr><td>O(log n)</td><td>logarithmic</td><td>≈ 20</td><td>binary search, heap push/pop</td></tr>
       <tr><td>O(n)</td><td>linear</td><td>1 million</td><td>one loop over the input</td></tr>
       <tr><td>O(n log n)</td><td>"n log n"</td><td>≈ 20 million</td><td>sorting</td></tr>
       <tr><td>O(n²)</td><td>quadratic</td><td>10¹² — far too slow</td><td>loop inside a loop</td></tr>
-      <tr><td>O(2ⁿ), O(n!)</td><td>exponential</td><td>impossible (fine only for n ≤ ~20)</td><td>trying every subset / order</td></tr>
+      <tr><td>O(2ⁿ), O(n!)</td><td>exponential, factorial</td><td>impractical to enumerate</td><td>trying every subset / order</td></tr>
     </table></div>
-    <div class="callout"><b>Read the limits to guess the expected solution:</b> n ≤ 20 → backtracking is fine · n ≤ 1,000 → O(n²) is fine · n ≤ 100,000 → you need O(n log n) or O(n) · n up to 10⁹ → O(log n) (binary search) or math.</div>
+    <div class="callout">At n = 20 there are about a million subsets but more than two quintillion permutations. Estimate the size of the search space before choosing enumeration.</div>
   </div>
 </details>
 
 <details class="panel">
-  <summary>🗺️ 4-week path + how to attack any problem</summary>
+  <summary>Four-week practice plan</summary>
   <div class="inner">
     <ol>
-      <li><b>Week 1:</b> cards 1–6 (arrays) and 9–10 (stacks). These alone cover a big share of phone screens.</li>
+      <li><b>Week 1:</b> cards 1–6 (arrays) and 9–10 (stacks).</li>
       <li><b>Week 2:</b> cards 11–16 (linked lists, trees, heap) and 7–8 (sorting ideas).</li>
       <li><b>Week 3:</b> cards 17–21 (graphs) and 25–26 (intervals, greedy).</li>
       <li><b>Week 4:</b> cards 22–24 (backtracking, DP), 27–28, then re-solve every practice problem you got wrong.</li>
     </ol>
-    <div class="callout"><b>In the interview, every time:</b> 1) repeat the problem and try a small example by hand · 2) say the brute-force idea and its Big-O · 3) match the clue to a pattern from the table above · 4) explain the better approach, <i>then</i> code it · 5) test edge cases out loud: empty input, one item, duplicates, negatives, already sorted.</div>
   </div>
 </details>
 
 <div class="toolbar">
-  <input id="search" type="search" placeholder="Filter algorithms… e.g. window, graph, sorted, top k">
+  <input id="search" type="search" placeholder="Filter algorithms…">
   <button id="expandAll" type="button">Expand all</button>
   <button id="collapseAll" type="button">Collapse all</button>
   <span class="progress" id="progress">0 done</span>
 </div>
 
-<div class="legend" aria-label="Animation colour legend">
-  <span class="lt">Animation colours</span>
+<details class="colour-key"><summary>Animation colours</summary>
+<div class="legend">
   <span><i class="sw cur"></i>looking at now</span>
   <span><i class="sw cmp"></i>comparing / candidate</span>
   <span><i class="sw ok"></i>done / answer</span>
@@ -362,7 +400,9 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
   <span><i class="sw win"></i>inside the window / range</span>
   <span><i class="sw dim"></i>ignored</span>
 </div>
+</details>
 
+<p id="noResults" role="status" hidden>No matches. Try a shorter search or clear the filter.</p>
 <nav class="chips" id="chips">
   <a href="#sec-arrays">Arrays &amp; Strings</a>
   <a href="#sec-sorting">Sorting</a>
@@ -376,93 +416,93 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
   <a href="#sec-greedy">Greedy &amp; Intervals</a>
   <a href="#sec-more">Tries &amp; Bits</a>
   <a href="#sec-blind-50">Blind 50</a>
-  <a href="#sec-skip">Skip for now</a>
+  <a href="#sec-skip">Further practice</a>
 </nav>
 
 <section class="topic" id="sec-arrays">
   <h2>1. Arrays &amp; Strings</h2>
-  <p class="tldr">Most interview questions start here. The goal is almost always the same: replace a slow loop-inside-a-loop with one smart pass.</p>
+  <p class="tldr">What information from earlier elements would let you avoid scanning them again?</p>
   <div class="cards" data-sec="arrays"></div>
 </section>
 
 <section class="topic" id="sec-sorting">
   <h2>2. Sorting &amp; Divide-and-Conquer</h2>
-  <p class="tldr">You will rarely write a sort from scratch, but the "merge" and "partition" ideas power many problems — and interviewers love asking how they work.</p>
+  <p class="tldr">Merging combines sorted runs. Partitioning separates values around a pivot.</p>
   <div class="cards" data-sec="sorting"></div>
 </section>
 
 <section class="topic" id="sec-stack">
   <h2>3. Stacks</h2>
-  <p class="tldr">Last in, first out. Perfect for matching pairs and for "what is the next bigger thing?" questions.</p>
+  <p class="tldr">A stack keeps the most recent unresolved item on top.</p>
   <div class="cards" data-sec="stack"></div>
 </section>
 
 <section class="topic" id="sec-list">
   <h2>4. Linked Lists</h2>
-  <p class="tldr">Pure pointer juggling. Draw boxes and arrows, and never lose your grip on the rest of the list.</p>
+  <p class="tldr">Save the next node before changing a link. Trace the head and tail after each step.</p>
   <div class="cards" data-sec="list"></div>
 </section>
 
 <section class="topic" id="sec-trees">
   <h2>5. Trees</h2>
-  <p class="tldr">Nearly every tree question is either DFS (recursion, go deep) or BFS (a queue, go level by level).</p>
+  <p class="tldr">Use DFS to combine child results and BFS to visit one level at a time.</p>
   <div class="cards" data-sec="trees"></div>
 </section>
 
 <section class="topic" id="sec-heap">
   <h2>6. Heaps</h2>
-  <p class="tldr">The structure for "give me the smallest (or largest) item right now" — the key to every Top-K question.</p>
+  <p class="tldr">A heap keeps the smallest or largest item accessible as the collection changes.</p>
   <div class="cards" data-sec="heap"></div>
 </section>
 
 <section class="topic" id="sec-graphs">
   <h2>7. Graphs</h2>
-  <p class="tldr">Dots (nodes) joined by lines (edges). BFS, DFS and three classics cover almost everything you will be asked.</p>
+  <p class="tldr">Check edge direction, weights and cycles before choosing a traversal or shortest-path algorithm.</p>
   <div class="cards" data-sec="graphs"></div>
 </section>
 
 <section class="topic" id="sec-backtrack">
   <h2>8. Backtracking</h2>
-  <p class="tldr">Try a choice, explore, undo, try the next one — the tool for every "generate all…" question.</p>
+  <p class="tldr">Choose, explore and undo. Skip a branch as soon as it violates a constraint.</p>
   <div class="cards" data-sec="backtrack"></div>
 </section>
 
 <section class="topic" id="sec-dp">
   <h2>9. Dynamic Programming</h2>
-  <p class="tldr">Solve small versions of the problem once, write the answers in a table, and build up to the big answer.</p>
+  <p class="tldr">Define one state, identify the smaller states it needs, then choose an order that computes them first.</p>
   <div class="cards" data-sec="dp"></div>
 </section>
 
 <section class="topic" id="sec-greedy">
   <h2>10. Greedy &amp; Intervals</h2>
-  <p class="tldr">Sort cleverly, then make the best local choice at each step — when you can argue why it never hurts.</p>
+  <p class="tldr">Explain why the local choice leaves an optimal solution possible.</p>
   <div class="cards" data-sec="greedy"></div>
 </section>
 
 <section class="topic" id="sec-more">
   <h2>11. Tries &amp; Bit Tricks</h2>
-  <p class="tldr">Two smaller topics that still show up regularly — quick wins once the rest feels comfortable.</p>
+  <p class="tldr">Compare prefix lookups with operations on individual bits.</p>
   <div class="cards" data-sec="more"></div>
 </section>
 
 <section class="topic" id="sec-blind-50">
   <h2>12. Blind 50 - mixed interview practice</h2>
-  <p class="tldr">A mixed final revision set of recurring LeetCode-style questions for SDE II interviews. The list intentionally does not reveal the category or expected technique.</p>
+  <p class="tldr">Choose the pattern before opening a solution.</p>
   <ol class="blind-list" id="blind-list"></ol>
 </section>
 
 <section class="topic" id="sec-skip">
-  <h2>Skip for now — rarely asked at this level</h2>
-  <p class="tldr">These are real algorithms, but they rarely come up in medium-level interview prep. Learn them only after everything above feels easy.</p>
+  <h2>Further practice</h2>
+  <p class="tldr">Review these after the core patterns if they fit your interview.</p>
   <div class="skipgrid">
     <div>
-      <h3>Learn after the core (occasionally asked)</h3>
+      <h3>Extensions of core patterns</h3>
       <ul>
         <li><b>Minimum spanning tree</b> (Kruskal = sort edges + Union-Find; Prim = heap) — e.g. "Min Cost to Connect All Points".</li>
         <li><b>Bellman-Ford</b> — shortest paths when edges can be negative; "Cheapest Flights Within K Stops".</li>
         <li><b>Rolling hash (Rabin-Karp)</b> — fast substring matching.</li>
         <li><b>Bitmask DP</b> — DP where the state is a set of up to ~15 items.</li>
-        <li><b>Segment tree basics</b> — range sums with updates (prefix sums can't handle updates).</li>
+        <li><b>Segment tree basics</b> — range sums with updates (an update can invalidate many prefix sums).</li>
       </ul>
     </div>
     <div>
@@ -480,7 +520,7 @@ pre.code .cm{flex:1 1 14ch;min-width:14ch;white-space:normal}
 </section>
 
 <footer>
-  Self-contained file — works offline, no libraries. Animation pseudocode follows the highlighted steps; C#-style pseudocode and explanations appear alongside it. Full C# practice solutions live in <a href="program.html">program.html</a>.
+  Practice the patterns with <a href="program.html">worked C# problems</a>.
 </footer>
 </main>
 <script>
@@ -1221,8 +1261,7 @@ const ALGOS = [];
    ===================================================================== */
 ALGOS.push({
   id: 'hash-map', sec: 'arrays', title: 'Hash Map Lookup & Counting', must: true, level: 'Easy',
-  idea: 'Instead of comparing every pair of numbers (slow, O(n²)), walk the array once and <b>remember what you have seen</b> in a hash map. Then "have I already seen my partner?" is answered instantly, in O(1).',
-  analogy: 'A coat-check counter: hand in a coat, get a ticket, and later find it instantly — nobody searches every rack.',
+  idea: 'For each value, look up its complement before recording its index. A hit gives two distinct positions. A hash map makes each lookup constant time on average.',
   when: ['"two numbers that add up to…"', '"seen before?" / duplicates', '"count the frequency"', '"group anagrams / items by key"'],
   time: 'O(n)', space: 'O(n)',
   why: ['A hash map finds a key in O(1) on average, so each number costs constant work.', 'We check for the partner <i>before</i> storing the current number, so a number is never paired with itself.'],
@@ -1273,8 +1312,7 @@ for x in items:
 
 ALGOS.push({
   id: 'two-pointers', sec: 'arrays', title: 'Two Pointers', must: true, level: 'Easy',
-  idea: 'On a <b>sorted</b> array, put one finger at each end. If the pair is too small, move the left finger right (to a bigger number); if it is too big, move the right finger left. Every move rules out a whole group of pairs at once.',
-  analogy: 'Two friends walking toward each other along a row of numbered seats until their seat numbers add up to the target.',
+  idea: 'On sorted input, compare the sum at the two ends with the target. If it is too small, discard the left value. If too large, discard the right. Neither discarded value can form a match inside the remaining range.',
   when: ['"sorted array"', '"pair / triplet that sums to…"', '"palindrome"', '"reverse / remove duplicates in place"', '"container with most water"'],
   time: 'O(n)', space: 'O(1)', cx: '+ O(n log n) if you must sort first',
   why: ['If a[L] + a[R] is too small, a[L] cannot work with anyone — R is already its biggest possible partner — so L can safely move on.', 'Each step moves one pointer inward, so there are at most n steps.'],
@@ -1340,14 +1378,13 @@ for i = 0 to n - 3:
 
 ALGOS.push({
   id: 'sliding-window', sec: 'arrays', title: 'Sliding Window', must: true, level: 'Medium',
-  idea: 'Keep a <b>window</b> [L..R] over the array. Grow it by moving R to the right; when the window breaks the rule, shrink it by moving L to the right. Each element enters and leaves the window at most once, so the whole scan is O(n).',
-  analogy: 'A caterpillar crawling along a branch: the front stretches forward, and the back catches up whenever the body gets too long.',
+  idea: 'Keep a set of characters in the current window. Before adding a repeat, remove characters from the left through its previous occurrence. Each character enters and leaves at most once.',
   when: ['"contiguous subarray / substring"', '"longest / shortest … such that"', '"at most K distinct / K changes"', '"window of size k"', '"maximum sum of k in a row"'],
   time: 'O(n)', space: 'O(k)', cx: 'k = items inside the window',
   why: ['L only ever moves forward, so L and R together move at most 2n times.', 'After shrinking, the window is valid again, so measuring it gives a real candidate answer.'],
   oops: ['Shrinking with <code>if</code> instead of <code>while</code> — one step may not fix the window.', 'Measuring the window before it is valid again.'],
   extra: [
-    { t: 'Template: any variable-size window', code:
+    { t: 'Template for a longest valid window', code:
 `L = 0
 for R = 0 to n - 1:
     add a[R] to the window
@@ -1411,8 +1448,7 @@ return best` }],
 
 ALGOS.push({
   id: 'prefix-sum', sec: 'arrays', title: 'Prefix Sum', must: false, level: 'Easy',
-  idea: 'Build a running-total array once: <b>P[k] = sum of the first k numbers</b>. Then the sum of any range nums[i..j] is just <b>P[j+1] − P[i]</b> — one subtraction instead of a loop.',
-  analogy: 'A car\'s odometer: the distance between two towns is the reading at the second town minus the reading at the first.',
+  idea: 'Store the total of the first k numbers at P[k], starting with P[0] = 0. For inclusive endpoints i and j, subtract P[i] from P[j + 1] to cancel the prefix before i.',
   when: ['"sum between index i and j" (many times)', '"subarray sum equals K"', '"number of subarrays whose sum…"', '"product of array except self"'],
   time: 'O(n) to build, O(1) per query', space: 'O(n)',
   why: ['P[j+1] adds up everything through index j; subtracting P[i] removes everything before i, leaving exactly i..j.', 'With a hash map of earlier prefix sums, you can count "sum = K" subarrays in one pass.'],
@@ -1464,8 +1500,7 @@ function rangeSum(P, i, j):            // sum of nums[i..j]
 
 ALGOS.push({
   id: 'binary-search', sec: 'arrays', title: 'Binary Search', must: true, level: 'Easy',
-  idea: 'On sorted data, look at the <b>middle</b>. If it is too small, the answer must be on the right; if too big, on the left. Every guess throws away half — a million items need only about 20 guesses.',
-  analogy: 'The number-guessing game with "higher / lower" hints, or opening a dictionary near the middle and flipping toward your word.',
+  idea: 'Compare the middle value of a sorted range with the target. If it differs, discard the middle and the half that cannot contain a match. A million items take at most 20 comparisons.',
   when: ['"sorted" + "find / search"', '"first / last position of…"', '"minimum speed / capacity that works"', '"rotated sorted array"', '"in O(log n)"'],
   time: 'O(log n)', space: 'O(1)',
   why: ['Because the array is sorted, one comparison tells you which half can still contain the target.', 'Halving each time (n → n/2 → n/4 … → 1) takes about log₂ n steps.'],
@@ -1531,8 +1566,7 @@ return lo                 // the smallest answer that works` }],
 
 ALGOS.push({
   id: 'kadane', sec: 'arrays', title: 'Kadane\'s Algorithm (Maximum Subarray)', must: false, level: 'Medium',
-  idea: 'Walk left to right keeping <b>cur</b> = the best sum of a run that ends right here. At each number choose: <b>extend</b> the run, or <b>start fresh</b> from this number. A negative run only drags you down, so drop it.',
-  analogy: 'A streak counter in a game: if your running score falls below zero, starting over from the next level beats carrying the debt.',
+  idea: 'Keep the best sum ending at this position. A negative previous sum hurts, so restart here. Otherwise extend it. Record the largest sum seen, even when every value is negative.',
   when: ['"maximum sum subarray"', '"largest sum of consecutive…"', '"maximum profit" (its cousin)', '"maximum product subarray" (track the min too)'],
   time: 'O(n)', space: 'O(1)',
   why: ['The best subarray ends somewhere; cur holds the best run ending at each index, so best = the biggest cur ever seen.', 'If cur + x &lt; x, the earlier part is negative and can never help any later run.'],
@@ -1591,8 +1625,7 @@ return best` }],
    ===================================================================== */
 ALGOS.push({
   id: 'merge-sort', sec: 'sorting', title: 'Merge Sort (Divide & Conquer)', must: false, level: 'Medium',
-  idea: '<b>Divide</b>: split the list in half again and again until every piece has one item (one item is already sorted). <b>Conquer</b>: merge sorted pieces back together by repeatedly taking the smaller front item.',
-  analogy: 'Merging two sorted piles of exam papers: always look at the two top papers and take the one with the smaller roll number.',
+  idea: 'Split until each range has one item. Merge sorted ranges by taking the smaller front value, choosing the left one on ties to preserve input order.',
   when: ['"sort a linked list"', '"merge two / K sorted lists or arrays"', '"count inversions / smaller numbers after self"', '"explain a guaranteed O(n log n) sort"'],
   time: 'O(n log n) always', space: 'O(n)', cx: 'stable sort',
   why: ['There are log₂ n levels of splitting, and merging one whole level touches all n items once.', 'Merging two sorted lists only ever compares the two front items, so it is linear.'],
@@ -1678,13 +1711,12 @@ function merge(a, lo, mid, hi):
 
 ALGOS.push({
   id: 'quick-sort', sec: 'sorting', title: 'Quick Sort & Quickselect (Partition)', must: false, level: 'Medium',
-  idea: 'Pick a <b>pivot</b>. <b>Partition</b>: move everything smaller to its left and everything bigger to its right — now the pivot sits in its final spot. Repeat on both sides. <b>Quickselect</b> repeats on only the side that holds the k-th item.',
-  analogy: 'Lining up a class by height: pick one student, send shorter students to the left and taller to the right — that student is now standing in exactly the right place.',
+  idea: 'Partition around a pivot. Smaller values move left and the rest move right. Quicksort sorts both sides. Quickselect continues only on the side containing the desired rank.',
   when: ['"kth largest / smallest element"', '"top K" without a heap (average O(n))', '"sort colors" / three-way partition', '"explain quicksort and its worst case"'],
-  time: 'O(n log n) average, O(n²) worst', space: 'O(log n)', cx: 'Quickselect: O(n) average',
-  why: ['After a partition the pivot never moves again, so each round fixes one item and splits the problem.', 'A random pivot makes the bad O(n²) case (always picking the smallest item) extremely unlikely.'],
+  time: 'O(n log n) average, O(n²) worst', space: 'O(log n) average, O(n) worst stack', cx: 'Quickselect takes O(n) on average, O(n²) worst case',
+  why: ['After a partition the pivot never moves again, so each round fixes one item and splits the problem.', 'Randomizing the pivot helps with ordered input. With all equal keys this two-way partition still removes only one item per call.'],
   oops: ['Always picking the first/last element as pivot on already-sorted input → O(n²). Pick a random pivot.', 'Off-by-one in the partition loop (j must stop before the pivot at hi).'],
-  extra: [{ t: 'Quickselect: k-th smallest (0-based) in O(n) average', p: 'For the k-th <i>largest</i>, look for index n − k.', code:
+  extra: [{ t: 'Quickselect: k-th smallest (0-based) in O(n) average', p: 'For the kth largest with k starting at 1, look for index n − k.', code:
 `function quickSelect(a, k):
     lo = 0;  hi = n - 1
     while true:
@@ -1766,8 +1798,7 @@ function partition(a, lo, hi):
    ===================================================================== */
 ALGOS.push({
   id: 'stack', sec: 'stack', title: 'Stack (Matching Brackets)', must: true, level: 'Easy',
-  idea: 'A stack is <b>Last In, First Out</b>. Push every opening bracket; when a closing bracket arrives it must match the bracket on <b>top</b> — the most recent one still open.',
-  analogy: 'A stack of plates: you can only add or take a plate at the top.',
+  idea: 'Push each opening bracket. A closer must match the latest unmatched opener. Reject an empty stack on a closing bracket or any openers left at the end.',
   when: ['"valid parentheses / brackets"', '"nested" structures', '"undo / backspace"', '"evaluate an expression"', '"decode string" like 3[ab]'],
   time: 'O(n)', space: 'O(n)',
   why: ['The bracket opened most recently must close first — exactly what a stack\'s top gives you.', 'An empty stack at the end means every opening bracket was closed.'],
@@ -1844,8 +1875,7 @@ getMin():
 
 ALGOS.push({
   id: 'monotonic-stack', sec: 'stack', title: 'Monotonic Stack (Next Greater Element)', must: false, level: 'Medium',
-  idea: 'Keep a stack whose values stay in order (here: <b>decreasing</b> from bottom to top). When a new value is bigger than the top, pop — every popped item has just found its <b>next greater</b> element.',
-  analogy: 'People in a queue looking right for someone taller: when a tall person arrives, everyone shorter who was still waiting gets their answer at once.',
+  idea: 'Store indices of days still waiting for warmer weather. Temperatures stay nonincreasing from bottom to top. Each warmer day resolves all strictly cooler days at the top.',
   when: ['"next greater / smaller element"', '"how many days until a warmer day"', '"previous smaller" / "stock span"', '"largest rectangle in histogram"', '"trapping rain water"'],
   time: 'O(n)', space: 'O(n)',
   why: ['Each index is pushed once and popped at most once, so the inner while loop is O(n) in total.', 'Anything still on the stack has not met a bigger value yet — it is still waiting.'],
@@ -1908,8 +1938,7 @@ return answer` }],
    ===================================================================== */
 ALGOS.push({
   id: 'fast-slow', sec: 'list', title: 'Fast & Slow Pointers (Cycle Detection)', must: true, level: 'Easy',
-  idea: 'Move two pointers through the list: the <b>slow</b> one 1 step at a time, the <b>fast</b> one 2 steps. If the list loops, fast eventually laps slow and they meet. If fast reaches the end (null), there is no loop.',
-  analogy: 'A tortoise and a hare running on a track: on a circular track the hare always catches up with the tortoise from behind.',
+  idea: 'Advance slow by one link and fast by two. In a cycle, fast gains one position per turn until they meet. Reaching a null link proves the list ends.',
   when: ['"linked list cycle"', '"middle of the linked list"', '"kth node from the end"', '"find the duplicate number" (array as a list)', '"happy number"'],
   time: 'O(n)', space: 'O(1)',
   why: ['Inside a loop, fast gains exactly one node on slow each step, so the gap closes and they must meet.', 'When fast hits the end of a normal list, slow is exactly halfway — that is how you find the middle.'],
@@ -1974,8 +2003,7 @@ return slow                            // the node where the loop begins` }],
 
 ALGOS.push({
   id: 'reverse-list', sec: 'list', title: 'Reverse a Linked List', must: true, level: 'Easy',
-  idea: 'Walk the list once with three pointers — <b>prev</b>, <b>curr</b>, <b>next</b> — and turn each arrow around. Always save <b>next</b> before flipping, or you lose the rest of the list.',
-  analogy: 'A conga line where each dancer turns to face the person who was behind them, one dancer at a time.',
+  idea: 'Save the next link before pointing the current node backwards. Move the current node to the front of the reversed prefix, then continue from the saved link.',
   when: ['"reverse a linked list"', '"reverse between positions m and n"', '"palindrome linked list"', '"reorder list"', '"reverse nodes in k-group"'],
   time: 'O(n)', space: 'O(1)',
   why: ['After each step, everything up to prev is already reversed and curr is the first node not yet flipped.', 'When curr becomes null, prev is the old tail — the new head.'],
@@ -2036,8 +2064,7 @@ ALGOS.push({
 const TREE_DEFAULT = '8 3 10 1 6 14 4 7 13';
 ALGOS.push({
   id: 'tree-dfs', sec: 'trees', title: 'Tree DFS: Pre-, In- and Post-order', must: true, level: 'Easy',
-  idea: '<b>Depth-First Search</b> goes as deep as possible down one branch before backing up. On a tree it is plain recursion: handle the node and its two subtrees. The only difference between the three orders is <i>when</i> you visit the node: <b>pre</b> = first, <b>in</b> = in the middle, <b>post</b> = last.',
-  analogy: 'Exploring caves: follow one tunnel to its dead end, walk back to the last fork, then try the next tunnel.',
+  idea: 'Recurse through the left and right subtrees. Process the node before both for preorder, between them for inorder, or after both for postorder.',
   when: ['"maximum depth / height"', '"path sum" / "root-to-leaf paths"', '"validate a BST"', '"lowest common ancestor"', '"invert / same / symmetric tree"', '"diameter"'],
   time: 'O(n)', space: 'O(h)', cx: 'h = height of the tree (the call stack)',
   why: ['The call stack remembers the path from the root to where you are, so "backing up" happens automatically when a call returns.', 'Preorder copies/serializes a tree, inorder lists a BST in sorted order, postorder handles children before parents (heights, sizes, deleting).'],
@@ -2120,8 +2147,7 @@ ALGOS.push({
 
 ALGOS.push({
   id: 'tree-bfs', sec: 'trees', title: 'Tree BFS: Level-Order Traversal', must: true, level: 'Easy',
-  idea: '<b>Breadth-First Search</b> visits the tree level by level with a <b>queue</b> (First In, First Out): take a node from the front, add its children to the back. The queue size at the start of a round = how many nodes are on that level.',
-  analogy: 'Ripples in a pond spreading one ring at a time — or a phone tree: you call your friends, then they call theirs.',
+  idea: 'Put the root in a queue. Capture its size at each level and process exactly that many nodes. The children you enqueue form the next level.',
   when: ['"level order traversal"', '"right side view"', '"minimum depth"', '"zigzag order"', '"average of each level"'],
   time: 'O(n)', space: 'O(w)', cx: 'w = the widest level',
   why: ['A queue hands nodes out in the order they were found, so all of level d leaves before level d + 1.', 'Reading the queue size once per round marks exactly where each level ends.'],
@@ -2187,8 +2213,7 @@ ALGOS.push({
 
 ALGOS.push({
   id: 'bst', sec: 'trees', title: 'Binary Search Tree: Search & Insert', must: false, level: 'Easy',
-  idea: 'A BST keeps one promise at every node: <b>everything on the left is smaller, everything on the right is bigger</b>. So finding a value works like binary search — one comparison per level tells you which way to go, and the other side is thrown away.',
-  analogy: 'A choose-your-path game where every fork has a sign: "smaller → left, bigger → right".',
+  idea: 'At each node, smaller keys belong in the left subtree and larger keys in the right. Follow one branch until the key matches or an empty link gives the insertion point.',
   when: ['"binary search tree" in the title', '"kth smallest in a BST"', '"validate BST"', '"lowest common ancestor of a BST"', '"insert / delete / search"'],
   time: 'O(h)', space: 'O(1) iterative', cx: 'h = log n if balanced, n if it is a "stick"',
   why: ['Each comparison discards a whole subtree, so you touch only one node per level.', 'An inorder walk of a BST visits the values in sorted order (see card 13).'],
@@ -2263,8 +2288,7 @@ function insert(node, x):
    ===================================================================== */
 ALGOS.push({
   id: 'heap-topk', sec: 'heap', title: 'Heap / Priority Queue (Top-K)', must: true, level: 'Medium',
-  idea: 'A <b>min-heap</b> always keeps its smallest item on top: peek in O(1), push or pop in O(log n). For "top K", keep a min-heap of size K — its top is the weakest of your K champions, so a newcomer only has to beat that one.',
-  analogy: 'A hospital emergency room: the most urgent patient is always seen next, no matter who arrived first.',
+  idea: 'Keep the largest k values seen so far in a min-heap. Whenever it grows to k + 1, remove the smallest. Once full, its minimum is the kth largest value.',
   when: ['"kth largest / smallest"', '"top K frequent / K closest"', '"merge K sorted lists"', '"median of a data stream" (two heaps)', '"task scheduler / meeting rooms"'],
   time: 'O(n log k)', space: 'O(k)',
   why: ['Every parent ≤ its children, so the minimum is always at the root. Push = add at the bottom and bubble up; pop = move the last item to the top and let it sink.', 'The tree is always complete, so its height is about log₂ n — that is why push and pop are O(log n).'],
@@ -2374,8 +2398,7 @@ const onEdge = (pair, a, b) => pair && ((pair[0] === a && pair[1] === b) || (pai
 
 ALGOS.push({
   id: 'graph-bfs', sec: 'graphs', title: 'Graph BFS (Shortest Path, Unweighted)', must: true, level: 'Medium',
-  idea: 'BFS explores a graph in <b>waves</b> using a <b>queue</b>: first every node 1 step from the start, then every node 2 steps away, and so on. Because of that order, the first time BFS reaches a node is along a <b>shortest path</b> — as long as every edge costs the same.',
-  analogy: 'News spreading through a school: you tell your friends (1 step), they tell their friends (2 steps), and so on.',
+  idea: 'A queue processes vertices in increasing distance from the source. Mark each vertex on enqueue. Its first distance is the fewest edges needed to reach it.',
   when: ['"shortest path / fewest steps" (each move costs 1)', '"minimum moves in a grid or maze"', '"rotting oranges" (many starts at once)', '"word ladder"', '"nearest exit"'],
   time: 'O(V + E)', space: 'O(V)', cx: 'V = nodes, E = edges',
   why: ['The queue finishes every node at distance d before any node at distance d + 1, so distances only ever grow.', 'Marking a node as seen <i>when you add it</i> to the queue stops it from being added twice.'],
@@ -2458,8 +2481,7 @@ while queue is not empty:
 
 ALGOS.push({
   id: 'graph-dfs', sec: 'graphs', title: 'Graph DFS / Flood Fill (Number of Islands)', must: true, level: 'Medium',
-  idea: 'Scan the grid. Whenever you hit land you have not visited, you found a <b>new island</b>: count it, then <b>flood</b> it with DFS — mark the cell and recursively visit its 4 neighbours — so the whole island is marked and never counted again.',
-  analogy: 'The paint-bucket tool in a drawing app: click one pixel and the colour spreads to everything connected to it.',
+  idea: 'Each unvisited land cell starts a new island. Mark it and visit its four land neighbors recursively. The scan then skips the entire connected component.',
   when: ['"number of islands"', '"flood fill"', '"connected regions / components"', '"max area of island"', '"surrounded regions"', '"is there a path?" / "clone graph"'],
   time: 'O(rows × cols)', space: 'O(rows × cols)', cx: 'worst-case recursion depth',
   why: ['Flooding marks every cell of an island the first time we touch it, so each island is counted exactly once.', 'Every cell is visited at most once, so the work is linear in the size of the grid.'],
@@ -2529,8 +2551,7 @@ const TOPO = {
 };
 ALGOS.push({
   id: 'topo-sort', sec: 'graphs', title: 'Topological Sort (Kahn\'s Algorithm)', must: false, level: 'Medium',
-  idea: 'Put tasks in an order where each one comes <b>after everything it depends on</b>. Kahn\'s algorithm counts each node\'s incoming arrows (its <b>in-degree</b>), then repeatedly takes a node with in-degree 0 — nothing is blocking it — outputs it, and deletes its outgoing arrows.',
-  analogy: 'Getting dressed: socks before shoes, shirt before tie. Anything with no unfinished "before" rule can go next.',
+  idea: 'Count incoming edges as unmet dependencies. Start with every unblocked task. Completing one removes its outgoing edges and releases any tasks whose count reaches zero.',
   when: ['"course schedule / prerequisites"', '"build order / task order"', '"dependencies"', '"detect a cycle in a directed graph"', '"alien dictionary"'],
   time: 'O(V + E)', space: 'O(V + E)',
   why: ['A node only enters the queue after all of its prerequisites have been output, so every arrow points forward in the final order.', 'If some nodes never reach in-degree 0, they are waiting on each other in a cycle — no valid order exists.'],
@@ -2613,10 +2634,9 @@ ALGOS.push({
 
 ALGOS.push({
   id: 'union-find', sec: 'graphs', title: 'Union-Find (Disjoint Set Union)', must: false, level: 'Medium',
-  idea: 'Track which items belong to the same <b>group</b>. Each group has a leader (the root). <b>find(x)</b> follows parent arrows up to the leader; <b>union(a, b)</b> makes one leader point to the other. Two tricks — <b>path compression</b> and <b>union by size</b> — make both operations almost O(1).',
-  analogy: 'Friend groups at a new school: every group has a captain. To check if two students are in the same group, ask each of them who their captain is.',
+  idea: 'Follow parent links to find the root of each group. Join smaller groups under larger ones and shorten paths during lookup. Two elements are connected exactly when their roots match.',
   when: ['"are A and B connected?"', '"number of connected components / provinces"', '"redundant connection" (a cycle in an undirected graph)', '"accounts merge" / grouping', '"Kruskal\'s minimum spanning tree"'],
-  time: 'O(α(n)) per operation', space: 'O(n)', cx: 'α(n) ≤ 4 in practice — effectively constant',
+  time: 'O(α(n)) amortized per operation', space: 'O(n)', cx: 'α(n) ≤ 4 in practice — effectively constant',
   why: ['Two items are connected exactly when they have the same leader.', 'Path compression points nodes straight at their leader after a find, and union by size keeps trees shallow — so the trees stay almost flat.'],
   oops: ['Comparing parent[a] == parent[b] instead of find(a) == find(b).', 'Linking a to b directly — always link the two <i>leaders</i> (roots).'],
   extra: [{ t: 'Use it: count connected components / find the redundant edge', code:
@@ -2718,8 +2738,7 @@ const G_DIJ = {
 };
 ALGOS.push({
   id: 'dijkstra', sec: 'graphs', title: 'Dijkstra (Weighted Shortest Path)', must: false, level: 'Medium',
-  idea: 'Dijkstra is BFS for <b>weighted</b> graphs. Keep a min-heap of (distance, node). Always expand the <b>closest unfinished node</b> next, and try to improve its neighbours ("relax" each edge). The first time a node is popped, its distance is final.',
-  analogy: 'A GPS app finding the fastest route: it grows the set of places it knows the best time to, nearest first.',
+  idea: 'For nonnegative weights, take the nearest unfinished vertex from a min-heap. Try improving each neighbor through it. Skip queue entries whose distance is already outdated.',
   when: ['"shortest / cheapest path" with costs or times', '"network delay time"', '"path with minimum effort"', '"weighted graph" with no negative weights'],
   time: 'O((V + E) log V)', space: 'O(V + E)',
   why: ['With no negative edges, the closest unfinished node can never be improved later — any other route to it passes through something at least as far.', 'Old heap entries are not deleted; we just skip an entry that is bigger than the known distance ("lazy deletion").'],
@@ -2814,8 +2833,7 @@ if newDist < dist[next]:
    ===================================================================== */
 ALGOS.push({
   id: 'backtracking', sec: 'backtrack', title: 'Backtracking (Subsets, Permutations, Combinations)', must: true, level: 'Medium',
-  idea: 'Build answers one choice at a time: <b>choose</b> an option, <b>explore</b> everything that can follow it (recursion), then <b>un-choose</b> it (backtrack) and try the next option. It is DFS over a tree of decisions.',
-  analogy: 'Trying outfits: pick a shirt, try every pair of trousers with it, then put the shirt back and pick the next one.',
+  idea: 'Build one path at a time. Choose a value, explore the remaining choices, then undo the choice before trying the next branch. Copy each finished answer so later changes leave it intact.',
   when: ['"all subsets / combinations / permutations"', '"generate every…"', '"combination sum"', '"N-Queens" / "Sudoku"', '"word search" in a grid', '"generate parentheses"'],
   time: 'O(2ⁿ · n) subsets', space: 'O(n) recursion', cx: 'permutations: O(n! · n)',
   why: ['Each node of the decision tree is one partial answer, and the recursion visits every node exactly once.', 'Un-choosing restores the exact previous state, so one shared <code>path</code> list serves every branch.'],
@@ -2898,8 +2916,7 @@ ALGOS.push({
    ===================================================================== */
 ALGOS.push({
   id: 'dp-1d', sec: 'dp', title: 'Dynamic Programming 1D (House Robber)', must: true, level: 'Medium',
-  idea: '<b>Dynamic Programming</b> = break a problem into smaller versions of itself, solve each one <b>once</b>, and store the answers in a table so bigger answers are built from smaller ones. Recipe: 1) define dp[i] in words, 2) write the choice (recurrence), 3) set the base cases, 4) fill the table in order.',
-  analogy: 'Climbing stairs and writing on each step how many ways there were to reach it — the next step just adds the two numbers below, no recounting.',
+  idea: 'Let dp[i] be the best total through house i. Skipping it keeps dp[i − 1]. Taking it adds its value to dp[i − 2] because the previous house is off limits. Keep the larger total.',
   when: ['"number of ways to…"', '"minimum cost / maximum profit"', '"can you reach / make…"', '"no two adjacent"', '"longest increasing subsequence"', 'a recursion that repeats the same calls'],
   time: 'O(n)', space: 'O(n)', cx: 'O(1) by keeping only the last two values',
   why: ['dp[i] only needs dp[i − 1] and dp[i − 2], which are already filled when you reach i.', 'Each sub-answer is computed once; plain recursion would recompute the same calls exponentially many times.'],
@@ -2931,7 +2948,7 @@ return dp[amount]   (or -1 if it is still infinity)` }],
 `function rob(houses):
     // dp[i] = most money from houses 0..i (never two neighbours)
     dp[0] = houses[0]
-    dp[1] = max(houses[0], houses[1])
+    if n > 1: dp[1] = max(houses[0], houses[1])
     for i = 2 to n - 1:
         skip = dp[i - 1]                // don't rob house i
         take = dp[i - 2] + houses[i]    // rob i, so skip house i - 1
@@ -2975,8 +2992,7 @@ return dp[amount]   (or -1 if it is still infinity)` }],
 
 ALGOS.push({
   id: 'dp-2d', sec: 'dp', title: 'Dynamic Programming 2D (Longest Common Subsequence)', must: false, level: 'Medium',
-  idea: 'When a sub-problem needs <b>two</b> numbers to describe it — a position in each of two strings, or a row and a column — the memory becomes a <b>2D table</b>. Each cell is built from neighbours you already know: the cell above, the cell to the left, and the top-left diagonal.',
-  analogy: 'A multiplication table: once the row and column headers are set, every cell can be filled from cells you already know.',
+  idea: 'Let dp[i][j] be the longest common subsequence length for prefixes of lengths i and j. Matching final letters extend the diagonal by one. Otherwise keep the better of dropping one final letter from either prefix.',
   when: ['"two strings" — common subsequence, edit distance', '"grid paths" — unique paths, minimum path sum', '"knapsack" — items × capacity', '"interleaving / matching strings"'],
   time: 'O(m × n)', space: 'O(m × n)', cx: 'often O(n) by keeping one row',
   why: ['dp[i][j] depends only on cells above, left and up-left, which are already filled when you go row by row.', 'Matching letters extend the best answer of both shorter prefixes (diagonal + 1); otherwise drop a letter from one string (best of top / left).'],
@@ -3058,11 +3074,10 @@ return dp[W]` }],
    ===================================================================== */
 ALGOS.push({
   id: 'intervals', sec: 'greedy', title: 'Merge Intervals (Sort + Sweep)', must: true, level: 'Medium',
-  idea: 'Sort the intervals by <b>start</b>. Then walk left to right: each interval either <b>overlaps</b> the last merged block (stretch the block\'s end) or starts after it (begin a new block). Thanks to the sort, you only ever compare with the last block.',
-  analogy: 'Tidying a messy calendar into busy blocks: line the meetings up by start time and glue together any that overlap.',
+  idea: 'Sort closed intervals by start. If the next start is at or before the current end, keep the larger end. Otherwise close the current block and start another.',
   when: ['"merge overlapping intervals"', '"insert an interval"', '"meeting rooms" (attend all? how many rooms?)', '"non-overlapping intervals" (remove the fewest)', '"minimum arrows to burst balloons"'],
   time: 'O(n log n)', space: 'O(n)', cx: 'the sort dominates',
-  why: ['After sorting, anything that overlaps the current block must start before the block ends — and it can only be the next interval in line.', 'Taking max(end) correctly handles an interval sitting completely inside the block.'],
+  why: ['If the next start is beyond this block, every later start is too. The block is complete.', 'Taking max(end) correctly handles an interval sitting completely inside the block.'],
   oops: ['Forgetting to sort first.', 'Setting end = the new end instead of <b>max</b>(old end, new end) — [1,10] followed by [2,3] would wrongly shrink.'],
   extra: [{ t: 'Variation: how many meeting rooms? (sweep starts and ends)', code:
 `starts = all start times, sorted;  ends = all end times, sorted
@@ -3120,8 +3135,7 @@ return best` }],
 
 ALGOS.push({
   id: 'greedy', sec: 'greedy', title: 'Greedy (Jump Game)', must: false, level: 'Medium',
-  idea: 'A <b>greedy</b> algorithm makes the choice that looks best <i>right now</i> and never goes back. It is only correct when you can argue that the local best choice never hurts the final answer. In Jump Game you simply track the <b>farthest index reachable</b> so far.',
-  analogy: 'Crossing a river on stepping stones: instead of planning every route, keep track of the farthest stone you could reach from any stone you have stood on.',
+  idea: 'Track the farthest reachable index. From any reachable position, extend that limit using its maximum jump. If the next index is beyond the limit, no earlier jump can cross the gap.',
   when: ['"can you reach the end?"', '"minimum number of jumps"', '"gas station"', '"partition labels"', '"assign cookies / boats to save people"', 'interval scheduling (pick the earliest end)'],
   time: 'O(n)', space: 'O(1)',
   why: ['Every index up to farthest is reachable, so as long as i ≤ farthest you are standing somewhere real.', 'If i passes farthest, no earlier position can jump over the gap — you are stuck for good.'],
@@ -3183,8 +3197,7 @@ return jumps` }],
    ===================================================================== */
 ALGOS.push({
   id: 'trie', sec: 'more', title: 'Trie (Prefix Tree)', must: false, level: 'Medium',
-  idea: 'A tree where every edge is a <b>letter</b>. Words that start the same share the same path from the root, and a node is marked when a word ends there. Looking up a word or prefix costs O(length of the word) — no matter how many words are stored.',
-  analogy: 'Phone autocomplete: type "ca" and it already knows every word down that branch — car, card, care, cat.',
+  idea: 'Follow one edge per letter. Words share their common prefix. Reaching a node proves the prefix exists, while an exact match also needs the end-of-word flag.',
   when: ['"implement a trie / prefix tree"', '"startsWith" / "autocomplete"', '"word dictionary with . wildcards"', '"word search II" (many words)', '"replace words" / "longest common prefix"'],
   time: 'O(L) per insert / lookup', space: 'O(total letters)', cx: 'L = length of the word',
   why: ['Each step follows exactly one letter, so the work depends only on the length of the word.', 'Shared prefixes are stored once, so "all words starting with…" is simply everything below one node.'],
@@ -3276,11 +3289,10 @@ function startsWith(root, prefix):
 
 ALGOS.push({
   id: 'bits', sec: 'more', title: 'Bit Tricks (XOR and friends)', must: false, level: 'Easy',
-  idea: 'Some problems have a slick answer using the binary form of numbers. The star example is <b>XOR (^)</b>: <b>a ^ a = 0</b> and <b>a ^ 0 = a</b>, so XOR-ing a list where every number appears twice except one leaves exactly that one number.',
-  analogy: 'A drawer of socks where every sock has a twin except one: remove the pairs and the lonely sock is what remains.',
+  idea: 'XOR each value into a running total starting at zero. Equal pairs cancel because a ^ a = 0. With exactly one odd-frequency value, that value remains.',
   when: ['"every element appears twice except one"', '"without extra memory"', '"missing number" in 0..n', '"is it a power of two?"', '"count the 1 bits"', '"subsets as bitmasks"'],
   time: 'O(n)', space: 'O(1)',
-  why: ['XOR works bit by bit: a bit flips each time it meets a 1, so a pair flips it twice and it returns to 0.', 'Order does not matter (XOR is commutative), so pairs cancel even when they are far apart.'],
+  why: ['XOR works bit by bit: a bit flips each time it meets a 1, so a pair flips it twice and restores its previous value.', 'Order does not matter (XOR is commutative), so pairs cancel even when they are far apart.'],
   oops: ['Reading ^ as "power" — in C#, Java, JavaScript and Python it means XOR.', 'Missing brackets: write <code>(n &amp; (n − 1)) == 0</code>, because == binds tighter than &amp; in C-style languages.'],
   extra: [{ t: 'Other bit tricks worth knowing', code:
 `isPowerOfTwo(n):  return n > 0 and (n AND (n - 1)) == 0
@@ -3314,7 +3326,7 @@ missingNumber(nums holding 0..n with one gap):
     };
     F.add(2, 'Start with x = 0. XOR compares the bits column by column: <b>1 if they differ, 0 if they are the same</b>.', S());
     for (i = 0; i < nums.length; i++) {
-      const prev = x, again = nums.slice(0, i).indexOf(nums[i]) >= 0;
+      const prev = x, again = nums.slice(0, i).filter(v => v === nums[i]).length % 2 === 1;
       x ^= nums[i]; cls = { [i]: 'cur' };
       F.add([3, 4], prev + ' XOR ' + nums[i] + ' = <b>' + x + '</b> (' + bits(prev).join('') + ' ^ ' + bits(nums[i]).join('') + ' = ' + bits(x).join('') + ')' + (again ? ' — ' + nums[i] + ' appeared before, so its bits cancel out.' : '.'), S());
     }
@@ -3322,7 +3334,7 @@ missingNumber(nums holding 0..n with one gap):
     nums.forEach(v => { count[v] = (count[v] || 0) + 1; });
     const odd = Object.keys(count).filter(v => count[v] % 2 === 1);
     i = nums.length; cls = {};
-    F.add(5, odd.length === 1 ? 'Every pair cancelled itself out. The number without a partner is <b>' + x + '</b>.' : 'x = <b>' + x + '</b> is the XOR of everything. (The trick needs every number twice except exactly one — your input has ' + odd.length + ' unpaired values.)', S());
+    F.add(5, odd.length === 1 ? 'Every pair cancelled itself out. The number without a partner is <b>' + x + '</b>.' : 'x = <b>' + x + '</b> is the XOR of everything. (A unique result needs exactly one value with an odd count — your input has ' + odd.length + ' unpaired values.)', S());
     return F.list;
   }
 });
@@ -3445,7 +3457,7 @@ const BEGINNER_NOTES = {
     steps: ['Push each opening bracket onto the stack.', 'For a closing bracket, fail if the stack is empty or its top does not match.', 'Pop the matching opening bracket.', 'At the end, the stack must be empty.']
   },
   'monotonic-stack': {
-    goal: 'Find the next greater value for each item without comparing it to every later item.',
+    goal: 'Find the number of days until the next strictly warmer temperature. Use zero if none exists.',
     tools: ['Stack of indices: remembers which positions are still waiting for a warmer or larger value; indices also let us calculate the distance.', 'Decreasing order in the stack: a new larger value can answer and remove the smaller values waiting below it.'],
     assumptions: 'The example requires strictly warmer temperatures, so it uses > rather than >=. Items left in the stack have no later greater value and keep the default answer.',
     steps: ['Scan values from left to right.', 'While the current value is greater than the value at the top index, pop that index and record the distance to today.', 'Push the current index because it may need a future answer.', 'Anything never popped has no next greater value.']
@@ -3555,7 +3567,7 @@ const BEGINNER_NOTES = {
   'bits': {
     goal: 'Find the number that appears once when every other number appears exactly twice.',
     tools: ['One accumulator x: XOR each value into it; equal pairs cancel because a XOR a equals zero, and zero XOR a leaves a.', 'No map or set is needed, so extra space stays constant.'],
-    assumptions: 'This shortcut requires exactly one unpaired value and every other value appearing exactly twice. If counts differ, XOR may combine several values into an unrelated answer.',
+    assumptions: 'The usual input has one singleton and pairs. More generally, every even count cancels. Multiple odd counts can combine into an unrelated answer.',
     steps: ['Start x at zero.', 'XOR each number into x; repeated pairs cancel regardless of their positions.', 'Return the one value left in x.']
   }
 };
@@ -3563,12 +3575,12 @@ const BEGINNER_NOTES = {
 // These examples use ordinary C# syntax where practical; named helpers and node types
 // describe the small building blocks supplied by the problem rather than a full program.
 const CSHARP = {
-  'hash-map': `var seen = new Dictionary<int, int>();\nfor (int i = 0; i < nums.Length; i++) {\n    if (seen.TryGetValue(target - nums[i], out int j)) return new[] { j, i };\n    seen[nums[i]] = i;\n}\nreturn Array.Empty<int>(); // no pair`,
+  'hash-map': `var seen = new Dictionary<long, int>();\nfor (int i = 0; i < nums.Length; i++) {\n    if (seen.TryGetValue((long)target - nums[i], out int j)) return new[] { j, i };\n    seen[nums[i]] = i;\n}\nreturn Array.Empty<int>(); // no pair`,
   'two-pointers': `int left = 0, right = sorted.Length - 1;\nwhile (left < right) {\n    long sum = (long)sorted[left] + sorted[right];\n    if (sum == target) return new[] { left, right };\n    if (sum < target) left++; else right--;\n}\nreturn Array.Empty<int>();`,
   'sliding-window': `var seen = new HashSet<char>();\nint left = 0, best = 0;\nfor (int right = 0; right < s.Length; right++) {\n    while (seen.Contains(s[right])) seen.Remove(s[left++]);\n    seen.Add(s[right]);\n    best = Math.Max(best, right - left + 1);\n}\nreturn best;`,
   'prefix-sum': `long[] prefix = new long[nums.Length + 1];\nfor (int i = 0; i < nums.Length; i++)\n    prefix[i + 1] = prefix[i] + nums[i];\n// Sum of the inclusive range [left, right]:\nreturn prefix[right + 1] - prefix[left];`,
   'binary-search': `int lo = 0, hi = sorted.Length - 1;\nwhile (lo <= hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (sorted[mid] == target) return mid;\n    if (sorted[mid] < target) lo = mid + 1; else hi = mid - 1;\n}\nreturn -1;`,
-  'kadane': `// nums is nonempty; use long if sums may exceed int.\nint current = nums[0], best = nums[0];\nfor (int i = 1; i < nums.Length; i++) {\n    current = Math.Max(nums[i], current + nums[i]);\n    best = Math.Max(best, current);\n}\nreturn best;`,
+  'kadane': `// nums is nonempty; use long if sums may exceed int.\nlong current = nums[0], best = nums[0];\nfor (int i = 1; i < nums.Length; i++) {\n    current = Math.Max(nums[i], current + nums[i]);\n    best = Math.Max(best, current);\n}\nreturn best;`,
   'merge-sort': `void Sort(int[] a, int lo, int hi) {\n    if (lo >= hi) return;\n    int mid = lo + (hi - lo) / 2;\n    Sort(a, lo, mid); Sort(a, mid + 1, hi);\n    Merge(a, lo, mid, hi); // merge the two sorted ranges into a temporary buffer\n}`,
   'quick-sort': `void Sort(int[] a, int lo, int hi) {\n    if (lo >= hi) return;\n    int p = Partition(a, lo, hi); // move smaller values left of pivot\n    Sort(a, lo, p - 1);\n    Sort(a, p + 1, hi);\n}`,
   'stack': `var stack = new Stack<char>();\nforeach (char ch in s) {\n    if (ch == '(' || ch == '[' || ch == '{') stack.Push(ch);\n    else if (stack.Count == 0 || !Matches(stack.Pop(), ch)) return false;\n}\nreturn stack.Count == 0; // Matches tests (), [] or {}`,
@@ -3576,7 +3588,7 @@ const CSHARP = {
   'fast-slow': `var slow = head; var fast = head;\nwhile (fast != null && fast.next != null) {\n    slow = slow.next; fast = fast.next.next;\n    if (slow == fast) return true;\n}\nreturn false;`,
   'reverse-list': `Node prev = null, current = head;\nwhile (current != null) {\n    Node next = current.next;\n    current.next = prev;\n    prev = current; current = next;\n}\nreturn prev;`,
   'tree-dfs': `void Visit(Node node) {\n    if (node == null) return;\n    // Preorder: process node here.\n    Visit(node.left);\n    // Inorder: process node here.\n    Visit(node.right);\n    // Postorder: process node here.\n}`,
-  'tree-bfs': `if (root == null) return result;\nvar queue = new Queue<Node>(); queue.Enqueue(root);\nwhile (queue.Count > 0) {\n    int size = queue.Count; var level = new List<int>();\n    for (int i = 0; i < size; i++) {\n        Node node = queue.Dequeue(); level.Add(node.value);\n        if (node.left != null) queue.Enqueue(node.left);\n        if (node.right != null) queue.Enqueue(node.right);\n    }\n    result.Add(level);\n}\nreturn result; // result is a list of levels`,
+  'tree-bfs': `var result = new List<List<int>>();\nif (root == null) return result;\nvar queue = new Queue<Node>(); queue.Enqueue(root);\nwhile (queue.Count > 0) {\n    int size = queue.Count; var level = new List<int>();\n    for (int i = 0; i < size; i++) {\n        Node node = queue.Dequeue(); level.Add(node.value);\n        if (node.left != null) queue.Enqueue(node.left);\n        if (node.right != null) queue.Enqueue(node.right);\n    }\n    result.Add(level);\n}\nreturn result; // result is a list of levels`,
   'bst': `while (node != null) {\n    if (x == node.value) return node;\n    node = x < node.value ? node.left : node.right;\n}\nreturn null;`,
   'heap-topk': `// Assume 1 <= k <= nums.Length.\nvar heap = new PriorityQueue<int, int>();\nforeach (int x in nums) {\n    heap.Enqueue(x, x);\n    if (heap.Count > k) heap.Dequeue();\n}\nreturn heap.Peek();`,
   'graph-bfs': `var dist = new Dictionary<int, int> { [start] = 0 };\nvar queue = new Queue<int>(); queue.Enqueue(start);\nwhile (queue.Count > 0) {\n    int node = queue.Dequeue();\n    foreach (int next in graph[node]) {\n        if (dist.ContainsKey(next)) continue;\n        dist[next] = dist[node] + 1; queue.Enqueue(next);\n    }\n}\nreturn dist;`,
@@ -3588,7 +3600,7 @@ const CSHARP = {
   'dp-1d': `// Houses contain nonnegative values; prev2/prev1 are best answers so far.\nint prev2 = 0, prev1 = 0;\nforeach (int value in houses) {\n    int best = Math.Max(prev1, prev2 + value);\n    prev2 = prev1; prev1 = best;\n}\nreturn prev1;`,
   'dp-2d': `int[,] dp = new int[a.Length + 1, b.Length + 1];\nfor (int i = 1; i <= a.Length; i++)\n    for (int j = 1; j <= b.Length; j++)\n        dp[i,j] = a[i-1] == b[j-1] ? dp[i-1,j-1] + 1 : Math.Max(dp[i-1,j], dp[i,j-1]);\nreturn dp[a.Length,b.Length];`,
   'intervals': `var merged = new List<int[]>();\nforeach (var x in intervals.OrderBy(x => x[0])) {\n    if (merged.Count == 0 || merged[^1][1] < x[0]) merged.Add(new[] { x[0], x[1] });\n    else merged[^1][1] = Math.Max(merged[^1][1], x[1]);\n}\nreturn merged;`,
-  'greedy': `int farthest = 0;\nfor (int i = 0; i < nums.Length; i++) {\n    if (i > farthest) return false;\n    farthest = Math.Max(farthest, i + nums[i]);\n}\nreturn true; // empty input is treated as reachable`,
+  'greedy': `long farthest = 0;\nfor (int i = 0; i < nums.Length; i++) {\n    if (i > farthest) return false;\n    farthest = Math.Max(farthest, (long)i + nums[i]);\n}\nreturn true; // empty input is treated as reachable`,
   'trie': `// Each Node has Dictionary<char, Node> children and bool isWord.\nvoid Insert(Node root, string word) {\n    Node node = root;\n    foreach (char ch in word) {\n        if (!node.children.ContainsKey(ch)) node.children[ch] = new Node();\n        node = node.children[ch];\n    }\n    node.isWord = true;\n}`,
   'bits': `int single = 0;\nforeach (int x in nums) single ^= x;\nreturn single; // valid when every other number occurs exactly twice`
 };
@@ -3598,21 +3610,20 @@ function cardHTML(a, num) {
   const extra = (a.extra || []).map(x => '<details class="fold"><summary>' + x.t + '</summary><div class="fold-body">' +
     (x.p ? '<p>' + x.p + '</p>' : '') + (x.code ? '<pre><code>' + hlBlock(x.code) + '</code></pre>' : '') + '</div></details>').join('');
   const note = BEGINNER_NOTES[a.id];
-  const beginner = '<section class="beginner"><h3>Key points: what we use and why</h3>' +
+  const beginner = '<details class="fold"><summary>Assumptions and walkthrough</summary><div class="fold-body">' +
     '<p><strong>Goal:</strong> ' + esc(note.goal) + '</p>' +
     '<h4>Tools and their purpose</h4><ul>' + note.tools.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
     '<p><strong>Assumptions to check:</strong> ' + esc(note.assumptions) + '</p>' +
-    '<h4>Walk-through</h4><ol>' + note.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></section>';
+    '<h4>Walk-through</h4><ol>' + note.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div></details>';
   return '<details class="card" data-id="' + a.id + '" id="algo-' + a.id + '">' +
     '<summary><span class="num">' + num + '</span>' + esc(a.title) + badges +
     '<label class="done-box"><input type="checkbox" class="done" aria-label="mark as done">Done</label></summary>' +
     '<div class="inner">' +
-      '<p class="idea"><strong>The idea:</strong> ' + a.idea + '</p>' +
-      beginner +
-      '<p class="analogy"><strong>Think of it like:</strong> ' + a.analogy + '</p>' +
-      '<div class="clues"><span class="lab">Use it when the problem says:</span>' + a.when.map(c => '<span class="clue">' + c + '</span>').join('') + '</div>' +
+      '<p class="idea">' + a.idea + '</p>' +
       '<div class="viz" data-algo="' + a.id + '"><div class="viz-ph">Loading the animation…</div></div>' +
-      '<details class="fold"><summary>C#-style pseudocode</summary><div class="fold-body"><p>Use this as an interview template. Node types, input variables and any named helpers are supplied by the problem; snippets are not complete standalone programs.</p><pre><code>' + hlBlock(CSHARP[a.id]) + '</code></pre></div></details>' +
+      beginner +
+      '<div class="clues"><span class="lab">Clues</span>' + a.when.map(c => '<span class="clue">' + c + '</span>').join('') + '</div>' +
+      '<details class="fold"><summary>C#-style pseudocode</summary><div class="fold-body"><p>Assumes the stated inputs, node types and named helpers.</p><pre><code>' + hlBlock(CSHARP[a.id]) + '</code></pre></div></details>' +
       '<div class="complexity"><span>Time: ' + a.time + '</span><span>Space: ' + a.space + '</span>' + (a.cx ? '<span>' + a.cx + '</span>' : '') + '</div>' +
       '<div class="two"><div><h4>Why it works</h4><ul>' + a.why.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' +
       '<div><h4>Common mistakes</h4><ul>' + a.oops.map(x => '<li>' + x + '</li>').join('') + '</ul></div></div>' +
@@ -3658,23 +3669,40 @@ cards.forEach(card => {
 });
 
 const search = document.getElementById('search');
-search.addEventListener('input', () => {
-  const q = search.value.trim().toLowerCase();
-  cards.forEach(c => { c.style.display = !q || c.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none'; });
-  document.querySelectorAll('section.topic').forEach(s => {
-    if (!s.querySelector('.cards')) return;
-    const any = Array.from(s.querySelectorAll('details.card')).some(c => c.style.display !== 'none');
-    s.style.display = any || !q ? '' : 'none';
+const sections = document.querySelectorAll('section.topic');
+  const studyCards = document.querySelectorAll('details.card');
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
+    studyCards.forEach(card => {
+      card.hidden = !card.textContent.toLowerCase().includes(query);
+      if (!card.hidden) matches++;
+      else card.querySelector(".viz").player?.pause();
+    });
+    sections.forEach(section => {
+      section.hidden = !!query && !section.querySelector('details.card:not([hidden])');
+    });
+    document.querySelectorAll('#chips a').forEach(link => {
+      link.hidden = document.getElementById(link.hash.slice(1)).hidden;
+    });
+    document.getElementById('noResults').hidden = matches > 0;
   });
-});
-document.getElementById('expandAll').addEventListener('click', () => cards.forEach(c => { c.open = true; }));
-document.getElementById('collapseAll').addEventListener('click', () => cards.forEach(c => { c.open = false; }));
+  document.getElementById('expandAll').addEventListener('click', () => {
+    studyCards.forEach(card => { if (!card.hidden) card.open = true; });
+  });
+  document.getElementById('collapseAll').addEventListener('click', () => {
+    studyCards.forEach(card => { card.open = false; });
+  });
 
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
   const t = a && document.getElementById(a.getAttribute('href').slice(1));
   if (!t) return;
   e.preventDefault();
+  if (t.hidden || t.closest('section[hidden]')) {
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+  }
   if (t.matches('details.card')) t.open = true;
   t.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
   try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) { /* e.g. opened from a data: URL */ }

@@ -7,11 +7,10 @@
   <title>Range Queries — Fenwick & Segment Trees</title>
   <style>
     :root {
-      --bg:#f7f9fc; --panel:#fff; --ink:#172033; --muted:#617086; --line:#dbe3ef;
-      --blue:#2563eb; --green:#12805c; --orange:#b95d05; --red:#b42318; --violet:#6d28d9;
-      --soft-blue:#e8f0ff; --soft-green:#e8f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
-      --code:#0f172a; --shadow:0 10px 30px rgba(18,31,54,.07)
-    }
+      --bg:#f8f8fc; --panel:#fff; --ink:#191932; --muted:#596078; --line:#dfdfeb;
+      --blue:#5140bc; --green:#067056; --orange:#995007; --red:#b42318; --violet:#6d28d9;
+      --soft-blue:#eeedff; --soft-green:#e1f7ef; --soft-orange:#fff3e2; --soft-red:#fff0ed; --soft-violet:#f1e9ff;
+      --code:#1b1b33; --shadow:none}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
     a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
@@ -63,13 +62,40 @@
     .node-box.cover .box{border-color:var(--violet);background:var(--soft-violet)}
     footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
     @media(max-width:760px){.two{grid-template-columns:1fr}.shell{padding:18px 14px 60px}.array-diagram{overflow-x:auto}.node-box{min-width:46px}}
-  </style>
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
+</style>
 </head>
 <body>
 <div class="shell">
-  <div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="interview-questions.html">Interview questions</a> · <a href="question-tracker.html">Tracker</a></div>
+  <div class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="algorithms.html">Algorithms</a> <a href="interview-questions.html">Interview questions</a> <a href="question-tracker.html">Tracker</a></div>
   <h1>Range Queries &amp; Updates</h1>
-  <p class="subtitle">Advanced interview revision: choose among prefix sums, Fenwick trees, and segment trees, then get indexing and state transitions right.</p>
+  <p class="subtitle">How often do values change between queries? That determines whether a prefix array or a tree saves work.</p>
   <nav class="chips">
     <a href="#choice">Choice</a><a href="#prefix">Prefix sums</a><a href="#fenwick">Fenwick tree</a>
     <a href="#segment">Segment tree</a><a href="#range">Range updates</a><a href="#pitfalls">Pitfalls</a>
@@ -84,12 +110,11 @@
         <tr><td>No updates, range sum</td><td><strong>Best</strong>: O(n) build, O(1) query</td><td>Works; unnecessary</td><td>Works; unnecessary</td></tr>
         <tr><td>Point update + prefix/range sum</td><td>O(n) update</td><td><strong>Best short answer</strong>: O(log n)</td><td>O(log n)</td></tr>
         <tr><td>Point update + range min/max/gcd</td><td>No</td><td>Usually no</td><td><strong>Best</strong>: O(log n)</td></tr>
-        <tr><td>Range add/set + range sum</td><td>Only if static per block/2D diff strategy</td><td>Two BITs for range add + point query, or range add/range sum with 2 BITs</td><td><strong>Lazy propagation</strong></td></tr>
+        <tr><td>Range add/set + range sum</td><td>Rebuild after changes</td><td>Two BITs support range addition and range sums. Assignment needs a different approach.</td><td><strong>Lazy propagation</strong></td></tr>
         <tr><td>Range chmin / chmax / composite query</td><td>No</td><td>No</td><td>Segment tree / special lazy structure</td></tr>
-        <tr><td>Memory sensitivity</td><td>O(n) extra</td><td>O(n)</td><td>O(4n) array, or O(n) iterative if fixed size</td></tr>
+        <tr><td>Memory sensitivity</td><td>O(n) extra</td><td>O(n)</td><td>O(n), typically 4n slots for recursion</td></tr>
       </table>
     </div>
-    <div class="callout"><strong>Interview shortcut:</strong> only sum or prefix: Fenwick. arbitrary associative range operation or range updates: segment tree. static array: prefix sums or sparse-table-like preprocessing, with different query tradeoffs.</div>
   </section>
 
   <section class="topic" id="prefix">
@@ -103,7 +128,7 @@ index         0  1  2  3  4
 prefix P     [0, 3, 4, 8, 9,14]
 index         0  1  2  3  4  5
 
-sum(1..3) = P[4] - P[1] = 8 - 3 = 5
+sum(1..3) = P[4] - P[1] = 9 - 3 = 6
                  ^        ^
                  end+1    start</pre></div>
         <pre><code>long[] prefix = new long[a.Length + 1];
@@ -129,10 +154,12 @@ long RangeSum(int l, int r)
       <div class="inner">
         <div class="diagram">
           <pre>i (1-based):  1  2  3  4  5  6  7  8
-tree[i]:      3  4  4  9  5  6  11 20
+value[i]:     3  1  4  1  5  9  2  6
+tree[i]:      3  4  4  9  5 14  2 31
 
 Add to i: i += i &amp; -i (move parent)
-Prefix 7: i -= i &amp; -i (move toward 1)</pre>
+Prefix 7: i -= i &amp; -i (7 → 6 → 4 → 0)
+Sum = tree[7] + tree[6] + tree[4] = 25</pre>
         </div>
         <pre><code>public sealed class Fenwick
 {
@@ -180,8 +207,8 @@ Prefix 7: i -= i &amp; -i (move toward 1)</pre>
     <details class="card">
       <summary><span class="num">3.2</span> Range add, range sum with two Fenwick trees</summary>
       <div class="inner">
-        <p>Let <code>rangeAdd(l,r,delta)</code> use difference constraints; maintain <code>bit1</code> and <code>bit2</code> so prefix sum of the resulting array is:</p>
-        <p><code>Prefix(bit1, i) * i - Prefix(bit2, i)</code>, where both prefix queries and <code>i</code> are 1-based.</p>
+        <p>Store differences in <code>b1</code> and each difference times its index minus one in <code>b2</code>. A change at position j contributes to i − j + 1 terms of prefix i.</p>
+        <p><code>Prefix(b1, i) * i - Prefix(b2, i)</code>, where both prefix queries and <code>i</code> are 1-based.</p>
         <pre><code>public sealed class RangeFenwick
 {
     private readonly long[] b1;
@@ -225,11 +252,8 @@ Prefix 7: i -= i &amp; -i (move toward 1)</pre>
     {
         if (i &lt; 0 || i &gt;= b1.Length)
             throw new ArgumentOutOfRangeException(nameof(i));
-        return deltaPrefix(b1, i) * i - Prefix(b2, i);
+        return Prefix(b1, i) * i - Prefix(b2, i);
     }
-
-    private static long deltaPrefix(long[] bit, int i)
-        =&gt; Prefix(bit, i);
 
     // Sum of inclusive 1-based [l, r].
     public long RangeSum(int l, int r)
@@ -255,10 +279,10 @@ Prefix 7: i -= i &amp; -i (move toward 1)</pre>
         /      \                 /      \
  [0,2)=4  [2,4)=6      [4,6)=11  [6,8)=15
 
-Query [2,6): visit [2,4) and [4,6), if those nodes are fully covered.</pre>
+Query [2,6): [2,4) and [4,6) cover the query exactly. Sum = 6 + 11 = 17.</pre>
     </div>
 
-    <details class="card" open>
+    <details class="card">
       <summary><span class="num">4.1</span> Recursive segment tree for point update and range sum</summary>
       <div class="inner">
         <pre><code>public sealed class SegmentTree
@@ -327,7 +351,7 @@ Query [2,6): visit [2,4) and [4,6), if those nodes are fully covered.</pre>
             <h3>Iterative, power-of-two size</h3>
             <p>Store leaves at <code>size</code>; parent is <code>node / 2</code>. Call <code>Build</code> before querying or updating. For half-open queries, make <code>l += size</code>, <code>r += size</code>, and treat <code>r</code> as exclusive.</p>
             <pre><code>long[] tree = Array.Empty&lt;long&gt;();
-int size;
+int size = 0; // Call Build before updating or querying.
 
 void Build(long[] a)
 {
@@ -387,18 +411,17 @@ long RangeSum(int l, int r)
   <section class="topic" id="range">
     <h2>5. Range updates: lazy propagation</h2>
     <p class="tldr">Store a pending update in a node only until it is needed below that node.</p>
-    <details class="card" open>
+    <details class="card">
       <summary><span class="num">5.1</span> Range add + range sum</summary>
       <div class="inner">
         <div class="diagram">
-          <pre>Node [2,6) sum=20; pending +3
-              ──────────────────
-              total represented: 20 + 3 × 4
+          <pre>Node [2,6) starts at 20. Add 3 to all four elements.
+Stored sum = 20 + 3 × 4 = 32. Children still need +3.
 
 Before descending, push the pending tag:
   left child sum += 3 × leftLength
   right child sum += 3 × rightLength
-  keep tag on parent = 0</pre>
+  clear the parent tag and leave its sum at 32</pre>
         </div>
         <pre><code>public sealed class LazySegmentTree
 {
@@ -489,7 +512,7 @@ Before descending, push the pending tag:
 
   <section class="topic" id="pitfalls">
     <h2>6. Interview pitfalls</h2>
-    <details class="card" open>
+    <details class="card">
       <summary><span class="num">6.1</span> Indexing and boundaries</summary>
       <div class="inner">
         <table class="mini">
@@ -523,7 +546,7 @@ Before descending, push the pending tag:
         <table class="mini">
           <tr><th>Structure</th><th>Build</th><th>Point update</th><th>Range query</th><th>Range update</th><th>Space</th></tr>
           <tr><td>Prefix sums</td><td>O(n)</td><td>O(n) rebuild</td><td>O(1)</td><td>O(n) or diff strategy</td><td>O(n)</td></tr>
-          <tr><td>Fenwick sum</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td><td>Not directly; 2 BIT for sum</td><td>O(n)</td></tr>
+          <tr><td>Fenwick sum</td><td>O(n log n) via Add, O(n) with direct build</td><td>O(log n)</td><td>O(log n)</td><td>Not directly; 2 BIT for sum</td><td>O(n)</td></tr>
           <tr><td>Recursive segment</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n) with lazy</td><td>O(4n)</td></tr>
           <tr><td>Iterative segment</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td><td>Usually recursive/lazy or custom</td><td>O(2p), p≥n</td></tr>
         </table>
@@ -532,7 +555,7 @@ Before descending, push the pending tag:
     </details>
   </section>
 
-  <footer>Offline revision page · No scripts · C# examples use inclusive or half-open ranges explicitly</footer>
+  <footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </div>
 </body>
 </html>

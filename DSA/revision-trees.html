@@ -7,11 +7,10 @@
 <title>Trees &amp; BSTs — Interview Revision</title>
 <style>
 :root{
-  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
-  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;
-  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;
-  --soft-violet:#f1e9ff;--code-bg:#0f172a;--code-ink:#e2e8f0;--shadow:0 10px 30px rgba(18,31,54,.07)
-}
+  --bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;
+  --blue:#5140bc;--green:#067056;--orange:#995007;--red:#b42318;--violet:#6d28d9;
+  --soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;
+  --soft-violet:#f1e9ff;--code-bg:#1b1b33;--code-ink:#e2e8f0;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
@@ -56,15 +55,37 @@ li{margin:4px 0}
 footer{margin-top:32px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:13px}
 @media(max-width:680px){.shell{padding:16px 12px 55px}.grid{grid-template-columns:1fr}th,td{padding:7px 8px}}
 @media print{body{background:#fff}.shell{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}nav{display:none}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header>
-  <p class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="program.html">Programs</a> · <a href="interview-questions.html">Scenario questions</a></p>
+  <p class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="program.html">Programs</a> <a href="interview-questions.html">Scenario questions</a></p>
   <h1>Trees &amp; Binary Search Trees</h1>
-  <p class="subtitle">An interview-ready guide to choosing a traversal, stating the invariant, and being honest about height-dependent costs. Examples use C#.</p>
-  <div class="howto"><strong>Fast mental model:</strong> identify whether the problem is about a level, a subtree, or sorted order. Then pick BFS, DFS, or BST navigation and state time <em>and</em> auxiliary space.</div>
+  <p class="subtitle">Use levels for distance, postorder for child results and inorder for sorted keys in a binary search tree.</p>
 </header>
 
 <nav aria-label="Page sections">
@@ -111,7 +132,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12.5px;border-top:1px solid 
 
 <section id="traversal">
   <h2>2. Choose the traversal from the question</h2>
-  <p class="lede">All full traversals visit each node once: <strong>O(n) time</strong>. The order determines what information is ready when a node is processed.</p>
+  <p class="lede">All full traversals visit each node once: <strong>O(n) time</strong>. Space below excludes the returned lists, which hold O(n) values.</p>
   <div class="card">
     <p><strong>Shared C# model:</strong> the method snippets below fit inside this class. Returned lists are output space; complexity labels describe auxiliary space unless noted.</p>
     <pre><code>#nullable enable
@@ -276,7 +297,7 @@ static Node Insert(Node? node, int key) {
 </section>
 
 <section id="patterns">
-  <h2>4. High-value interview patterns</h2>
+  <h2>4. Validation, ancestors and serialization</h2>
   <div class="card">
     <h3>Validate BST: carry bounds down the whole path</h3>
     <p>Do not compare only parent to child. A node deep in the left subtree must still be smaller than the root. Exclusive bounds encode the strict duplicate policy; <code>long</code> safely covers <code>int.MinValue</code> and <code>int.MaxValue</code>.</p>
@@ -294,7 +315,7 @@ static bool Validate(Node? node, long low, long high) {
   <div class="grid">
     <div class="card">
       <h3>Lowest common ancestor (general binary tree)</h3>
-      <p>Postorder signal: a node is the LCA when one target is found in each side, or the current node is one target. Assumes both values exist and uniquely identify nodes.</p>
+      <p>Assume both targets exist and values are unique. Return a target as soon as you reach it. If the two branches return different targets, their parent is the LCA. Otherwise pass the one result upward. With a missing target this code can return the other node.</p>
       <div class="complexity"><span>Time: O(n)</span><span>Call stack: O(h)</span></div>
       <pre><code>static Node? Lca(Node? node, int a, int b) {
     if (node is null || node.Value == a || node.Value == b)
@@ -340,11 +361,10 @@ static bool Validate(Node? node, long low, long high) {
       </ul>
     </div>
   </div>
-  <div class="callout warn"><strong>Good interview explanation:</strong> “I’ll use postorder because the parent needs each child’s result. Every node is processed once, so time is O(n); recursion uses O(h) stack, which is O(n) in a skewed tree. If depth is unconstrained, I can make it iterative.”</div>
   <div class="takeaway"><strong>Before coding:</strong> clarify general binary tree vs BST, uniqueness/duplicate policy, whether nodes or values identify targets, expected balance, input depth, and whether output space counts toward complexity.</div>
 </section>
 
-<footer>Offline revision page · No external assets, libraries, or scripts required.</footer>
+<footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </main>
 </body>
 </html>

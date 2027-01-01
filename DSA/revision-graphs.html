@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Graph Algorithms — Big Tech DSA Revision</title>
+<title>Graph Algorithms — DSA Revision</title>
 <style>
 :root{
-  --bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;
-  --blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;
-  --soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;
-  --code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)
-}
+  --bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;
+  --blue:#5140bc;--green:#067056;--orange:#995007;--red:#b42318;--violet:#6d28d9;
+  --soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;
+  --code:#1b1b33;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
@@ -61,15 +60,41 @@ p code,li code,td code{background:#eef2f8;color:#0f2f66;padding:1px 6px;border-r
 .signal span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--soft-violet);color:#4c1d95;border:1px solid #e2d4ff}
 footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
 @media (max-width:700px){.shell{padding:16px 12px 60px}.two{grid-template-columns:1fr}.diagram{align-items:flex-start}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+details:is(.card,.q,.panel){border-radius:12px;margin:8px 0}
+details:is(.card,.q,.panel)>summary{font-weight:650}
+details:is(.card,.q,.panel)[open],details:is(.card,.q,.panel):hover{border-color:var(--accent)}
+details:is(.card,.q,.panel)[open]>summary{background:var(--tint);color:var(--ink)}
+details.card>summary:hover{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header>
-  <div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="interview-questions.html">Interview questions</a> · <a href="program.html">Programs</a></div>
-  <h1>Graph Algorithms — Interview Revision</h1>
-  <p class="subtitle">Representation, traversal, cycle, connectivity, ordering, and shortest-path decisions for software engineering interviews.</p>
-  <div class="howto"><strong>How to use:</strong> State the graph assumptions first: directed or undirected, weighted or unweighted, sparse or dense, and whether node count is large. Then choose an algorithm and its complexity.</div>
+  <div class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="algorithms.html">Algorithms</a> <a href="interview-questions.html">Interview questions</a> <a href="program.html">Programs</a></div>
+  <h1>Graph Algorithms</h1>
+  <p class="subtitle">Check direction, edge weights and graph density before choosing a traversal or shortest-path algorithm.</p>
 </header>
 
 <nav class="chips">
@@ -83,7 +108,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
   <p class="tldr">Most interviews expect adjacency lists for sparse graphs; adjacency matrices are useful mainly for dense graphs or constant-time edge tests.</p>
 
   <details class="card" open>
-    <summary>Adjacency list vs adjacency matrix <span class="badge tradeoff">Core tradeoff</span></summary>
+    <summary>Adjacency list vs adjacency matrix</summary>
     <div class="inner">
       <div class="tw">
       <table class="mini">
@@ -99,12 +124,9 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
 <pre><code>var graph = new List&lt;List&lt;int&gt;&gt;(n);
 for (int i = 0; i &lt;n; i++) graph.Add(new List&lt;int&gt;());
 
-// Directed: add u -> v once
+// For each edge u → v, add the reverse only for undirected graphs.
 graph[u].Add(v);
-
-// Undirected: add both directions
-graph[u].Add(v);
-graph[v].Add(u);</code></pre>
+if (!directed) graph[v].Add(u);</code></pre>
 
       <div class="callout warn"><strong>Interview follow-up:</strong> "What if 10 million nodes and 20 million edges?" Adjacency list wins on space, but your visited set and queue still add O(V) memory.</div>
     </div>
@@ -132,8 +154,8 @@ graph[v].Add(u);</code></pre>
     <div class="caption"><strong>BFS:</strong> A → B → C,D in distance layers.<br><strong>DFS:</strong> A → B → C, then D (path-first, but exact order is implementation-dependent).</div>
   </div>
 
-  <details class="card" open>
-    <summary>BFS: shortest hops and level work <span class="badge must">Must know</span></summary>
+  <details class="card">
+    <summary>BFS: shortest hops and level work</summary>
     <div class="inner">
       <div class="complexity"><span>Time: O(V+E)</span><span>Space: O(V)</span></div>
       <div class="two">
@@ -174,8 +196,8 @@ graph[v].Add(u);</code></pre>
     </div>
   </details>
 
-  <details class="card" open>
-    <summary>DFS: deep paths, postorder, cycles, and bridges <span class="badge must">Must know</span></summary>
+  <details class="card">
+    <summary>DFS: deep paths, postorder, cycles, and bridges</summary>
     <div class="inner">
       <div class="complexity"><span>Time: O(V+E)</span><span>Space: O(V) recursion/stack</span></div>
       <div class="two">
@@ -211,7 +233,7 @@ graph[v].Add(u);</code></pre>
   <h2>3. Cycle detection: directed vs undirected</h2>
   <p class="tldr">Do not reuse the same rule in both directions. Directed graphs need active recursion state; undirected graphs need immediate parent tracking.</p>
 
-  <details class="card" open>
+  <details class="card">
     <summary>Directed graph: recursion-stack / color DFS <span class="badge must">Common interview trap</span></summary>
     <div class="inner">
       <p><span class="point">States:</span> <code>0 = unseen</code>, <code>1 = visiting/gray</code>, <code>2 = finished/black</code>. An edge to a gray node points into the active recursion stack, so it is a directed cycle.</p>
@@ -236,10 +258,10 @@ graph[v].Add(u);</code></pre>
     </div>
   </details>
 
-  <details class="card" open>
+  <details class="card">
     <summary>Undirected graph: visited plus parent <span class="badge must">Parent tracking</span></summary>
     <div class="inner">
-      <p>In a simple undirected graph, each traversed edge has a reverse edge. Ignoring the reverse would falsely report a cycle. Track the node's parent; an edge to a different visited node closes a cycle. For multigraphs, track parent edge IDs so a parallel edge to the parent is detected.</p>
+      <p>In a simple undirected graph, each traversed edge has a reverse edge. Counting the return edge to the parent would falsely report a cycle. Track the node's parent; an edge to a different visited node closes a cycle. For multigraphs, track parent edge IDs so a parallel edge to the parent is detected.</p>
       <div class="complexity"><span>DFS: O(V+E)</span><span>BFS parent tracking: O(V+E), also valid</span></div>
 <pre><code>bool HasCycleUndirected(List&lt;List&lt;int&gt;&gt; g) {
     bool[] seen = new bool[g.Count];
@@ -300,7 +322,7 @@ graph[v].Add(u);</code></pre>
   <h2>5. Topological sort</h2>
   <p class="tldr">A topological order exists only for a directed acyclic graph (DAG). Kahn's algorithm is the clearest interview implementation.</p>
 
-  <details class="card" open>
+  <details class="card">
     <summary>Kahn: indegree queue <span class="badge must">Dependency pattern</span></summary>
     <div class="inner">
       <div class="complexity"><span>Time: O(V+E)</span><span>Space: O(V)</span></div>
@@ -339,7 +361,7 @@ graph[v].Add(u);</code></pre>
   <h2>6. Shortest-path algorithm choice</h2>
   <p class="tldr">First identify edge weights and graph shape. Distance in unweighted graphs means minimum hops; weighted graphs need a weight-aware relaxer.</p>
 
-  <details class="card" open>
+  <details class="card">
     <summary>Decision table <span class="badge path">Algorithm selection</span></summary>
     <div class="inner">
       <div class="tw">
@@ -347,9 +369,9 @@ graph[v].Add(u);</code></pre>
         <tr><th>Situation</th><th>Use</th><th>Time</th><th>Why / limitation</th></tr>
         <tr><td>Unweighted, one source</td><td>BFS</td><td>O(V+E)</td><td>Queue visits nodes in minimum-hop layers</td></tr>
         <tr><td>Nonnegative weights, one source</td><td>Dijkstra + min-heap</td><td>O(V + E log E)</td><td>Lazy heap entries; for simple graphs, O((V+E) log V)</td></tr>
-        <tr><td>Nonnegative weights, all pairs / small V</td><td>Floyd-Warshall</td><td>O(V³)</td><td>Simple matrix DP; can be memory O(V²)</td></tr>
+        <tr><td>All pairs, small V, no negative cycles</td><td>Floyd-Warshall</td><td>O(V³)</td><td>Simple matrix DP; can be memory O(V²)</td></tr>
         <tr><td>Negative edges, one source</td><td>Bellman-Ford</td><td>O(VE)</td><td>Repeated edge relaxation</td></tr>
-        <tr><td>Negative cycle reachable</td><td>Bellman-Ford</td><td>O(VE)</td><td>A shortest simple path is undefined</td></tr>
+        <tr><td>Negative cycle reachable</td><td>Bellman-Ford</td><td>O(VE)</td><td>No finite shortest distance for vertices reachable from the cycle</td></tr>
         <tr><td>DAG with weights</td><td>Topological sort + relax</td><td>O(V+E)</td><td>Process each node after all predecessors</td></tr>
         <tr><td>Only 0/1 weights</td><td>0-1 BFS (deque)</td><td>O(V+E)</td><td>Specialized alternative</td></tr>
       </table>
@@ -357,12 +379,12 @@ graph[v].Add(u);</code></pre>
     </div>
   </details>
 
-  <details class="card" open>
+  <details class="card">
     <summary>Dijkstra: nonnegative weights only <span class="badge must">Why it fails</span></summary>
     <div class="inner">
       <div class="complexity"><span>Time: O(V + E log E)</span><span>Space: O(V+E) with lazy heap entries</span></div>
       <p>Dijkstra assumes the first finalized distance is final. It repeatedly removes the minimum tentative distance from a heap and relaxes outgoing edges. This works only when every edge weight is nonnegative and path sums fit in <code>long</code>. This lazy-duplicate implementation is O(V + E log E); for simple graphs, that is O((V+E) log V).</p>
-      <div class="callout danger"><strong>Why negative edges break Dijkstra:</strong> suppose <code>A</code> is finalized at 1, while <code>A → B → C</code> would yield <code>C = -100</code> via a negative edge. Dijkstra never revisits a finalized node, so it cannot discover that later lower-distance path.</div>
+      <div class="callout danger"><strong>Why negative edges break Dijkstra:</strong> with S → A (1), S → B (3) and B → A (−5), A looks final at 1. The route through B costs −2. The code below allows another extraction, but the usual runtime bound is lost and a reachable negative cycle can keep lowering costs.</div>
 <pre><code>// Precondition: every edge weight is nonnegative.
 var dist = Enumerable.Repeat(long.MaxValue, n).ToArray();
 var pq = new PriorityQueue&lt;(int node, long cost), long&gt;();
@@ -385,11 +407,11 @@ while (pq.Count &gt; 0) {
     </div>
   </details>
 
-  <details class="card" open>
+  <details class="card">
     <summary>Bellman-Ford: negative edges and negative-cycle detection <span class="badge path">Fallback</span></summary>
     <div class="inner">
       <div class="complexity"><span>Time: O(VE)</span><span>Space: O(V)</span></div>
-      <p>Relax every directed edge V−1 times. Any successful relaxation after pass V means a reachable negative cycle exists, so no finite shortest simple path exists for vertices whose distance can decrease indefinitely.</p>
+      <p>After V−1 passes, every simple path has been considered. An improvement on pass V proves a reachable negative cycle. Distances downstream have no finite minimum. Reserve long.MaxValue for unreachable vertices and ensure intermediate sums fit in long.</p>
       <div class="callout warn">Bellman-Ford is slower than Dijkstra; use it only when negative edges or negative-cycle detection are part of the problem.</div>
 <pre><code>bool BellmanFord(List&lt;(int u, int v, long w)&gt; edges,
                  int n, int source, long[] dist) {
@@ -414,7 +436,7 @@ while (pq.Count &gt; 0) {
 
 <section class="topic" id="pitfalls">
   <h2>7. Complexity and common pitfalls</h2>
-  <details class="card" open>
+  <details class="card">
     <summary>Complexity quick sheet</summary>
     <div class="inner">
       <div class="tw">
@@ -441,12 +463,12 @@ while (pq.Count &gt; 0) {
 
 <section class="topic" id="signals">
   <h2>8. Interview signals</h2>
-  <details class="card" open>
+  <details class="card">
     <summary>Fast algorithm selection</summary>
     <div class="inner">
       <div class="signal">
         <span>minimum moves → BFS</span><span>network dependencies → topological sort</span>
-        <span>no path in weighted graph → Dijkstra/Bellman-Ford</span><span>regions → flood fill DFS/BFS</span>
+        <span>weighted shortest path → Dijkstra/Bellman-Ford</span><span>regions → flood fill DFS/BFS</span>
         <span>dynamic groups → DSU</span><span>directed cycle → gray nodes</span>
         <span>undirected cycle → parent check</span>
       </div>
@@ -461,7 +483,7 @@ while (pq.Count &gt; 0) {
   </details>
 </section>
 
-<footer>Offline revision page · No external dependencies or scripts · C# examples are simplified for interview explanation.</footer>
+<footer><a href="revision.html">All revision topics</a> · <a href="program.html">Practice problems</a></footer>
 </main>
 </body>
 </html>

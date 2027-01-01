@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Union-Find (DSU) — Interview Revision</title>
 <style>
-:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)}
+:root{--bg:#f8f8fc;--panel:#fff;--ink:#191932;--muted:#596078;--line:#dfdfeb;--blue:#5140bc;--green:#067056;--orange:#995007;--soft-blue:#eeedff;--soft-green:#e1f7ef;--soft-orange:#fff3e2;--code:#1b1b33;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
 a{color:var(--blue);text-decoration:none}
@@ -37,13 +37,35 @@ th{background:#eef3fb}
 .tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--soft-green);color:var(--green);font-size:12px;font-weight:700}
 @media(max-width:640px){.shell{padding:16px 12px 56px}section{padding:13px}.diagram pre{font-size:12px}}
 @media print{body{background:#fff}.shell{max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}nav{display:none}}
+
+/* Study layout */
+:root{--tint:#ffe4bb;--accent:#944507}
+body{font-family:system-ui,sans-serif}
+.shell{padding-top:20px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;margin:0 0 20px}
+.crumbs a{font-weight:600;color:var(--muted)}
+.crumbs a:first-child{color:var(--accent);background:var(--tint);padding:5px 11px;border-radius:8px}
+h1{letter-spacing:-.045em;line-height:1.16}
+h2{letter-spacing:-.025em}
+.crumbs a:hover,summary:hover{color:var(--accent)}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.shell>header{padding:0 0 14px;margin:0;border:0}
+.shell>header .howto{background:none;border:0;padding:0;margin:6px 0 0;color:var(--muted)}
+.shell>nav a:hover,.shell>nav a:focus-visible{background:var(--tint);border-color:transparent;color:var(--accent)}
+section>h2{scroll-margin-top:80px}
+section:target>h2{color:var(--accent)}
+pre{max-width:100%;tab-size:4}
+.grid>*,.two>*{min-width:0}
+@media(max-width:700px){.shell{overflow-wrap:anywhere}.shell pre{overflow-wrap:normal;overflow-x:auto}.badge{white-space:normal}table.mini{display:block;max-width:100%;overflow-x:auto}table.mini td{min-width:108px;overflow-wrap:normal}}
 </style>
 </head>
 <body>
 <main class="shell">
-<div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a></div>
+<div class="crumbs"><a href="../index.html">← All guides</a> <a href="revision.html">DSA Revision Hub</a> <a href="algorithms.html">Algorithms</a></div>
 <h1>Disjoint Set Union (Union-Find)</h1>
-<p class="sub">A compact structure for tracking which items belong to the same connected group as groups merge. Reach for it when the question asks about connectivity, not the actual route between nodes.</p>
+<p class="sub">Union-Find tracks which groups have merged. It can tell you whether two vertices are connected, but it cannot return their path.</p>
 <nav aria-label="Page sections">
 <a href="#idea">Core idea</a><a href="#operations">Find &amp; union</a><a href="#heuristics">Optimizations</a><a href="#complexity">Complexity</a><a href="#uses">Interview uses</a><a href="#limits">Limits &amp; pitfalls</a><a href="#code">C# implementation</a>
 </nav>
@@ -51,7 +73,6 @@ th{background:#eef3fb}
 <section id="idea">
 <h2>1. Core idea</h2>
 <p>Partition <code>n</code> items into non-overlapping sets. Every set is represented by a <b>root</b>; each item stores a parent pointer, and a root points to itself. The tree shape is only an implementation detail—members connected to the same root are in the same set.</p>
-<div class="callout good"><b>Interview signal:</b> “Are these two vertices connected after these edges are added?” or “How many groups remain?” often suggests DSU. It supports fast merges and connectivity checks, but does not store graph edges or paths.</div>
 <div class="diagram" role="img" aria-label="Parent array for two disjoint sets: nodes 0, 1, and 2 have root 0; nodes 3, 4, and 5 have root 4.">
 <pre>Parent array: index  0  1  2  3  4  5
               value [0, 0, 1, 4, 4, 4]
@@ -61,7 +82,8 @@ Tree view:     0              4
                    `-- 2     `-- 5
 
 Find(2): 2 → 1 → 0     Find(5): 5 → 4
-Roots: 0 and 4          Union(2, 5) joins the two sets</pre>
+Union(2, 5) → true      Component count drops from 2 to 1
+Union(1, 3) → false     Both already belong to the same set</pre>
 </div>
 </section>
 
@@ -87,17 +109,17 @@ Roots: 0 and 4          Union(2, 5) joins the two sets</pre>
 </section>
 
 <section id="complexity">
-<h2>4. Complexity to say aloud</h2>
+<h2>4. Time and space</h2>
 <p>Initialize <code>n</code> singleton sets in <b>O(n)</b>. With path compression plus union by size (or rank), any sequence of <code>m</code> operations over <code>n</code> items takes <b>O(m α(n))</b> time, where inverse Ackermann <code>α(n)</code> grows so slowly it is at most a tiny constant for practical input sizes. Space is <b>O(n)</b>.</p>
 <p class="tag">Amortized near-constant per operation</p>
 <p>Be precise: this is a sequence-wide amortized bound, not a strict worst-case O(1) guarantee for every individual call. Without the balancing heuristics, a tree can become a chain and a find can cost O(n).</p>
 </section>
 
 <section id="uses">
-<h2>5. High-value interview uses</h2>
+<h2>5. Connectivity, cycles and spanning trees</h2>
 <ul>
 <li><b>Dynamic connectivity / component count:</b> start with one component per vertex; each successful union reduces the count by one. Great when edges are added over time.</li>
-<li><b>Cycle detection in an undirected edge list:</b> if an edge's endpoints already have the same root, that edge connects vertices already connected by earlier edges and closes a cycle. For a graph with no edges supplied in advance, use graph traversal instead.</li>
+<li><b>Cycle detection in an undirected edge list:</b> if an edge's endpoints already have the same root, that edge connects vertices already connected by earlier edges and closes a cycle. Process each undirected edge once. Feeding both directions of an adjacency list to Union would report a false cycle.</li>
 <li><b>Kruskal's minimum spanning tree:</b> sort edges by weight, then accept an edge only when its endpoints have different roots. DSU prevents cycles; sorting costs O(E log E), while the DSU work is near-linear.</li>
 </ul>
 <div class="callout warn"><b>Tradeoff:</b> DSU is especially good for incremental connectivity (add/merge). It is not a general replacement for DFS/BFS: it cannot answer which path connects two vertices, nor list all neighbors or reconstruct the edges of a component.</div>
@@ -114,7 +136,7 @@ Roots: 0 and 4          Union(2, 5) joins the two sets</pre>
 </section>
 
 <section id="code">
-<h2>7. Correct C# implementation</h2>
+<h2>7. C# implementation</h2>
 <p>This version uses path compression and union by size. <code>Union</code> reports whether it merged two previously separate sets; <code>ComponentCount</code> stays consistent.</p>
 <pre><code>using System;
 
