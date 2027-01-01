@@ -51,7 +51,7 @@ test('user input parsers reject script markup, forged dropdowns, and invalid val
 });
 
 test('corrupt, wrong-shaped, and unavailable saved progress do not break guides', () => {
-  for (const page of pages.filter(p => /csharp|program|hld|lld|algorithms/.test(p))) {
+  for (const page of pages.filter(p => /csharp|program\.html|hld|lld|algorithms/.test(p))) {
     const code = scriptsIn(readPage(page))[0][2];
     const start = code.indexOf(page.includes('algorithms') ? 'const KEY =' : 'var KEY =');
     const end = code.indexOf(page.includes('algorithms') ? 'const updateProgress' : 'var cards =', start);

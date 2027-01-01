@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked Lists — Big Tech DSA Revision</title>
+<style>
+:root{--bg:#f7f9fc;--panel:#fff;--ink:#172033;--muted:#617086;--line:#dbe3ef;--blue:#2563eb;--green:#12805c;--orange:#b95d05;--red:#b42318;--violet:#6d28d9;--teal:#0f766e;--soft-blue:#e8f0ff;--soft-green:#e8f7ef;--soft-orange:#fff3e2;--soft-red:#fff0ed;--soft-violet:#f1e9ff;--code:#0f172a;--shadow:0 10px 30px rgba(18,31,54,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.shell{max-width:1120px;margin:0 auto;padding:24px 20px 80px}
+header.top{padding:18px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.subtitle{margin:0;color:var(--muted);max-width:900px;font-size:15px}
+.howto{background:var(--soft-blue);border:1px solid #cddcff;border-radius:8px;padding:10px 14px;margin:14px 0;color:#1e3a8a;font-size:13.5px}
+nav.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+nav.chips a{font-size:12.5px;font-weight:650;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted)}
+nav.chips a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+section.topic{margin:26px 0;scroll-margin-top:16px}
+section.topic>h2{font-size:21px;margin:0 0 4px;padding-top:8px}
+section.topic>p.tldr{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.card>summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:13px 16px;cursor:pointer;font-weight:750;font-size:15.5px;list-style:none}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary::before{content:"▸";color:var(--muted);font-size:13px;transition:transform .15s}
+.card[open]>summary::before{transform:rotate(90deg)}
+.card>summary:hover{background:#fafcff}
+.card .inner{padding:2px 16px 16px;border-top:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line);color:var(--muted);background:#fff}
+.badge.must{color:var(--red);background:var(--soft-red);border-color:#ffd1c9}
+.badge.pattern{color:var(--violet);background:var(--soft-violet);border-color:#e2d4ff}
+.badge.tradeoff{color:var(--orange);background:var(--soft-orange);border-color:#ffdca8}
+.point{margin:10px 0;font-size:14.5px}
+.point strong{color:var(--ink)}
+.callout{border-left:4px solid var(--blue);background:var(--soft-blue);padding:9px 13px;border-radius:0 7px 7px 0;margin:10px 0;font-size:13.5px}
+.callout.warn{border-color:var(--orange);background:var(--soft-orange)}
+.callout.good{border-color:var(--green);background:var(--soft-green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.two h3{font-size:14px;margin:10px 0 4px}
+ul,ol{margin:8px 0;padding-left:22px}li{margin:4px 0}
+code{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+p code,li code,td code{background:#eef2f8;color:#0f2f66;padding:1px 6px;border-radius:5px;font-size:12.8px}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.55;margin:10px 0}
+.complexity{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.complexity span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eef2f8;color:#33415c;border:1px solid var(--line)}
+table.mini{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+table.mini th{background:#f1f5fb;font-size:12px;text-transform:uppercase;color:#41516a}
+.tw{overflow-x:auto}
+.diagram{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:12px 4px;margin:10px 0;background:#fff;border:1px dashed #cbd6e6;border-radius:8px}
+.node{position:relative;min-width:84px;height:58px;border:2px solid var(--blue);border-radius:8px;background:var(--soft-blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;white-space:nowrap}
+.node.violet{border-color:var(--violet);background:var(--soft-violet)}
+.node.green{border-color:var(--green);background:var(--soft-green)}
+.node.orange{border-color:var(--orange);background:var(--soft-orange)}
+.node.small{min-width:58px;height:44px}
+.arrow{color:var(--muted);font-size:24px;font-weight:800;white-space:nowrap}
+.arrow::after{content:" →"}
+.label{font-size:11px;color:var(--muted);font-weight:700;text-align:center}
+.pointer-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.pointer-row div{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff;font-size:13px}
+.pointer-row b{color:var(--blue)}
+details.fold{border:1px solid var(--line);border-radius:7px;margin:9px 0;background:#fff}
+details.fold>summary{padding:9px 13px;cursor:pointer;font-weight:700;font-size:13.5px;list-style:none;display:flex;gap:8px;align-items:center;color:var(--green)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"+";font-weight:800;color:var(--muted);width:12px}
+details.fold[open]>summary::before{content:"–"}
+details.fold>.fold-body{padding:2px 14px 12px;font-size:14px}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.shell{padding:16px 12px 60px}.two{grid-template-columns:1fr}.card>summary{font-size:14.5px}}
+@media print{nav.chips{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+  <div class="crumbs"><a href="../index.html">Home</a> · <a href="revision.html">DSA Revision Hub</a> · <a href="algorithms.html">Algorithms</a> · <a href="program.html">Programs</a></div>
+  <h1>Linked Lists — Big Tech DSA Revision</h1>
+  <p class="subtitle">Pointer discipline, invariant-based reasoning, and the tradeoffs behind the patterns interviewers repeatedly test.</p>
+  <div class="howto"><strong>Interview rule:</strong> preserve the invariant: <code>head</code> identifies the first node, <code>next</code> is saved before mutation, and every pointer update leaves the list safely reachable.</div>
+</header>
+
+<nav class="chips">
+  <a href="#choice">Choice</a><a href="#fundamentals">Invariants</a><a href="#fastslow">Fast/slow</a><a href="#reversal">Reversal</a><a href="#cycles">Cycle</a><a href="#merge">Merge patterns</a><a href="#sentinel">Sentinel</a><a href="#pitfalls">Pitfalls</a><a href="#complexity">Complexity</a>
+</nav>
+
+<section class="topic" id="choice">
+  <h2>1. Use the right container</h2>
+  <p class="tldr">Lists win by cheap structural edges; arrays win by indexed, cache-friendly access.</p>
+  <details class="card" open><summary>Tradeoffs and interviewer signals <span class="badge tradeoff">Decision</span></summary><div class="inner">
+    <table class="mini"><tr><th>Need</th><th>Prefer</th><th>Why</th></tr>
+      <tr><td>Insert/delete at head or cursor</td><td>Linked list</td><td>O(1) pointer rewiring after locating the position</td></tr>
+      <tr><td>Frequent random access by index</td><td>Array/List</td><td>O(1) index access and better cache locality</td></tr>
+      <tr><td>Streaming merge or queue reconstruction</td><td>Linked list</td><td>Move nodes without copying values</td></tr>
+      <tr><td>Small n or unknown size mix</td><td>Array/List</td><td>Lower memory overhead and no allocator per node</td></tr>
+      <tr><td>LRU/LFU neighbors plus lookup</td><td>DLL + HashMap</td><td>O(1) access to node, unlink, and move-to-front</td></tr>
+    </table>
+    <div class="callout good"><strong>Big Tech trap:</strong> “linked list” alone does not give O(1) insertion by value. Locating the node may cost O(n); pointer rewiring is O(1).</div>
+    <div class="diagram" aria-label="singly and doubly linked list diagrams">
+      <span class="label">Singly</span><span class="node">A</span><span class="arrow"></span><span class="node">B</span><span class="arrow"></span><span class="node">C</span><span class="arrow"></span><span class="node small">null</span>
+      <span style="width:24px"></span><span class="label">Doubly</span><span class="node violet">A</span><span class="arrow"></span><span class="node violet">B</span><span class="arrow"></span><span class="node violet">C</span>
+    </div>
+    <ul>
+      <li><strong>Singly linked:</strong> lower memory, forward traversal, easy merge/reversal; predecessor updates are limited.</li>
+      <li><strong>Doubly linked:</strong> unlink a known node in O(1), reverse traversals and LRU access; extra previous pointer and update cost.</li>
+      <li><strong>Circular:</strong> useful for ring scheduling and Josephus-style problems; always define the stop/cycle condition explicitly.</li>
+    </ul>
+  </div></details>
+</section>
+
+<section class="topic" id="fundamentals">
+  <h2>2. Pointer invariants and node definition</h2>
+  <p class="tldr">Write the state after each line, not just the current pointer.</p>
+  <details class="card" open><summary>Node model and invariant checklist <span class="badge must">Must know</span></summary><div class="inner">
+<pre><code>public class ListNode {
+    public int val;
+    public ListNode next;
+    public ListNode(int val = 0, ListNode next = null) {
+        this.val = val;
+        this.next = next;
+    }
+}</code></pre>
+    <div class="pointer-row">
+      <div><b>head</b><br>First reachable node, or null for an empty list.</div>
+      <div><b>curr</b><br>Node currently processed; advance only after reconnecting.</div>
+      <div><b>prev</b><br>Already processed predecessor; usually null at the head.</div>
+      <div><b>next/temp</b><br>Saved link that prevents losing the remaining suffix.</div>
+    </div>
+    <div class="callout"><strong>Before mutation, answer:</strong> is <code>curr</code> null? is <code>curr.next</code> null? does <code>head</code> need to change? can <code>prev</code> be null?</div>
+    <pre><code>// Delete by pointer when only current node's successor is known
+ListNode temp = curr.next;
+curr.val = temp.val;
+curr.next = temp.next; // not valid for tail-only deletion when curr is tail</code></pre>
+    <p>For tail deletion or knowledge of only the node, retain the actual predecessor or use a sentinel/dummy where allowed.</p>
+  </div></details>
+</section>
+
+<section class="topic" id="fastslow">
+  <h2>3. Fast/slow pointers</h2>
+  <p class="tldr">One pointer moves 1; the other moves 2. Use a second invariant to convert meeting information into a result.</p>
+  <details class="card" open><summary>Middle of a linked list <span class="badge pattern">Pattern</span></summary><div class="inner">
+    <div class="diagram" aria-label="fast and slow pointer middle example">
+      <span class="label">slow</span><span class="node small">A</span><span class="arrow"></span><span class="node small">B</span><span class="arrow"></span><span class="node small green">C</span><span class="arrow"></span><span class="node small">D</span><span class="arrow"></span><span class="node small">E</span>
+    </div>
+<pre><code>public ListNode Middle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null &amp;&amp; fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return slow; // second middle for even length: 1,2,3,4 → 3
+}</code></pre>
+    <div class="complexity"><span>Time O(n)</span><span>Space O(1)</span></div>
+    <p><strong>Variants:</strong> this loop returns the second middle for even lengths. To return the first middle, loop while <code>fast != null &amp;&amp; fast.next != null &amp;&amp; fast.next.next != null</code>.</p>
+  </div></details>
+  <details class="card"><summary>Fast/slow invariants and pause points <span class="badge pattern">Pattern</span></summary><div class="inner">
+    <ul>
+      <li>At each step, <code>slow</code> covers half the distance of <code>fast</code>.</li>
+      <li>If <code>fast.next == null</code>, <code>slow</code> is in the second-half/later-middle region.</li>
+      <li>For palindromes: find middle, reverse suffix, compare, optionally restore the list.</li>
+      <li>Fast/slow is safe for an acyclic list even at <code>n == 1</code>.</li>
+    </ul>
+  </div></details>
+</section>
+
+<section class="topic" id="reversal">
+  <h2>4. Reversal</h2>
+  <p class="tldr">Save <code>next</code>, redirect <code>curr.next</code>, advance <code>prev</code> and <code>curr</code>.</p>
+  <details class="card" open><summary>Reverse entire list <span class="badge must">Core</span></summary><div class="inner">
+    <div class="diagram" aria-label="pointer reversal steps">
+      <span class="node small">A</span><span class="arrow"></span><span class="node small violet">B</span><span class="arrow"></span><span class="node small orange">C</span><span class="arrow"></span><span class="node small">null</span>
+    </div>
+<pre><code>public ListNode Reverse(ListNode head) {
+    ListNode prev = null, curr = head;
+    while (curr != null) {
+        ListNode next = curr.next; // preserve suffix
+        curr.next = prev;          // reverse edge
+        prev = curr;
+        curr = next;
+    }
+    return prev;
+}</code></pre>
+    <div class="complexity"><span>Time O(n)</span><span>Space O(1)</span></div>
+  </div></details>
+  <details class="card"><summary>Reverse first k / in-place groups <span class="badge pattern">Pattern</span></summary><div class="inner">
+    <p>State the boundaries first: <code>before</code>, <code>tail</code>, <code>after</code>, and the exact remaining count.</p>
+<pre><code>public ListNode ReverseK(ListNode head, int k) {
+    if (k &lt;= 0) throw new ArgumentOutOfRangeException(nameof(k));
+    ListNode dummy = new ListNode(0, head);
+    ListNode groupPrev = dummy;
+    while (true) {
+        ListNode kth = groupPrev;
+        for (int i = 0; i &lt; k &amp;&amp; kth != null; i++) kth = kth.next;
+        if (kth == null) break;
+
+        ListNode groupNext = kth.next;
+        ListNode prev = groupNext, curr = groupPrev.next;
+        while (curr != groupNext) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        ListNode oldHead = groupPrev.next;
+        groupPrev.next = kth;
+        groupPrev = oldHead;
+    }
+    return dummy.next;
+}</code></pre>
+    <p>This style leaves a partial final group unchanged; size each group before reversing.</p>
+  </div></details>
+</section>
+
+<section class="topic" id="cycles">
+  <h2>5. Cycle detection: Floyd</h2>
+  <p class="tldr">Meeting proves a cycle; a reset to head plus equal-speed walking finds its entrance.</p>
+  <details class="card" open><summary>Detect and locate the entrance <span class="badge must">Core</span></summary><div class="inner">
+    <div class="diagram" aria-label="cycle entrance diagram">
+      <span class="node small">head</span><span class="arrow"></span><span class="node small green">a</span><span class="arrow"></span><span class="node small violet">b</span><span class="arrow"></span><span class="node small orange">c</span><span class="arrow"></span><span class="node small violet">b</span>
+    </div>
+<pre><code>public bool HasCycle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null &amp;&amp; fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) return true;
+    }
+    return false;
+}
+
+public ListNode DetectCycle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null &amp;&amp; fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) {
+            slow = head;
+            while (slow != fast) {
+                slow = slow.next;
+                fast = fast.next;
+            }
+            return slow;
+        }
+    }
+    return null;
+}</code></pre>
+    <div class="complexity"><span>Detect O(n)</span><span>Entrance O(n)</span><span>Space O(1)</span></div>
+  </div></details>
+  <details class="card"><summary>Why intersection length logic works <span class="badge tradeoff">Explain</span></summary><div class="inner">
+    <p>Let <code>a</code> be nodes before the cycle, <code>b</code> the distance from entrance to meeting point, and <code>c</code> the remaining cycle length. Meeting yields a relationship on multiples of <code>c</code>. Resetting one pointer to head and moving both 1 step makes them meet at distance <code>a</code> from the entrance.</p>
+  </div></details>
+</section>
+
+<section class="topic" id="merge">
+  <h2>6. Merge and partition patterns</h2>
+  <p class="tldr">Use two sorted inputs or a partition tail; never lose the current node's successor.</p>
+  <details class="card" open><summary>Merge two sorted lists <span class="badge pattern">Pattern</span></summary><div class="inner">
+<pre><code>public ListNode MergeTwo(ListNode l1, ListNode l2) {
+    ListNode dummy = new ListNode(0);
+    ListNode tail = dummy;
+    while (l1 != null &amp;&amp; l2 != null) {
+        if (l1.val &lt;= l2.val) {
+            tail.next = l1;
+            l1 = l1.next;
+        } else {
+            tail.next = l2;
+            l2 = l2.next;
+        }
+        tail = tail.next;
+    }
+    tail.next = (l1 != null) ? l1 : l2;
+    return dummy.next;
+}</code></pre>
+    <div class="complexity"><span>Time O(n+m)</span><span>Space O(1) auxiliary</span></div>
+  </div></details>
+  <details class="card"><summary>Merge k sorted lists <span class="badge tradeoff">Tradeoff</span></summary><div class="inner">
+    <ul>
+      <li><strong>Divide-and-conquer:</strong> merge pairwise; O(n log k) time, O(log k) recursion stack.</li>
+      <li><strong>Min-heap:</strong> one node per list; O(n log k) time, O(k) auxiliary heap.</li>
+      <li>Heap is more predictable for incremental inputs; D&amp;C rewires nodes and minimizes extra heap state.</li>
+    </ul>
+  </div></details>
+  <details class="card"><summary>Partition around a value <span class="badge pattern">Pattern</span></summary><div class="inner">
+<pre><code>public ListNode Partition(ListNode head, int x) {
+    ListNode small = new ListNode(0), large = new ListNode(0);
+    ListNode s = small, l = large;
+    while (head != null) {
+        if (head.val &lt; x) { s.next = head; s = s.next; }
+        else { l.next = head; l = l.next; }
+        head = head.next;
+    }
+    l.next = null;
+    s.next = large.next;
+    return small.next;
+}</code></pre>
+    <p><strong>Invariant:</strong> <code>s</code> is the tail of the less-than partition and <code>l</code> is the tail of the remaining partition.</p>
+  </div></details>
+</section>
+
+<section class="topic" id="sentinel">
+  <h2>7. Dummy/sentinel nodes</h2>
+  <p class="tldr">A dummy removes the “head may change” branch without hiding return correctness.</p>
+  <details class="card" open><summary>When sentinels help <span class="badge pattern">Pattern</span></summary><div class="inner">
+    <div class="diagram" aria-label="dummy node diagram">
+      <span class="node orange small">dummy</span><span class="arrow"></span><span class="node small">head</span><span class="arrow"></span><span class="node small">node 2</span><span class="arrow"></span><span class="node small">null</span>
+    </div>
+    <ul>
+      <li>Insertion/deletion at the head.</li>
+      <li>Building a merged or partitioned result one append at a time.</li>
+      <li>Reverse between boundaries, where a stable predecessor is needed.</li>
+    </ul>
+<pre><code>public ListNode RemoveValue(ListNode head, int target) {
+    ListNode dummy = new ListNode(0, head);
+    ListNode prev = dummy;
+    while (prev.next != null) {
+        if (prev.next.val == target)
+            prev.next = prev.next.next;
+        else
+            prev = prev.next;
+    }
+    return dummy.next;
+}</code></pre>
+    <div class="callout warn"><strong>Return trap:</strong> never return <code>dummy</code>; return <code>dummy.next</code> unless the sentinel itself was deliberately retained.</div>
+  </div></details>
+</section>
+
+<section class="topic" id="pitfalls">
+  <h2>8. Pitfalls interviewers probe</h2>
+  <p class="tldr">The bug is usually a missing state update, not the headline algorithm.</p>
+  <details class="card" open><summary>Checklist before you submit <span class="badge must">Must check</span></summary><div class="inner">
+    <div class="tw"><table class="mini">
+      <tr><th>Pitfall</th><th>Correct defensive check</th></tr>
+      <tr><td>Losing the next pointer</td><td>Save <code>next</code> before changing <code>curr.next</code>.</td></tr>
+      <tr><td>Head update omitted</td><td>Use a dummy or explicitly return the new head.</td></tr>
+      <tr><td>Null dereference</td><td>Check <code>curr</code> and <code>curr.next</code>; avoid <code>curr.next.next</code> without both.</td></tr>
+      <tr><td>Fast pointer one step too far</td><td>Test <code>fast == null</code> and <code>fast.next == null</code>.</td></tr>
+      <tr><td>Tail still connected</td><td>Set the final tail's <code>next = null</code> after partition or splice.</td></tr>
+      <tr><td>Cycle accidentally reversed</td><td>Reversal from inside a cycle is invalid unless the cut boundary is proven.</td></tr>
+      <tr><td>Dummy treated as real node</td><td>Always return <code>dummy.next</code>; use sentinel only as control state.</td></tr>
+      <tr><td>Wrong even-length middle</td><td>Specify whether the result is first or second middle and encode that loop.</td></tr>
+      <tr><td>Auxiliary copy accepted as O(1)</td><td>State whether array/recursive stack memory is counted.</td></tr>
+    </table></div>
+    <div class="callout warn"><strong>Recursion:</strong> linked-list DFS usually costs O(n) call stack. Iterative pointer code is safer for n large or highly skewed depth.</div>
+  </div></details>
+</section>
+
+<section class="topic" id="complexity">
+  <h2>9. Complexity and 30-second answer plan</h2>
+  <p class="tldr">Narrate invariant, time, auxiliary space, and the one risky edge case.</p>
+  <details class="card" open><summary>Complexity reference <span class="badge tradeoff">Reference</span></summary><div class="inner">
+    <table class="mini"><tr><th>Operation / pattern</th><th>Time</th><th>Auxiliary space</th></tr>
+      <tr><td>Traversal</td><td>O(n)</td><td>O(1)</td></tr>
+      <tr><td>Find at index / search</td><td>O(n)</td><td>O(1)</td></tr>
+      <tr><td>Insert after a known node / delete its successor</td><td>O(1) singly</td><td>O(1)</td></tr>
+      <tr><td>Insert/delete around a known node</td><td>O(1) doubly, with its neighbor links</td><td>O(1)</td></tr>
+      <tr><td>Reverse / middle / cycle detection</td><td>O(n)</td><td>O(1)</td></tr>
+      <tr><td>Merge two sorted lists</td><td>O(n+m)</td><td>O(1) rewiring</td></tr>
+      <tr><td>Merge k lists by heap</td><td>O(n log k)</td><td>O(k)</td></tr>
+      <tr><td>Palindrome with reversal</td><td>O(n)</td><td>O(1)</td></tr>
+    </table>
+    <ol>
+      <li><strong>Identify invariant:</strong> head, prev/curr/next, or slow/fast relationship.</li>
+      <li><strong>Choose representation:</strong> singly, doubly, dummy, or array-of-nodes only if needed.</li>
+      <li><strong>State mutation order:</strong> save next, update edges, advance pointers.</li>
+      <li><strong>Test edges:</strong> empty, one, two, even length, head/tail, cycle, no result.</li>
+      <li><strong>Explain tradeoff:</strong> O(1) rewiring vs O(n) access and extra pointer memory.</li>
+    </ol>
+  </div></details>
+</section>
+
+<footer>Offline linked-list revision sheet · C# snippets use class-based node pointers; no external resources or runtime scripts.</footer>
+</main>
+</body>
+</html>
